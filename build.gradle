@@ -1,0 +1,45 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+group = 'dev.ajtn123'
+version = '0.1.0'
+base.archivesName = 'cozyui-modern-26.1.2'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+neoForge {
+    version = '26.1.2.130'
+    mods {
+        cozyui_modern { sourceSet sourceSets.main }
+    }
+    runs {
+        client { client() }
+    }
+}
+
+tasks.named('processResources') {
+    inputs.property('version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
+
+tasks.named('jar') {
+    from('LICENSE') { into 'META-INF' }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            ivy {
+                url = 'https://cdn.modrinth.com/data/'
+                patternLayout { artifact '[organisation]/versions/[revision]/[artifact].[ext]' }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup '3sjzyvGR' }
+    }
+}
+
+dependencies {
+    implementation '3sjzyvGR:ModernUI-NeoForge-26.1.2-3.13.0.5-universal:pDpDBt4H'
+}

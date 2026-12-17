@@ -1,0 +1,22 @@
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "cozyui_modern"
+version = "${version}"
+displayName = "CozyUI Modern"
+description = "Procedural chest panels and highlights drawn with Modern UI."
+
+[[mixins]]
+config = "cozyui_modern.mixins.json"
+
+[[dependencies.cozyui_modern]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1.2,26.2)"
+side = "CLIENT"
+
+[[dependencies.cozyui_modern]]
+modId = "modernui"
+type = "required"
+versionRange = "[3.13.0.5,)"
+side = "CLIENT"

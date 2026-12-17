@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.ajtn123.cozyui.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ChestScreenMixin", "HighlightMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
