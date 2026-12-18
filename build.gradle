@@ -18,7 +18,36 @@ neoForge {
     }
 }
 
+sourceSets {
+    main.java.srcDir 'src/svg/java'
+    svgTools.java.srcDirs 'src/svg/java', 'src/svgTools/java'
+    svgTest {
+        compileClasspath += sourceSets.svgTools.output
+        runtimeClasspath += sourceSets.svgTools.output
+    }
+}
+
+def svgSource = layout.projectDirectory.dir('src/svg/assets')
+def svgOutput = layout.buildDirectory.dir('generated/cozyuiSvg')
+def rawSvgResources = fileTree('src/main/resources') { include 'assets/cozyui_modern/svg/**/*.svg' }
+def preprocessSvg = tasks.register('preprocessSvg', JavaExec) {
+    group = 'build'
+    description = 'Validate and normalize CozyUI Modern SVG assets for the client.'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.svgTools.runtimeClasspath
+    mainClass = 'dev.ajtn123.cozyui.svg.PreprocessSvg'
+    inputs.dir(svgSource).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(rawSvgResources).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(svgOutput)
+    doFirst {
+        if (!rawSvgResources.empty) throw new GradleException('Put CozyUI Modern SVGs in src/svg/assets so they are validated.')
+    }
+    args svgSource.asFile.absolutePath, svgOutput.get().asFile.absolutePath
+}
+
 tasks.named('processResources') {
+    dependsOn preprocessSvg
+    from(svgOutput)
     inputs.property('version', project.version)
     filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
 }
@@ -43,3 +72,12 @@ repositories {
 dependencies {
     implementation '3sjzyvGR:ModernUI-NeoForge-26.1.2-3.13.0.5-universal:pDpDBt4H'
 }
+
+def testSvg = tasks.register('testSvg', JavaExec) {
+    group = 'verification'
+    description = 'Test SVG normalization, subset validation and geometry without starting Minecraft.'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.svgTest.runtimeClasspath
+    mainClass = 'dev.ajtn123.cozyui.svg.SvgTest'
+}
+tasks.named('check') { dependsOn testSvg }

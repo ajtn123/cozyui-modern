@@ -1,21 +1,38 @@
 # CozyUI Modern
 
-A client-side chest theme for Minecraft 26.1.2 on NeoForge. Install [Modern UI](https://modrinth.com/mod/modern-ui) 3.13.0.5 and this mod on the client. No resource pack or server installation is needed.
+A client-side GUI and HUD mod for Minecraft 26.1.2 on NeoForge. Install [Modern UI](https://modrinth.com/mod/modern-ui) 3.13.0.5 and this mod on the client. No resource pack or server installation is needed.
 
-## Chest prototype
+## SVG artwork
 
-The panel, recessed grids, checkerboard shading and hover outline use untextured geometry submitted through Modern UI’s Minecraft drawing API. Minecraft still renders labels, item stacks and tooltips and handles all inventory actions.
+CozyUI Modern has six demo assets under `assets/cozyui_modern/svg/`. Their paths and viewBox sizes are listed in the [vanilla artwork guide](docs/VANILLA_ART.md), which also reserves space for the rest of Minecraft's GUI and HUD. The rest is left for artists; reserved paths don't change rendering until they have a draw hook.
 
-The prototype styles vanilla three-row and six-row chest screens. This includes Ender chests, barrels and any other menu that opens the same vanilla screen with those dimensions. Other row counts, custom subclasses, shulker boxes and dispensers retain their own rendering.
+Resource packs can replace the demo files at the same paths; F3+T reloads them. The top-priority file is authoritative. If an active slot's SVG is missing, invalid, or cannot be prepared, CozyUI Modern draws diagnostic text instead of that element. It doesn't try a lower-priority SVG or restore the replaced texture. The log includes the resource path and parse or preparation error.
 
-For a standalone comparison, disable CozyUI+ and any companion packs. Installing this mod alone does not unload textures from enabled packs.
+The demos style vanilla three- and six-row chest panels, their slot highlight, the in-game player hotbar background, and the XP bar. Ender chests and barrels use the vanilla three-row layout. Other layouts are untouched. Minecraft still draws items, labels, tooltips, hotbar selection and offhand sprites, status icons, and icons baked into existing textures.
 
-## Build
+### Authoring subset
 
-Use JDK 25 and run `./gradlew build` or `.\gradlew.bat build` on Windows. The client JAR is under `build/libs/`. Gradle resolves the pinned Modern UI release from Modrinth. It stays a separate runtime dependency.
+- One `<svg xmlns="http://www.w3.org/2000/svg" viewBox="minX minY width height">` root. Its viewBox fits the destination with centered, uniform scaling. Nested `<g>` elements support inherited presentation attributes and `transform="translate(x [y])"` on groups and shapes.
+- `<rect>` (`x`, `y`, `width`, `height`, optional equal `rx`/`ry` that fit both axes), `<circle>` (`cx`, `cy`, `r`), `<ellipse>` (`cx`, `cy`, `rx`, `ry`), and `<line>` (`x1`, `y1`, `x2`, `y2`). Lines use butt caps and support `stroke` and `stroke-width`. Other shapes accept solid `fill` (`#RRGGBB` or `none`) and no visible stroke.
+- `<path d="…">`: one simple closed contour; absolute `M`, `L`, `H`, `V`, `Q` and `Z` (or `z`). No holes, self-intersections, multiple contours or path strokes. Coordinates are unitless. CSS, gradients, text, images, external references and other SVG features are intentionally unsupported.
+- In `src/svg/assets/`, the Gradle preprocessor also accepts filled `<polygon>` and `<polyline>` with `points`. It converts them to closed paths, promotes simple axis-aligned four-edge paths to `rect`, and promotes exact circles written as two absolute `A` semicircles to `circle`. Pack overrides use the **normalized** subset above, not these authoring conveniences.
+
+`preprocessSvg` validates sources, preserves source comments, and writes normalized SVGs under `build/generated/cozyuiSvg/` before packaging. The same JDK StAX parser validates assets and runtime overrides, with DTDs and external entities disabled. Add a feature only when an asset needs it.
+
+### Rendering and caching
+
+Reloads resolve translation and inherited styles into flat draw commands, and publish a new resource snapshot. `SvgPicture.prepare(width, height, guiScale)` caches geometry by layout size and GUI scale. Prepare once when layout changes; keep the prepared object for repeated drawing and reacquire it after resource reload. The fixed HUD assets are warmed on reload and switch prepared geometry only when GUI scale changes. Position, tint and clipping are draw parameters, so XP progress and hover do not retessellate.
+
+When a Modern UI `Canvas` is available, prepared SVGs use analytic Canvas primitives (ellipses are scaled circles) and `drawMesh` for paths. Curves are flattened at device-pixel tolerance; the triangles have an approximately one-device-pixel alpha fringe. Modern UI's Minecraft bridge does not expose a `Canvas` inside vanilla GUI extraction. There, the same SVG uses analytic shader quads and cached path triangles, batched in one `GuiElementRenderState` per picture through `MuiModApi`. This preserves Minecraft's sprite order and scissor without rasterizing vectors into an intermediate texture.
+
+## Build and check
+
+Use JDK 25 and run `./gradlew build` or `./gradlew.bat build`. The JAR is under `build/libs/`; Modern UI stays a separate runtime dependency. `testSvg` runs the headless parser, normalization and mesh checks. In a client, open a single and double chest, hover a slot with an item, and check the hotbar with an offhand item and partially filled XP bar. Change GUI scale and reload a resource pack with an obvious SVG color change. Try an invalid override too: the affected element should show an error rather than silently displaying the bundled demo.
 
 ## Credits and license
 
-The visual reference is [CozyUI+ by Fogg05](https://github.com/Fogg05/CozyUI-Plus). This independent project contains no CozyUI+ textures or fonts. Its code is licensed under [GPL-3.0-only](LICENSE). The Gradle wrapper retains its upstream license.
+**In memory of Fogg05 (零雾〇五), creator of [CozyUI+](https://github.com/Fogg05/CozyUI-Plus).** His work inspired the look of CozyUI Modern. We mourn his passing and are grateful for what he shared with the Minecraft community. Rest in peace, Fogg05.
 
-Use [Tabler Icons](https://github.com/tabler/tabler-icons) for future controls and include the upstream license with any distributed icons. The chest prototype includes no icons.
+CozyUI Modern is an independent project and contains no CozyUI+ textures or fonts. Its code and original SVGs are licensed under [GPL-3.0-only](LICENSE). The Gradle wrapper retains its upstream license.
+
+Use [Tabler Icons](https://github.com/tabler/tabler-icons) for future controls and include the upstream license with any distributed icons. This release adds no icons.

@@ -1,0 +1,34 @@
+# Vanilla artwork slots for CozyUI Modern
+
+Artists work under `src/svg/assets/assets/cozyui_modern/svg/`. A resource pack uses the same layout starting at `assets/cozyui_modern/svg/`. See the [README](../README.md#authoring-subset) for the supported SVG subset. Use original or appropriately licensed artwork, and keep per-file attribution and license notices.
+
+## Active slots
+
+These slots already have a draw hook. Replace or override the listed file to preview new artwork without a code change. The viewBox sizes below are in Minecraft GUI units, not monitor pixels.
+
+| Path relative to `svg/` | ViewBox | Placement |
+| --- | --- | --- |
+| `gui/container/chest/three_rows.svg` | `0 0 176 168` | Three-row chest, barrel, or Ender chest panel beneath the labels and items |
+| `gui/container/chest/six_rows.svg` | `0 0 176 222` | Six-row chest panel beneath the labels and items |
+| `gui/container/chest/slot_hover.svg` | `0 0 20 20` | Around the hovered slot in either chest layout, behind the item |
+| `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop; selection and offhand sprites are separate |
+| `hud/experience/track.svg` | `0 0 182 5` | Track when vanilla shows the experience bar |
+| `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill; Minecraft's current XP clips it from the right |
+
+Active slots report missing or bad SVGs in place rather than falling back. Vanilla elements without a CozyUI Modern draw hook are not considered missing.
+
+## Reserved space for the rest of vanilla
+
+Use one subdirectory per vanilla surface, with separate filenames for layers such as `background.svg`, `frame.svg`, `track.svg`, or `fill.svg`. Prefer the vanilla menu or sprite ID where it describes the surface; otherwise use the vanilla screen class name in `snake_case`, without the final `Screen`. Append a layout or state suffix only when it needs distinct artwork. The rule applies to any vanilla screen or HUD element, not only the examples below.
+
+| Reserved path | Scope and examples |
+| --- | --- |
+| `gui/container/<menu>/<layer>.svg` | Survival and creative inventories, chest row variants, crafting table, furnace variants, brewing stand, anvil, enchanting, beacon, merchant, mounts, and every other inventory menu |
+| `gui/screen/<screen>/<layer>.svg` | Title, pause, world selection and creation, multiplayer, server edit, settings, resource and data packs, accessibility, chat input, sign and book editors, advancements, stats, credits, death, loading, confirmation, and other screens |
+| `gui/widget/<widget>/<layer>.svg` | Shared buttons, tabs, sliders, scrollbars, text fields, lists, and reusable frames |
+| `gui/overlay/<overlay>/<layer>.svg` | GUI overlays such as item tooltips, recipe book, notifications, and screen-local popups |
+| `hud/<element>/<layer>.svg` | Hotbar, experience, vehicle jump and locator bars, spectator HUD, status bars and effect backdrops, boss bars, scoreboard, chat, player list, subtitles, and other in-game overlays |
+
+Reserved paths are for contributions, not active mappings. **Dropping in a file for a reserved slot does not replace a vanilla draw by itself.** For a new slot, include the intended screen or HUD element, size and alignment, and which vanilla draws should stay in front of or behind the art. That defines where the draw hook will go. Icons already baked into textures, including icons inside a larger GUI texture, stay textured.
+
+If an artwork needs an SVG feature that the README doesn't list, flag it for review. Don't assume the SVG renderer accepts arbitrary exports from a drawing tool.

@@ -1,0 +1,5 @@
+{
+  "cozyui_modern.svg.error.missing": "Missing SVG: %s",
+  "cozyui_modern.svg.error.invalid": "Invalid SVG: %s",
+  "cozyui_modern.svg.error.unpreparable": "Cannot draw SVG: %s"
+}

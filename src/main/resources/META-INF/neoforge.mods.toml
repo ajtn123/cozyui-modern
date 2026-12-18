@@ -4,7 +4,7 @@ license = "GPL-3.0-only"
 modId = "cozyui_modern"
 version = "${version}"
 displayName = "CozyUI Modern"
-description = "Procedural chest panels and highlights drawn with Modern UI."
+description = "Resource-reloadable vector GUI and HUD art drawn alongside Minecraft sprites."
 
 [[mixins]]
 config = "cozyui_modern.mixins.json"

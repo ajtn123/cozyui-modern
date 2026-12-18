@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package dev.ajtn123.cozyui.svg;
+
+import static dev.ajtn123.cozyui.svg.Svg.*;
+
+import icyllis.modernui.graphics.BlendMode;
+import icyllis.modernui.graphics.Canvas;
+import icyllis.modernui.graphics.Paint;
+import java.nio.FloatBuffer;
+import java.nio.IntBuffer;
+import java.nio.ShortBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import net.minecraft.util.ARGB;
+
+/** A reload-scoped picture. Prepare at layout/scale changes, draw the prepared picture repeatedly. */
+public final class SvgPicture {
+    private final Svg svg;
+    private final LinkedHashMap<Size, Prepared> sizes = new LinkedHashMap<>(8, .75f, true);
+    private Size lastSize;
+    private Prepared last;
+
+    SvgPicture(Svg svg) { this.svg = svg; }
+
+    public synchronized Prepared prepare(int width, int height, int guiScale) {
+        if (width <= 0 || height <= 0 || guiScale <= 0) throw new IllegalArgumentException("nonpositive SVG draw size/scale");
+        if (lastSize != null && lastSize.width == width && lastSize.height == height && lastSize.guiScale == guiScale) return last;
+        var size = new Size(width, height, guiScale);
+        Prepared prepared = sizes.computeIfAbsent(size, this::compile);
+        if (sizes.size() > 8) sizes.pollFirstEntry();
+        lastSize = size;
+        return last = prepared;
+    }
+
+    private record Size(int width, int height, int guiScale) {}
+
+    private Prepared compile(Size size) {
+        double fit = Math.min(size.width / svg.width(), size.height / svg.height());
+        double dx = (size.width - svg.width() * fit) / 2 - svg.x() * fit;
+        double dy = (size.height - svg.height() * fit) / 2 - svg.y() * fit;
+        var canvas = new ArrayList<CanvasOp>();
+        var gui = new ArrayList<Vertex>();
+        for (Shape shape : svg.shapes()) {
+            switch (shape) {
+                case Rect r -> {
+                    float x = (float) (r.x() * fit + dx), y = (float) (r.y() * fit + dy);
+                    float w = (float) (r.width() * fit), h = (float) (r.height() * fit), rx = (float) (r.radius() * fit);
+                    canvas.add(new Box(x, y, w, h, rx, rx, false, r.color()));
+                    quad(gui, x + w / 2, y + h / 2, w / 2, h / 2, rx, rx, 1, 0, size.guiScale, r.color());
+                }
+                case Ellipse e -> {
+                    float x = (float) (e.x() * fit + dx), y = (float) (e.y() * fit + dy);
+                    float rx = (float) (e.rx() * fit), ry = (float) (e.ry() * fit);
+                    canvas.add(new Box(x - rx, y - ry, rx * 2, ry * 2, rx, ry, true, e.color()));
+                    quad(gui, x, y, rx, ry, rx, ry, 1, 0, size.guiScale, e.color());
+                }
+                case Line l -> {
+                    float x = (float) (l.from().x() * fit + dx), y = (float) (l.from().y() * fit + dy);
+                    float ex = (float) (l.to().x() * fit + dx), ey = (float) (l.to().y() * fit + dy);
+                    float length = (float) Math.hypot(ex - x, ey - y), width = (float) (l.width() * fit);
+                    if (length == 0 || width == 0) continue;
+                    canvas.add(new Stroke(x, y, ex, ey, width, l.color()));
+                    quad(gui, (x + ex) / 2, (y + ey) / 2, length / 2, width / 2, 0, 0,
+                            (ex - x) / length, (ey - y) / length, size.guiScale, l.color());
+                }
+                case Path p -> {
+                    var mesh = SvgMesh.build(p, fit, dx, dy, size.guiScale);
+                    float[] xy = mesh.xy();
+                    int[] coverage = new int[xy.length / 2];
+                    Arrays.fill(coverage, 0, mesh.opaqueVertices(), 0xffffffff);
+                    canvas.add(new Triangles(FloatBuffer.wrap(xy).asReadOnlyBuffer(), IntBuffer.wrap(coverage).asReadOnlyBuffer(),
+                            ShortBuffer.wrap(mesh.indices()).asReadOnlyBuffer(), p.color()));
+                    Vertex[] points = new Vertex[coverage.length];
+                    for (int i = 0; i < points.length; i++) {
+                        int color = i < mesh.opaqueVertices() ? p.color() : p.color() & 0xffffff;
+                        points[i] = new Vertex(xy[2 * i], xy[2 * i + 1], 0, 0, -1, -1, color);
+                    }
+                    short[] indices = mesh.indices();
+                    int fringeStart = (mesh.opaqueVertices() - 2) * 3;
+                    for (int i = 0; i < fringeStart; i += 3) {
+                        gui.add(points[indices[i]]);
+                        gui.add(points[indices[i + 1]]);
+                        gui.add(points[indices[i + 2]]);
+                        gui.add(points[indices[i + 2]]); // Minecraft GUI batches quads; second triangle is degenerate.
+                    }
+                    for (int i = fringeStart; i < indices.length; i += 6) {
+                        gui.add(points[indices[i]]);
+                        gui.add(points[indices[i + 1]]);
+                        gui.add(points[indices[i + 2]]);
+                        gui.add(points[indices[i + 5]]);
+                    }
+                }
+            }
+            if (gui.size() > 65536) throw SvgParser.invalid("SVG exceeds prepared vertex budget");
+        }
+        return new Prepared(canvas.toArray(CanvasOp[]::new), gui.toArray(Vertex[]::new), size.width, size.height);
+    }
+
+    private static void quad(ArrayList<Vertex> out, float cx, float cy, float hw, float hh, float rx, float ry,
+                             float cos, float sin, int scale, int color) {
+        if (!(hw > 0 && hh > 0)) return;
+        float x = hw + 1f / scale, y = hh + 1f / scale;
+        int u = Math.round(rx / hw * 32767), v = Math.round(ry / hh * 32767);
+        corner(out, cx, cy, -x, -y, -x / hw, -y / hh, cos, sin, u, v, color);
+        corner(out, cx, cy, -x, y, -x / hw, y / hh, cos, sin, u, v, color);
+        corner(out, cx, cy, x, y, x / hw, y / hh, cos, sin, u, v, color);
+        corner(out, cx, cy, x, -y, x / hw, -y / hh, cos, sin, u, v, color);
+    }
+
+    private static void corner(ArrayList<Vertex> out, float cx, float cy, float x, float y, float u, float v,
+                               float cos, float sin, int rx, int ry, int color) {
+        out.add(new Vertex(cx + x * cos - y * sin, cy + x * sin + y * cos, u, v, rx, ry, color));
+    }
+
+    record Vertex(float x, float y, float u, float v, int rx, int ry, int color) {}
+
+    public static final class Prepared {
+        private final CanvasOp[] canvas;
+        final Vertex[] gui;
+        final int width, height;
+        final boolean insideViewport;
+
+        private Prepared(CanvasOp[] canvas, Vertex[] gui, int width, int height) {
+            this.canvas = canvas;
+            this.gui = gui;
+            this.width = width;
+            this.height = height;
+            this.insideViewport = Arrays.stream(gui).allMatch(v -> v.x >= 0 && v.y >= 0 && v.x <= width && v.y <= height);
+        }
+
+        /** Call in the same Canvas as other views/sprites. Clip and apply offsets on that Canvas. */
+        public void draw(Canvas target, float x, float y, int tint) {
+            int save = target.save();
+            Paint paint = Paint.obtain();
+            try {
+                target.translate(x, y);
+                if (!target.clipRect(0, 0, width, height)) return;
+                paint.setAntiAlias(true);
+                for (CanvasOp op : canvas) {
+                    paint.setColor(tint == -1 ? op.color() : ARGB.multiply(tint, op.color()));
+                    op.draw(target, paint);
+                }
+            } finally {
+                paint.recycle();
+                target.restoreToCount(save);
+            }
+        }
+    }
+
+    private interface CanvasOp {
+        int color();
+        void draw(Canvas canvas, Paint paint);
+    }
+
+    private record Box(float x, float y, float w, float h, float rx, float ry, boolean ellipse, int color) implements CanvasOp {
+        @Override public void draw(Canvas canvas, Paint paint) {
+            if (ellipse) {
+                if (rx == ry) canvas.drawCircle(x + rx, y + ry, rx, paint);
+                else {
+                    int save = canvas.save();
+                    canvas.scale(1, ry / rx, x + rx, y + ry);
+                    canvas.drawCircle(x + rx, y + ry, rx, paint);
+                    canvas.restoreToCount(save);
+                }
+            } else if (rx == 0) canvas.drawRect(x, y, x + w, y + h, paint);
+            else canvas.drawRoundRect(x, y, x + w, y + h, rx, paint);
+        }
+    }
+
+    private record Stroke(float x, float y, float endX, float endY, float width, int color) implements CanvasOp {
+        @Override public void draw(Canvas canvas, Paint paint) { canvas.drawLine(x, y, endX, endY, Paint.Cap.BUTT, width, paint); }
+    }
+
+    private record Triangles(FloatBuffer xy, IntBuffer colors, ShortBuffer indices, int color) implements CanvasOp {
+        @Override public void draw(Canvas canvas, Paint paint) {
+            canvas.drawMesh(Canvas.VertexMode.TRIANGLES, xy, null, colors, indices, BlendMode.MODULATE, paint);
+        }
+    }
+}
