@@ -3,7 +3,7 @@ package dev.ajtn123.cozyui.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.ajtn123.cozyui.svg.UiArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -23,12 +23,13 @@ abstract class AdvancementMapMixin {
             "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
     private boolean cozyui$mapBackground(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier texture,
                                          int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight,
-                                         @Share("mapBackground") LocalIntRef state) {
-        if (state.get() == 0) {
+                                         @Share("drawNativeMap") LocalRef<Boolean> drawNative) {
+        Boolean nativeMap = drawNative.get();
+        if (nativeMap == null) {
             // Submit the whole styled map at the first background blit, within vanilla's pose and scissor.
-            boolean replaced = UiArt.drawAdvancementMap(graphics, texture, Mth.floor(this.scrollX), Mth.floor(this.scrollY));
-            state.set(replaced ? 2 : 1);
+            nativeMap = !UiArt.drawAdvancementMap(graphics, texture, Mth.floor(this.scrollX), Mth.floor(this.scrollY));
+            drawNative.set(nativeMap);
         }
-        return state.get() == 1;
+        return nativeMap;
     }
 }

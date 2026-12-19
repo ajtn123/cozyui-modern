@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import icyllis.modernui.mc.MuiModApi;
+import java.util.function.Consumer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
@@ -22,7 +23,7 @@ import org.joml.Matrix3x2fc;
 /** Modern UI's Minecraft bridge submits one painter-ordered batch to the regular GUI pass. */
 public final class GuiSvg {
     private static final Identifier SHADER = Identifier.fromNamespaceAndPath("cozyui_modern", "core/svg");
-    public static final RenderPipeline PIPELINE = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
+    private static final RenderPipeline PIPELINE = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
             .withLocation(Identifier.fromNamespaceAndPath("cozyui_modern", "pipeline/svg"))
             .withVertexShader(SHADER).withFragmentShader(SHADER).withCull(false)
             .withVertexFormat(DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP, VertexFormat.Mode.QUADS)
@@ -42,6 +43,12 @@ public final class GuiSvg {
                     .add("UV0", VertexFormatElement.UV0).add("UV1", VertexFormatElement.UV1).add("UV2", VertexFormatElement.UV2)
                     .build(), VertexFormat.Mode.QUADS)
             .build();
+
+    public static void registerPipelines(Consumer<RenderPipeline> register) {
+        register.accept(PIPELINE);
+        register.accept(INVERT_PIPELINE);
+        register.accept(INSET_PIPELINE);
+    }
 
     /** Uses the existing GUI pose and scissor. The optional visible width clips, never resizes, the artwork. */
     public static void draw(GuiGraphicsExtractor graphics, SvgPicture.Prepared picture, int x, int y, int tint, int visibleWidth) {

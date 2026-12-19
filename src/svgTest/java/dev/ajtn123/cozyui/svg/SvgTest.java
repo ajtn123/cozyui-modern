@@ -212,7 +212,8 @@ final class SvgTest {
                 "<rect width='2' height='3' fill-opacity='50%'/>", "<line x2='2' stroke='#000000' stroke-opacity='0.5'/>",
                 "<rect width='2px' height='3'/>", "<rect width='1e100' height='3'/>",
                 "<g transform='rotate(15)'/>", "<polygon points='0 0 2 0 2 2'/>",
-                "<path d='M0 0 L8 8 L0 6 L8 0 Z'/>", "<path d='M0 0 L5 0 L0 5 Z M0 0 Z'/>",
+                "<path d='M0 0 L8 8 L0 6 L8 0 Z'/>", "<path d='M0 0 H8 V8 L4 0 L0 8 Z'/>",
+                "<path d='M0 0 L5 0 L0 5 Z M0 0 Z'/>",
                 "<path d='M0 0 A2 2 0 0 1 1 1 Z'/>", "<path d='M,0 0 L5 0 L0 5 Z'/>",
                 "<rect width='2' height='3'><circle r='1'/></rect>", "<use xmlns='urn:unknown'/>"
         }) {

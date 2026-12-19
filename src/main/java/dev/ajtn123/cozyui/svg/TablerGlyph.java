@@ -94,6 +94,7 @@ public final class TablerGlyph {
     }
 
     public void drawCentered(GuiGraphicsExtractor graphics, float centerX, float centerY, Size size, int tint, boolean shadow) {
+        if (tint >>> 24 == 0) return;
         // Scale the text uniformly by its ink bounds, not its advance or the ignored TTF provider size.
         float scale = size.units / longestSide;
         var pose = graphics.pose();

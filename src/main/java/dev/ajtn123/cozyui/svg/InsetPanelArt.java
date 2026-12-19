@@ -161,13 +161,9 @@ public enum InsetPanelArt {
             UiArt.drawDiagnostic(graphics, error, clipX + 2, y + 2);
             return false;
         }
-        boolean slice = clipWidth != width || clipX != x;
-        if (slice) graphics.enableScissor(clipX, y, clipX + clipWidth, y + height);
-        try {
-            GuiSvg.draw(graphics, prepared, x, y, tint, width);
-        } finally {
-            if (slice) graphics.disableScissor();
-        }
+        // Intersect the slice in GuiSvg instead of pushing another GUI scissor.
+        int from = clipX - x;
+        GuiSvg.draw(graphics, prepared, x, y, tint, from, from + clipWidth);
         return true;
     }
 }

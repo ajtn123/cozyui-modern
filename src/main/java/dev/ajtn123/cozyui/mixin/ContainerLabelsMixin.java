@@ -50,16 +50,20 @@ abstract class ContainerLabelsMixin {
             "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V"))
     private boolean cozyui$inventoryLabel(GuiGraphicsExtractor graphics, Font font, Component text,
                                           int x, int y, int color, boolean shadow) {
-        // Beacon already omits this label in vanilla. Other containers keep theirs for now.
-        Object screen = this;
+        var screen = (AbstractContainerScreen<?>) (Object) this;
+        if (screen.getImageWidth() != 176) return true;
+        // Match the size checks used when we replace the corresponding backgrounds.
+        if (screen instanceof HopperScreen) return screen.getImageHeight() != 133;
+        if (screen instanceof ShulkerBoxScreen) return screen.getImageHeight() != 167;
+        if (ChestPanel.art(screen) != null) return false;
+        if (screen.getImageHeight() != 166) return true;
         return !(screen instanceof AnvilScreen || screen instanceof FurnaceScreen
                 || screen instanceof BlastFurnaceScreen || screen instanceof SmokerScreen || screen instanceof BrewingStandScreen
                 || screen instanceof CraftingScreen || screen instanceof CrafterScreen || screen instanceof CartographyTableScreen
                 || screen instanceof DispenserScreen || screen instanceof EnchantmentScreen
-                || screen instanceof GrindstoneScreen || screen instanceof HopperScreen || screen instanceof LoomScreen
-                || screen instanceof SmithingScreen || screen instanceof StonecutterScreen || screen instanceof ShulkerBoxScreen
+                || screen instanceof GrindstoneScreen || screen instanceof LoomScreen
+                || screen instanceof SmithingScreen || screen instanceof StonecutterScreen
                 || (screen instanceof HorseInventoryScreen horse && InventoryArt.supportsHorse(horse))
-                || (screen instanceof NautilusInventoryScreen nautilus && InventoryArt.supportsNautilus(nautilus))
-                || ChestPanel.art(screen) != null);
+                || (screen instanceof NautilusInventoryScreen nautilus && InventoryArt.supportsNautilus(nautilus)));
     }
 }

@@ -11,6 +11,7 @@ import java.util.List;
 final class SvgMesh {
     private static final int MAX_POINTS = 512;
     private static final double EPS = 1e-9;
+    private static final double EPS_SQUARED = EPS * EPS;
     record Mesh(float[] xy, short[] indices, int opaqueVertices) {}
 
     static void validate(Path path) {
@@ -86,7 +87,7 @@ final class SvgMesh {
             for (int i = 0; points.size() >= 3 && i < points.size(); i++) {
                 int n = points.size();
                 var a = points.get((i + n - 1) % n); var b = points.get(i); var c = points.get((i + 1) % n);
-                if (distance(b, a, c) < EPS) {
+                if (distanceSquared(b, a, c) < EPS_SQUARED) {
                     points.remove(i);
                     changed = true;
                     break;
@@ -113,7 +114,7 @@ final class SvgMesh {
 
     private static void flattenCurve(ArrayList<Point> points, Point start, Point control, Point end,
                                      double tolerance, int depth) {
-        if (depth == 12 || distance(control, start, end) <= tolerance) {
+        if (depth == 12 || distanceSquared(control, start, end) <= tolerance * tolerance) {
             add(points, end);
             return;
         }
@@ -127,16 +128,17 @@ final class SvgMesh {
         return (b.x() - a.x()) * (c.y() - a.y()) - (b.y() - a.y()) * (c.x() - a.x());
     }
 
-    private static double distance(Point p, Point a, Point b) {
+    private static double distanceSquared(Point p, Point a, Point b) {
         double dx = b.x() - a.x(), dy = b.y() - a.y(), len2 = dx * dx + dy * dy;
         double t = len2 == 0 ? 0 : Math.clamp(((p.x() - a.x()) * dx + (p.y() - a.y()) * dy) / len2, 0, 1);
-        return Math.hypot(p.x() - (a.x() + t * dx), p.y() - (a.y() + t * dy));
+        double ex = p.x() - (a.x() + t * dx), ey = p.y() - (a.y() + t * dy);
+        return ex * ex + ey * ey;
     }
 
     private static boolean intersects(Point a, Point b, Point c, Point d) {
         return (cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0)
-                || distance(a, c, d) < EPS || distance(b, c, d) < EPS
-                || distance(c, a, b) < EPS || distance(d, a, b) < EPS;
+                || distanceSquared(a, c, d) < EPS_SQUARED || distanceSquared(b, c, d) < EPS_SQUARED
+                || distanceSquared(c, a, b) < EPS_SQUARED || distanceSquared(d, a, b) < EPS_SQUARED;
     }
 
     private static void triangulate(List<Point> p, short[] out) {

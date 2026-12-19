@@ -298,8 +298,9 @@ public enum UiArt {
             drawDiagnostic(graphics, art.error, 2, 2);
             return true;
         }
-        int left = Math.floorMod(scrollX, art.width) - art.width;
-        int top = Math.floorMod(scrollY, art.height) - art.height;
+        // Start on the first visible tile, including a tile aligned exactly to the clip edge.
+        int left = Math.floorMod(scrollX, -art.width);
+        int top = Math.floorMod(scrollY, -art.height);
         for (int y = top; y < mapHeight; y += art.height) {
             for (int x = left; x < mapWidth; x += art.width) {
                 GuiSvg.draw(graphics, art.prepared, x, y, -1, art.width);
@@ -398,6 +399,7 @@ public enum UiArt {
     }
 
     private boolean drawRegion(GuiGraphicsExtractor graphics, int x, int y, int from, int to, int fromY, int tint, boolean invert) {
+        if (tint >>> 24 == 0) return false;
         update();
         if (prepared != null) {
             GuiSvg.drawRegion(graphics, prepared, x, y, tint, from, to, fromY, invert);

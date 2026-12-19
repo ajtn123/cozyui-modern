@@ -15,6 +15,6 @@ public final class CozyUIModern {
     public CozyUIModern(IEventBus bus) {
         bus.addListener((AddClientReloadListenersEvent event) ->
                 event.addListener(Identifier.fromNamespaceAndPath("cozyui_modern", "svg"), new SvgResources()));
-        bus.addListener((RegisterRenderPipelinesEvent event) -> event.registerPipeline(GuiSvg.PIPELINE));
+        bus.addListener((RegisterRenderPipelinesEvent event) -> GuiSvg.registerPipelines(event::registerPipeline));
     }
 }
