@@ -11,6 +11,8 @@ import net.minecraft.resources.Identifier;
 
 /** Fixed-layout slots with an active draw hook. Reserved paths do not belong here until wired. */
 public enum UiArt {
+    JEI_TAB_SELECTED("compat/jei/tab_selected", 24, 24),
+    JEI_TAB_UNSELECTED("compat/jei/tab_unselected", 24, 24),
     APPLESKIN_TOOLTIP_HUNGER("compat/appleskin/tooltip_hunger", 9, 9),
     APPLESKIN_SATURATION("compat/appleskin/saturation", 9, 9),
     APPLESKIN_EXHAUSTION("compat/appleskin/exhaustion", 81, 9),

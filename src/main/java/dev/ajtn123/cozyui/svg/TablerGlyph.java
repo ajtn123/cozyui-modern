@@ -79,7 +79,6 @@ public final class TablerGlyph {
     static final TablerGlyph WORLD = new TablerGlyph("\ueb54", 934, -19, 819);
     static final TablerGlyph LANGUAGE = new TablerGlyph("\uebbe", 885, 0, 821);
     static final TablerGlyph TV = new TablerGlyph("\uf1d3", 927, 0, 820);
-    static final TablerGlyph SKULL = new TablerGlyph("\uf292", 889, 0, 783);
     static final TablerGlyph MAIL_DOWN = new TablerGlyph("\uf93d", 968, -60, 733);
 
     private final Component text;

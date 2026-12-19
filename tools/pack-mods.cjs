@@ -34,3 +34,48 @@ for (const [name, rimColor, color] of [
     write(`jei/${name}`, panel.generate({width: 20, height: 20, margin: 0, radius: 4, border: .8, ledge: 0,
         outline: '#272333', rimColor, color}).svg);
 }
+
+// Category tabs join the recipe panel at the bottom, without putting a rim across the join.
+function topTab(rim, face) {
+    return svg(24, 24,
+        '  <path fill="#3b3643" d="M 0 24 V 5 Q 0 0 5 0 H 19 Q 24 0 24 5 V 24 Z"/>',
+        `  <path fill="${rim}" d="M .85 24 V 5 Q .85 .85 5 .85 H 19 Q 23.15 .85 23.15 5 V 24 Z"/>`,
+        `  <path fill="${face}" d="M 2 24 V 5 Q 2 2 5 2 H 19 Q 22 2 22 5 V 24 Z"/>`);
+}
+write('jei/tab_selected', topTab('#f3edf6', '#d5cedb'));
+write('jei/tab_unselected', topTab('#c6bbd0', '#aaa0b4'));
+write('jei/side_tab', panel.generate({width: 28, height: 28, margin: 0, radius: 5, border: .85, ledge: 1.5,
+    outline: '#3b3643', rimColor: '#f3edf6', ledgeColor: '#938b9e', color: '#d5cedb'}).svg);
+
+// Xaero's dedicated frame atlas: four-texel rails and matching corners for the square map,
+// plus radial profiles for the round map. Xaero still builds/samples the actual frame mesh.
+const frame = [];
+const frameRect = (x, y, w, h, paint) => {
+    if (!paint) return;
+    const [color, opacity] = paint;
+    frame.push(`  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}"${opacity ? ` fill-opacity="${opacity}"` : ''}/>`);
+};
+const rim = [['#26222d'], ['#bfb2d2'], ['#685a7c'], ['#342b41']];
+const lowerRim = [rim[0], ['#80728f'], ['#554966'], rim[3]];
+const styles = [rim, Array(4).fill(['#d5c8ee', .302]), [null, null, null, ['#d5c8ee', .502]]];
+for (const [style, profile] of styles.entries()) {
+    const bottom = style === 0 ? lowerRim : profile;
+    for (let d = 0; d < 4; d++) {
+        frameRect(0, style * 32 + d, 226, 1, profile[d]);
+        frameRect(0, style * 32 + 31 - d, 226, 1, bottom[d]);
+        for (const offset of [0, 32]) {
+            frameRect(style * 64 + offset + d, 97, 1, 113, profile[d]);
+            frameRect(style * 64 + offset + 31 - d, 97, 1, 113, bottom[d]);
+        }
+        for (let corner = 0; corner < 4; corner++) {
+            const x = 192 + style * 16, y = 97 + corner * 16;
+            const flipX = corner % 2 === 1, flipY = corner >= 2;
+            const part = (a, b, w, h, paint) => frameRect(
+                x + (flipX ? 16 - a - w : a), y + (flipY ? 16 - b - h : b), w, h, paint);
+            part(d, d, 16 - d, 1, (flipY ? bottom : profile)[d]);
+            part(d, d + 1, 1, 15 - d, (flipX ? bottom : profile)[d]);
+        }
+        frameRect(0, 210 + 4 * style + d, 256, 1, profile[d]);
+    }
+}
+write('xaero/minimap_frame', svg(256, 256, ...frame));

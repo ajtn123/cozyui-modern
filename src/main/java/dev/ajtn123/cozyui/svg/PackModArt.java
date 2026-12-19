@@ -8,8 +8,6 @@ import net.minecraft.util.ARGB;
 /** Selected draw slots from the GTOCEuM pack's pinned mod builds. Unknown sprites and atlas regions stay native. */
 public final class PackModArt {
     private static final Identifier APPLESKIN = Identifier.fromNamespaceAndPath("appleskin", "textures/icons.png");
-    private static final Identifier MINIMAP = Identifier.fromNamespaceAndPath("xaerobetterpvp", "gui/guis.png");
-    private static final Identifier WORLD_MAP = Identifier.fromNamespaceAndPath("xaeroworldmap", "gui/gui.png");
     private static final int ARMOR = 0xffdce7f3, EMPTY = 0xff565b65, EXTRA_ARMOR = 0xffc6a6ff;
 
     private PackModArt() {}
@@ -64,6 +62,20 @@ public final class PackModArt {
 
     public static boolean drawJei(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int tint) {
         if (!sprite.getNamespace().equals("jei")) return false;
+        switch (sprite.getPath()) {
+            case "tab_selected", "tab_unselected" -> {
+                if (width != 24 || height != 24) return false;
+                var tab = sprite.getPath().equals("tab_selected") ? UiArt.JEI_TAB_SELECTED : UiArt.JEI_TAB_UNSELECTED;
+                tab.drawTinted(graphics, x, y, tint);
+                return true;
+            }
+            case "catalyst_tab_v2", "recipe_options_tab_v2" -> {
+                if (width < 28 || height < 28 || (width - 12) % 16 != 0 || (height - 12) % 16 != 0) return false;
+                // JEI draws these after the main panel and overlaps it by six units. End at the seam.
+                int visible = width - 6;
+                return InsetPanelArt.JEI_SIDE_TAB.drawSlice(graphics, x, y, visible + 5, height, x, visible, tint);
+            }
+        }
         var art = switch (sprite.getPath()) {
             case "gui_background_v2", "single_recipe_background_v2", "recipe_preview_background_v2" -> InsetPanelArt.JEI_RECIPE_PANEL;
             case "bookmark_list_background_v2", "ingredient_list_background_v2" -> InsetPanelArt.JEI_LIST_PANEL;
@@ -86,7 +98,8 @@ public final class PackModArt {
             default -> null;
         };
         if (glyph == null) return false;
-        glyph.drawCentered(graphics, x + 4.5f, y + 3.5f, TablerGlyph.Size.MINI, ARGB.multiply(tint, 0xfffaf7ff), true);
+        // The face ends above the lower ledge. Center the ink on the face without an offset shadow.
+        glyph.drawCentered(graphics, x + 4.5f, y + 2.7f, TablerGlyph.Size.MINI, ARGB.multiply(tint, 0xfffaf7ff), false);
         return true;
     }
 
@@ -104,16 +117,6 @@ public final class PackModArt {
                 UiArt.APPLESKIN_EXHAUSTION.drawTintedSlice(graphics, x - (int) u, y, (int) u, 81, tint);
                 return true;
             }
-        }
-        if (width == 9 && height == 9 && u == 0 && v == 78 && MINIMAP.equals(texture)) {
-            // Xaero supplies both the offset shadow pass and the foreground pass.
-            TablerGlyph.SKULL.drawCentered(graphics, x + 4.5f, y + 4.5f, TablerGlyph.Size.COMPACT, tint, false);
-            return true;
-        }
-        if (width == 16 && height == 16 && v == 0 && (u == 165 || u == 181) && WORLD_MAP.equals(texture)) {
-            var glyph = u == 165 ? TablerGlyph.PLUS : TablerGlyph.MINUS;
-            glyph.drawCentered(graphics, x + 8, y + 8, TablerGlyph.Size.LARGE, tint, true);
-            return true;
         }
         return false;
     }

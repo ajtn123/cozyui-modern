@@ -27,8 +27,6 @@ GLYPHS |= {0xEA39, 0xEF01, 0xEFB4}
 GLYPHS |= {0xEAE1, 0xEB77, 0xEB78}
 # Statistics item categories and their sort chevrons.
 GLYPHS |= {0xEA5F, 0xEA62, 0xEF4F, 0xF13C, 0xFAFC, 0xFD87, 0xFD8D}
-# Xaero’s Minimap death waypoint.
-GLYPHS.add(0xF292)
 OUTPUT = Path(__file__).resolve().parents[2] / 'src/main/resources/assets/cozyui_modern/font/tabler-icons.ttf'
 
 

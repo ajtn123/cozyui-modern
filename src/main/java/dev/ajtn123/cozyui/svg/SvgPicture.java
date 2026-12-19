@@ -3,6 +3,7 @@ package dev.ajtn123.cozyui.svg;
 
 import static dev.ajtn123.cozyui.svg.Svg.*;
 
+import com.mojang.blaze3d.platform.NativeImage;
 import icyllis.modernui.graphics.BlendMode;
 import icyllis.modernui.graphics.Canvas;
 import icyllis.modernui.graphics.Paint;
@@ -43,6 +44,24 @@ public final class SvgPicture {
             }
         }
         return new SvgPicture(svg, true, animationStart);
+    }
+
+    /** Write a static, pixel-aligned atlas for a renderer that owns its mesh and expects fixed UVs. */
+    void writeRectAtlas(NativeImage image) {
+        int width = image.getWidth(), height = image.getHeight();
+        if (svg.x() != 0 || svg.y() != 0 || svg.width() != width || svg.height() != height
+                || svg.animation() != null || svg.translation() != null || svg.shapes().isEmpty()) {
+            throw SvgParser.invalid("An atlas needs its exact viewBox and static rectangles");
+        }
+        for (Shape shape : svg.shapes()) {
+            if (!(shape instanceof Rect r) || r.radius() != 0 || r.x() < 0 || r.y() < 0
+                    || r.x() + r.width() > width || r.y() + r.height() > height
+                    || (int) r.x() != r.x() || (int) r.y() != r.y()
+                    || (int) r.width() != r.width() || (int) r.height() != r.height()) {
+                throw SvgParser.invalid("An atlas needs pixel-aligned rectangles inside its viewBox");
+            }
+            image.fillRect((int) r.x(), (int) r.y(), (int) r.width(), (int) r.height(), r.color());
+        }
     }
 
     public synchronized Prepared prepare(int width, int height, int guiScale) {

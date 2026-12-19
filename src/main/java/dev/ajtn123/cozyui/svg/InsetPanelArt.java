@@ -14,6 +14,7 @@ public enum InsetPanelArt {
     JADE_CREATE("compat/jade/create"),
     JEI_RECIPE_PANEL("compat/jei/recipe_panel"),
     JEI_LIST_PANEL("compat/jei/list_panel"),
+    JEI_SIDE_TAB("compat/jei/side_tab"),
     JEI_SLOT("compat/jei/slot"),
     JEI_PRESSED("compat/jei/pressed"),
     JEI_PRESSED_HIGHLIGHTED("compat/jei/pressed_highlighted"),
@@ -162,7 +163,7 @@ public enum InsetPanelArt {
         drawSlice(graphics, x, y, width, height, clipX, clipWidth, -1);
     }
 
-    private boolean drawSlice(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int clipX, int clipWidth, int tint) {
+    boolean drawSlice(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int clipX, int clipWidth, int tint) {
         if (clipWidth <= 0 || width <= 0 || height <= 0 || tint >>> 24 == 0) return false;
         update(width, height);
         if (prepared == null) {

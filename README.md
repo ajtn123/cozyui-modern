@@ -6,7 +6,7 @@ A client-side GUI and HUD mod for Minecraft 26.1.2 on NeoForge. Install [Modern 
 
 CozyUI Modern keeps its SVG artwork under `assets/cozyui_modern/svg/`. Their paths and viewBox sizes are listed in the [vanilla artwork guide](docs/VANILLA_ART.md), which also reserves space for the rest of Minecraft's GUI and HUD. The rest is left for artists; reserved paths don't change rendering until they have a draw hook.
 
-Resource packs can replace the demo files at the same paths; F3+T reloads them. The top-priority file is authoritative. If an active slot's SVG is missing, invalid, or cannot be prepared, CozyUI Modern draws diagnostic text instead of that element. It doesn't try a lower-priority SVG or restore the replaced texture. The log includes the resource path and parse or preparation error.
+Resource packs can replace the demo files at the same paths; F3+T reloads them. The top-priority file is authoritative. When artwork is missing, invalid, or cannot be prepared, CozyUI Modern generally draws diagnostic text instead of that element, without trying a lower-priority SVG. Xaero’s minimap frame instead falls back to its native texture. The log includes the resource path on parse or preparation errors.
 
 The artwork covers selected vanilla menus, container panels, and HUD elements, including the hotbar, offhand trays, XP and locator bars, and status meters. Ender chests and barrels use the styled three-row chest layout. Minecraft still controls layout, state, input, and tooltips, and draws item and status-effect icons.
 
