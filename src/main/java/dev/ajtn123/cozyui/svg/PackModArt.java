@@ -7,15 +7,12 @@ import net.minecraft.util.ARGB;
 
 /** Selected draw slots from the GTOCEuM pack's pinned mod builds. Unknown sprites and atlas regions stay native. */
 public final class PackModArt {
-    private static final Identifier APPLESKIN = Identifier.fromNamespaceAndPath("appleskin", "textures/icons.png");
     private static final int ARMOR = 0xffdce7f3, EMPTY = 0xff565b65, EXTRA_ARMOR = 0xffc6a6ff;
 
     private PackModArt() {}
 
     public static boolean drawSprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int tint) {
         return switch (sprite.getNamespace()) {
-            case "appleskin" -> sprite.getPath().equals("tooltip_hunger_outline") && width == 9 && height == 9
-                    && drawFixed(graphics, UiArt.APPLESKIN_TOOLTIP_HUNGER, x, y, tint);
             case "overflowingbars" -> width == 9 && height == 9 && drawOverflow(graphics, sprite.getPath(), x, y, tint);
             case "jade" -> drawJade(graphics, sprite.getPath(), x, y, width, height, tint);
             case "jei" -> drawJei(graphics, sprite, x, y, width, height, tint);
@@ -101,32 +98,9 @@ public final class PackModArt {
         return true;
     }
 
-    // The callers supply unscaled source regions in 256-unit atlases. Match the source and destination to avoid catching other icons.
-    public static boolean drawAtlasRegion(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, float u, float v,
-                                          int width, int height, int tint) {
-        if (height == 9 && APPLESKIN.equals(texture)) {
-            if (width == 9 && v == 0) {
-                int from = u == 0 ? 6 : u == 9 ? 4 : u == 18 ? 2 : u == 27 ? 0 : -1;
-                if (from < 0) return false;
-                UiArt.APPLESKIN_SATURATION.drawTintedSlice(graphics, x, y, from, 9, tint);
-                return true;
-            }
-            if (width > 0 && width <= 81 && v == 18 && u == 81 - width) {
-                UiArt.APPLESKIN_EXHAUSTION.drawTintedSlice(graphics, x - (int) u, y, (int) u, 81, tint);
-                return true;
-            }
-        }
-        return false;
-    }
-
     private static boolean drawPanel(GuiGraphicsExtractor graphics, InsetPanelArt art, int x, int y, int width, int height, int tint) {
         if (width < 8 || height < 8) return false;
         art.drawTinted(graphics, x, y, width, height, tint);
-        return true;
-    }
-
-    private static boolean drawFixed(GuiGraphicsExtractor graphics, UiArt art, int x, int y, int tint) {
-        art.drawTinted(graphics, x, y, tint);
         return true;
     }
 }

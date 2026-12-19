@@ -13,9 +13,6 @@ import net.minecraft.resources.Identifier;
 public enum UiArt {
     JEI_TAB_SELECTED("compat/jei/tab_selected", 24, 24),
     JEI_TAB_UNSELECTED("compat/jei/tab_unselected", 24, 24),
-    APPLESKIN_TOOLTIP_HUNGER("compat/appleskin/tooltip_hunger", 9, 9),
-    APPLESKIN_SATURATION("compat/appleskin/saturation", 9, 9),
-    APPLESKIN_EXHAUSTION("compat/appleskin/exhaustion", 81, 9),
     PLAYER_INVENTORY("gui/container/shared/player_inventory", 176, 91),
     SURVIVAL_INVENTORY("gui/container/inventory/panel", 176, 166),
     NAUTILUS_PANEL("gui/container/nautilus/panel", 176, 78),

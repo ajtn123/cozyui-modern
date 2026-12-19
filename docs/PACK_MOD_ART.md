@@ -4,7 +4,6 @@ This first pass targets the Minecraft 26.1.2 NeoForge builds pinned in GTOCEuM. 
 
 | Mod in the pack | Version | Styled in this pass | Still native |
 | --- | --- | --- | --- |
-| AppleSkin | 3.0.9 for 26.1 | Saturation outline, exhaustion strip, tooltip hunger outline | Other food and recovery detail; AppleSkin still positions, clips, and fades the overlays |
 | Overflowing Bars | 26.1.0 | Armor and overflow hearts, including mixed armor, half hearts, blinking, and Hardcore | Toughness and tiny row counts |
 | Jade | 26.1.12 | Dark, Waila, and Create tooltip backdrops | Selected theme, opacity, foreground, progress, frames, and custom theme sprites |
 | Just Enough Items | 29.54.0.123 | Recipe, ingredient, and bookmark panels; category tabs; supported slot, button, search, scrollbar, and page-arrow sprites. Catalyst slots and recipe-option buttons float without side backplates. Navigation title and page labels have no backdrop. | Recipe content, input, item stacks, and unlisted sprite draws |

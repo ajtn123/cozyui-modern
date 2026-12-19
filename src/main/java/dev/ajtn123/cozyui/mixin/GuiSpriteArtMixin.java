@@ -67,19 +67,10 @@ abstract class GuiSpriteArtMixin {
         }
     }
 
-    @Inject(method = "blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V",
-            at = @At("HEAD"), cancellable = true)
-    private void cozyui$modAtlasRegion(RenderPipeline pipeline, Identifier texture, int x, int y, float u, float v, int width, int height,
-                                       int sourceWidth, int sourceHeight, int textureWidth, int textureHeight, int tint, CallbackInfo ci) {
-        if (pipeline == RenderPipelines.GUI_TEXTURED && textureWidth == 256 && textureHeight == 256
-                && width == sourceWidth && height == sourceHeight
-                && PackModArt.drawAtlasRegion((GuiGraphicsExtractor) (Object) this, texture, x, y, u, v, width, height, tint)) ci.cancel();
-    }
-
     @Unique
     private static boolean cozyui$drawWholeSprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int tint) {
         String path = sprite.getPath();
-        // AppleSkin and Overflowing Bars also draw the vanilla meter IDs directly, with their own tint or alpha.
+        // Preserve tint and alpha for vanilla meter IDs, including draws by other mods.
         if (path.startsWith("hud/")) return HudMeterArt.pip(graphics, sprite, x, y, width, height, tint);
         if (path.startsWith("toast/")) return ToastArt.draw(graphics, path, x, y, width, height, tint);
         if (path.startsWith("widget/")) return WidgetArt.draw(graphics, path, x, y, width, height, tint);
