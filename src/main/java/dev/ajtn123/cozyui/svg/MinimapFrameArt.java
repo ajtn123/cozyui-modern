@@ -9,7 +9,9 @@ import net.minecraft.resources.Identifier;
 
 /** Supplies only the texture of Xaero's immediate-mode frame mesh. No map data or icons enter this atlas. */
 public final class MinimapFrameArt {
-    private static final int SIZE = 256;
+    // Xaero's normalized UVs still address a logical 256-unit atlas, independent of texture resolution.
+    private static final int VIEW_SIZE = 256;
+    private static final int RASTER_SCALE = 4;
     private static final Identifier SOURCE = SvgResources.id("compat/xaero/minimap_frame");
     private static final Identifier NATIVE = Identifier.fromNamespaceAndPath("xaerobetterpvp", "gui/minimap_frame.png");
     private static final Identifier FRAME = Identifier.fromNamespaceAndPath("cozyui_modern", "compat/xaero/minimap_frame");
@@ -36,9 +38,10 @@ public final class MinimapFrameArt {
             installed = false;
         }
         if (!(entry instanceof SvgResources.Ready ready)) return;
-        var image = new NativeImage(SIZE, SIZE, true);
+        int size = VIEW_SIZE * RASTER_SCALE;
+        var image = new NativeImage(size, size, true);
         try {
-            ready.picture().writeAtlas(image);
+            ready.picture().writeAtlas(image, RASTER_SCALE);
         } catch (IllegalArgumentException ex) {
             image.close();
             LogUtils.getLogger().warn("Cannot prepare CozyUI Modern minimap frame {}: {}", SOURCE, ex.getMessage());

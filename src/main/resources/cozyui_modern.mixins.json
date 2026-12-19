@@ -6,6 +6,7 @@
     "ChestScreenMixin",
     "HighlightMixin",
     "GuiSpriteArtMixin",
+    "JeiNavigationColorMixin",
     "XaeroMinimapFrameMixin",
     "HotbarMixin",
     "SpectatorTrayMixin",

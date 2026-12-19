@@ -46,8 +46,8 @@ public final class SvgPicture {
         return new SvgPicture(svg, true, animationStart);
     }
 
-    void writeAtlas(NativeImage image) {
-        SvgAtlas.write(svg, image);
+    void writeAtlas(NativeImage image, int rasterScale) {
+        SvgAtlas.write(svg, image, rasterScale);
     }
 
     public synchronized Prepared prepare(int width, int height, int guiScale) {

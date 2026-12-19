@@ -13,13 +13,13 @@ import net.minecraft.util.ARGB;
 
 /** Rasterizes static vector art once for a renderer that requires a texture with fixed atlas UVs. */
 final class SvgAtlas {
-    private static final int SAMPLES = 4;
+    private static final int SAMPLES = 2;
 
     private SvgAtlas() {}
 
-    static void write(Svg svg, NativeImage image) {
+    static void write(Svg svg, NativeImage image, int rasterScale) {
         int width = image.getWidth(), height = image.getHeight();
-        if (svg.x() != 0 || svg.y() != 0 || svg.width() != width || svg.height() != height
+        if (svg.x() != 0 || svg.y() != 0 || svg.width() * rasterScale != width || svg.height() * rasterScale != height
                 || svg.animation() != null || svg.translation() != null || svg.shapes().isEmpty()) {
             throw SvgParser.invalid("An atlas needs its exact viewBox and static shapes");
         }
@@ -28,11 +28,11 @@ final class SvgAtlas {
         var graphics = buffer.createGraphics();
         try {
             graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
-            graphics.scale(SAMPLES, SAMPLES);
+            graphics.scale(rasterScale * SAMPLES, rasterScale * SAMPLES);
             for (var source : svg.shapes()) {
                 var shape = geometry(source);
                 var bounds = shape.getBounds2D();
-                if (bounds.getMinX() < 0 || bounds.getMinY() < 0 || bounds.getMaxX() > width || bounds.getMaxY() > height) {
+                if (bounds.getMinX() < 0 || bounds.getMinY() < 0 || bounds.getMaxX() > svg.width() || bounds.getMaxY() > svg.height()) {
                     throw SvgParser.invalid("Atlas shapes must stay inside their viewBox");
                 }
                 graphics.setColor(new Color(source.color(), true));
