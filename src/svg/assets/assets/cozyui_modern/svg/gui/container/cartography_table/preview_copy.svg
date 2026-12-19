@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/container-sprites.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 66">
+  <rect x="0" y="0" width="50" height="50" rx="4" fill="#3c302b"/>
+  <rect x="1" y="1" width="48" height="48" rx="3" fill="#b9986c"/>
+  <rect x="2" y="2" width="46" height="46" rx="2" fill="#e5cda1"/>
+</svg>

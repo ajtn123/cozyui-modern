@@ -4,6 +4,7 @@ package dev.ajtn123.cozyui.mixin;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.ajtn123.cozyui.svg.ContainerArt;
+import dev.ajtn123.cozyui.svg.ContainerSpriteArt;
 import dev.ajtn123.cozyui.svg.UiArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
@@ -32,7 +33,9 @@ abstract class EnchantmentScreenMixin {
             "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private boolean cozyui$enchantingChoice(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite,
                                             int x, int y, int width, int height) {
-        if (!cozyui$standardSize() || width != 108 || height != 19 || !sprite.getNamespace().equals("minecraft")) return true;
+        if (!cozyui$standardSize() || !sprite.getNamespace().equals("minecraft")) return true;
+        if (width == 16 && height == 16) return !ContainerSpriteArt.drawEnchantingTier(graphics, sprite, x, y, width, height);
+        if (width != 108 || height != 19) return true;
         UiArt art = switch (sprite.getPath()) {
             case "container/enchanting_table/enchantment_slot" -> UiArt.ENCHANTING_CHOICE;
             case "container/enchanting_table/enchantment_slot_disabled" -> UiArt.ENCHANTING_CHOICE_DISABLED;

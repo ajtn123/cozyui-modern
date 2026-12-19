@@ -49,6 +49,11 @@ public final class TablerGlyph {
     static final TablerGlyph MESSAGE_CIRCLE = new TablerGlyph("\ueaed", 835, 25, 775);
     static final TablerGlyph MESSAGE_CIRCLE_OFF = new TablerGlyph("\ued40", 835, -17, 817);
 
+    static final TablerGlyph NUMBER_1 = new TablerGlyph("\uedf1", 293, 25, 775);
+    static final TablerGlyph NUMBER_2 = new TablerGlyph("\uedf2", 416, 25, 775);
+    static final TablerGlyph NUMBER_3 = new TablerGlyph("\uedf3", 416, 24, 775);
+    static final TablerGlyph LOCK = new TablerGlyph("\ueae2", 668, -16, 817);
+
     private final Component text;
     private final float inkCenterX;
     private final float inkCenterY;

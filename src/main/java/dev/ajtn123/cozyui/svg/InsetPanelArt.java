@@ -9,6 +9,8 @@ import net.minecraft.resources.Identifier;
 
 /** Resource-backed rectangular panels with fixed radii and insets at Minecraft's layout size. */
 public enum InsetPanelArt {
+    BUNDLE_FILL("gui/container/bundle/fill"),
+    BUNDLE_FULL("gui/container/bundle/full"),
     RECIPE_CHOICES("gui/overlay/recipe_book/choices"),
     SOCIAL_PANEL("gui/screen/social/panel"),
     SLIDER_TRACK("gui/widget/slider/track"),

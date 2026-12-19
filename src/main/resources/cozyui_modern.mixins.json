@@ -44,6 +44,7 @@
     "CraftingBackgroundMixin",
     "CrafterIndicatorsMixin",
     "CartographyTableScreenMixin",
+    "BundleTooltipMixin",
     "CreativeInventoryScreenMixin",
     "DispenserScreenMixin",
     "EnchantmentScreenMixin",

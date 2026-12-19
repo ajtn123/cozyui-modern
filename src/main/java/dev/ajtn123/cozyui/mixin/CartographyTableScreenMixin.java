@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.ajtn123.cozyui.svg.ContainerArt;
+import dev.ajtn123.cozyui.svg.ContainerSpriteArt;
 import dev.ajtn123.cozyui.svg.UiArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.CartographyTableScreen;
@@ -53,6 +54,15 @@ abstract class CartographyTableScreenMixin {
         if (!panelDrawn.get()) return;
         var screen = (CartographyTableScreen) (Object) this;
         ContainerArt.drawCartographyIcons(graphics, screen.getLeftPos(), screen.getTopPos(), invalid.get());
+    }
+
+    @WrapWithCondition(method = "extractResultingMap", at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+    private boolean cozyui$previewFrames(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite,
+                                         int x, int y, int width, int height) {
+        var screen = (CartographyTableScreen) (Object) this;
+        return screen.getImageWidth() != 176 || screen.getImageHeight() != 166
+                || !ContainerSpriteArt.drawMapPreview(graphics, sprite, x, y, width, height);
     }
 
     @WrapOperation(method = "extractBackground", at = @At(value = "INVOKE", target =

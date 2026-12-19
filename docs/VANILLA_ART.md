@@ -28,6 +28,11 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/{crafter,crafting_table}/workstation.svg` | `0 0 176 76` | Separate 3 × 3 crafting faces and result wells over the shared player inventory |
 | `gui/container/crafter/disabled_slot.svg` | `0 0 18 18` | Dark face for each disabled Crafter input slot |
 | `gui/container/cartography_table/workstation.svg` | `0 0 176 76` | Standard-size upper face with its own outline above the shared inventory |
+| `gui/container/cartography_table/preview_{map,scale}.svg` | `0 0 66 66` | Parchment frames behind the native map layers |
+| `gui/container/cartography_table/preview_copy.svg` | `0 0 50 66` | Single sheet in each layer of the stacked map preview |
+| `gui/container/bundle/{slot,slot_selected}.svg` | `-1 -1 26 26` | Bundle tooltip wells with a uniform rim and no foreground overlay |
+| `gui/container/bundle/track.svg` | `-1 -1 98 15` | Bundle fullness track |
+| `gui/container/bundle/{fill,full}.svg` | `-1 -1 96 15` template | Bundle fullness fill prepared at the native width |
 | `gui/container/dispenser/workstation.svg` | `0 0 176 78` | Centered 3 × 3 upper panel shared by the Dispenser and Dropper |
 | `gui/container/grindstone/workstation.svg` | `0 0 176 76` | Two input wells and a result well above the shared inventory |
 | `gui/container/hopper/workstation.svg` | `0 0 176 45` | Compact centered five-slot grid and title space |
@@ -171,11 +176,11 @@ Both blocks use Minecraft’s same generic 3 × 3 screen and `container/dispense
 
 ### Enchanting Table
 
-`node tools/workstations.cjs` places the book, joined item and lapis wells, and enchantment choices directly on the upper frame without inner panels. The input wells share a rim and a center divider. The flat face ends three units below the last choice, excluding the rim and ledge. The upper frame overlaps the top of the label-free shared inventory. Each choice keeps the full native click rectangle, with state-specific SVG art inset one unit from the top and matching text colors. Minecraft still draws the animated book, tier icons, randomized rune labels and level costs, and handles tooltips, eligibility, and applying the enchantment.
+`node tools/workstations.cjs` places the book, joined item and lapis wells, and enchantment choices directly on the upper frame without inner panels. The input wells share a rim and a center divider. The flat face ends three units below the last choice, excluding the rim and ledge. The upper frame overlaps the top of the label-free shared inventory. Each choice keeps the full native click rectangle, with state-specific SVG art inset one unit from the top and matching text colors. Tabler `number-1`, `number-2`, and `number-3` replace the tier sprites in their original 16 × 16 draw slots. Minecraft still draws the animated book, randomized rune labels, and level costs, and handles tooltips, eligibility, and applying the enchantment.
 
 ### Cartography Table
 
-One standard-size upper face holds the inputs, map preview, and result. It ends at `y = 76`, just above the shared inventory frame, with no connecting strip. The vanilla preview sprites and live map pixels are uniformly inset together to fit the upper face, including scale, duplicate, and lock previews. Tabler `plus`, `arrow-right`, and `x` replace the workstation symbols; the arrow switches to the red X only when Minecraft reports an invalid operation. Slot positions and map processing remain vanilla.
+One standard-size upper face holds the inputs, map preview, and result. It ends at `y = 76`, just above the shared inventory frame, with no connecting strip. The SVG parchment frames and live map pixels are uniformly inset together to fit the upper face. The plain, scaled, and duplicate sheets retain Minecraft’s native map openings and layering. The lock state draws only a shadowed Tabler lock over the live map, without a backing. Tabler `plus`, `arrow-right`, and `x` replace the workstation symbols; the arrow switches to the red X only when Minecraft reports an invalid operation. Slot positions and map processing remain vanilla.
 
 ### Brewing stand
 
@@ -250,3 +255,7 @@ Run `node tools/advancement-widgets.cjs` to regenerate the six item frames, the 
 Run `node tools/menu-controls.cjs` to regenerate these faces. `resource_packs.png` and `server_selection.png` are legacy sheets; their current `transferable_list/*` and `server_list/*` arrow sprites share beveled SVG triangles. Horizontal controls use 16 × 22 faces and reorder controls use 12 × 13 faces, placed inside the native 32 × 32 icon overlays. Minecraft still draws the pack/server icon and chooses which commands to show or highlight. The existing connection indicators and their independent placement are unchanged.
 
 The `widget/slider*` sprites use resizable tracks and 8-unit handles with fixed-radius edges. Values, motion, keyboard focus, input, label alignment, and alpha are still vanilla. `social_interactions/background` uses a dark resizable panel with a two-unit ledge, and the screen-local search icon uses the existing Tabler magnifier. The 20 × 20 report and chat-visibility controls use SVG faces with shadowed Tabler glyphs, including the disabled report face. Player rows, skins, search input, moderation logic, status text, and the draft-report badge are unchanged. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; none of its PNGs are bundled.
+
+### Bundle tooltips and empty-slot hints
+
+`node tools/container-sprites.cjs` regenerates the bundle tooltip faces and Cartography preview frames. The bundle tooltip draws a 96 × 13 track with a one-unit rim on all four sides. The fill spans the entire 11-unit interior height and uses Minecraft’s fullness width (0–94) without a screen-space clip. At full capacity the warm fill covers the entire interior. Its selected slot uses a purple well. Both wells have a uniform rim, with no ledge or foreground overlay. Each piece of bundle art has one unit of transparent padding for its antialias fringe. The outside frame of the tooltip remains under Modern UI’s control. Minecraft still owns the item grid, stacking counts, overflow and selected-item labels, scroll selection, and tooltip placement. Empty-slot item silhouettes (`container/slot/*`) remain vanilla across workstations and inventories so they continue to match their items.
