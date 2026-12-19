@@ -9,12 +9,18 @@ const SlotArt = (() => {
     const isColor = color => /^#[\da-f]{6}$/i.test(color);
 
     // x/y are vanilla item origins, not the cell or well's outer corner.
-    function well(x, y, columns, rows, pitch = CELL_SIZE) {
+    function well(x, y, columns, rows, pitch = CELL_SIZE, columnGaps) {
         if (!isInt(x, 0, 16384) || !isInt(y, 0, 16384) || !isInt(columns, 1, MAX_SLOTS) ||
                 !isInt(rows, 1, MAX_SLOTS) || columns * rows > MAX_SLOTS || !isInt(pitch, CELL_SIZE, 16384)) {
             throw new Error('Use integer coordinates, a pitch of at least 18, and at most 256 slots.');
         }
-        return {x, y, columns, rows, pitch};
+        if (columnGaps !== undefined && (!Array.isArray(columnGaps) || columnGaps.length !== columns - 1 ||
+                !columnGaps.every(gap => isInt(gap, 0, 16384)))) {
+            throw new Error('Provide one nonnegative integer extra gap per column boundary.');
+        }
+        const offsets = [0];
+        for (let col = 1; col < columns; col++) offsets.push(offsets[col - 1] + pitch + (columnGaps?.[col - 1] ?? 0));
+        return {x, y, columns, rows, pitch, offsets};
     }
 
     function playerStorage(y) {
@@ -35,14 +41,14 @@ const SlotArt = (() => {
             height = 114 + rows * CELL_SIZE;
             wells = [well(8, 18, 9, rows), ...playerStorage(31 + rows * CELL_SIZE)];
         } else if (preset === 'custom') {
-            const {x, y, columns, rows, pitch} = custom;
+            const {x, y, columns, rows, pitch, columnGaps} = custom;
             ({width, height} = custom);
-            wells = [well(x, y, columns, rows, pitch)];
+            wells = [well(x, y, columns, rows, pitch, columnGaps)];
         } else {
             throw new Error('Unknown slot layout.');
         }
-        const slots = wells.flatMap(({x, y, columns, rows, pitch}) => Array.from({length: columns * rows},
-            (_, i) => ({x: x + (i % columns) * pitch, y: y + Math.floor(i / columns) * pitch})));
+        const slots = wells.flatMap(({x, y, columns, rows, pitch, offsets}) => Array.from({length: columns * rows},
+            (_, i) => ({x: x + offsets[i % columns], y: y + Math.floor(i / columns) * pitch})));
         return {width, height, wells, slots};
     }
 
@@ -50,19 +56,20 @@ const SlotArt = (() => {
         return `<rect x="${x}" y="${y}" width="${w}" height="${h}"${radius ? ` rx="${radius}"` : ''} fill="${fill}"/>`;
     }
 
-    function cell(x, y, corners, fill) {
+    function cell(x, y, w, h, corners, fill) {
         // Only round the corners on the outside of a well. Internal edges stay flush.
         const [tl, tr, br, bl] = corners;
-        if (!corners.some(Boolean)) return rect(x, y, CELL_SIZE, CELL_SIZE, fill);
-        if (corners.every(Boolean)) return rect(x, y, CELL_SIZE, CELL_SIZE, fill, tl);
-        const r = x + CELL_SIZE, b = y + CELL_SIZE;
+        if (!corners.some(Boolean)) return rect(x, y, w, h, fill);
+        if (corners.every(Boolean)) return rect(x, y, w, h, fill, tl);
+        const r = x + w, b = y + h;
         const data = [`M ${x + tl} ${y}`, `H ${r - tr}`, tr && `Q ${r} ${y} ${r} ${y + tr}`,
             `V ${b - br}`, br && `Q ${r} ${b} ${r - br} ${b}`, `H ${x + bl}`,
             bl && `Q ${x} ${b} ${x} ${b - bl}`, `V ${y + tl}`, tl && `Q ${x} ${y} ${x + tl} ${y}`, 'Z'];
         return `<path d="${data.filter(Boolean).join(' ')}" fill="${fill}"/>`;
     }
 
-    function generate({width, height, wells, slots}, {rim, fill, alternate, divider, checkerboard, rimWidth = 1}) {
+    function generate({width, height, wells, slots},
+                      {rim, fill, alternate, divider, checkerboard, rimWidth = 1, joinSpacedSlots = false, cellFill}) {
         if (!isInt(width, 1, 16384) || !isInt(height, 1, 16384)) {
             throw new Error('Use an artboard width and height between 1 and 16384 GUI units.');
         }
@@ -76,30 +83,46 @@ const SlotArt = (() => {
         }
 
         const layers = [];
-        for (const {x, y, columns, rows, pitch} of wells) {
-            if (pitch > CELL_SIZE) {
-                // A larger pitch requests separate wells. Fit the rims into the available space.
-                const gap = Math.min(1, (pitch - CELL_SIZE) / 2);
+        for (const {x, y, columns, rows, pitch, offsets} of wells) {
+            const rowHalfGap = (pitch - CELL_SIZE) / 2;
+            const columnHalfGaps = offsets.slice(1).map((offset, i) => (offset - offsets[i] - CELL_SIZE) / 2);
+            if (!joinSpacedSlots && (pitch > CELL_SIZE || columnHalfGaps.some(Boolean))) {
+                // Fit individual rims in the available gap; only joined wells bridge the spacing.
                 for (let row = 0; row < rows; row++) for (let col = 0; col < columns; col++) {
-                    const left = x - inset + col * pitch, top = y - inset + row * pitch;
+                    const gap = Math.min(1, columns === 1 ? rowHalfGap : columnHalfGaps[col - 1] ?? 1,
+                        columns === 1 ? rowHalfGap : columnHalfGaps[col] ?? 1, rows > 1 ? rowHalfGap : 1);
+                    const left = x - inset + offsets[col], top = y - inset + row * pitch;
                     drawRim(left, top, CELL_SIZE, CELL_SIZE, gap);
                     layers.push(rect(left, top, CELL_SIZE, CELL_SIZE, color(row, col), 3));
                 }
                 continue;
             }
-            const left = x - inset, top = y - inset, w = columns * CELL_SIZE, h = rows * CELL_SIZE;
+            const left = x - inset, top = y - inset;
+            const w = offsets[columns - 1] + CELL_SIZE, h = (rows - 1) * pitch + CELL_SIZE;
             drawRim(left, top, w, h, 1);
             for (let row = 0; row < rows; row++) {
+                const above = row > 0 ? rowHalfGap : 0, below = row < rows - 1 ? rowHalfGap : 0;
+                const cellY = top + row * pitch - above;
                 for (let col = 0; col < columns; col++) {
+                    const before = columnHalfGaps[col - 1] ?? 0, after = columnHalfGaps[col] ?? 0;
                     const corners = [row === 0 && col === 0, row === 0 && col === columns - 1,
                         row === rows - 1 && col === columns - 1, row === rows - 1 && col === 0].map(rounded => rounded ? 3 : 0);
-                    layers.push(cell(left + col * CELL_SIZE, top + row * CELL_SIZE, corners, color(row, col)));
+                    layers.push(cell(left + offsets[col] - before, cellY, CELL_SIZE + before + after,
+                        CELL_SIZE + above + below, corners, color(row, col)));
                 }
-                if (row > 0) layers.push(rect(left, top + row * CELL_SIZE, w, 0.75, divider));
+                if (row > 0) layers.push(rect(left, cellY - (rowHalfGap ? 0.5 : 0), w, rowHalfGap ? 1 : 0.75, divider));
             }
+            // Split each bridged gap at its midpoint while keeping one continuous outer rim.
+            columnHalfGaps.forEach((gap, i) => {
+                if (gap > 0) layers.push(rect(left + offsets[i + 1] - gap - 0.5, top, 1, h, divider));
+            });
         }
 
-        function color(row, col) { return checkerboard && (row + col) % 2 ? alternate : fill; }
+        function color(row, col) {
+            const tint = cellFill?.(row, col) ?? (checkerboard && (row + col) % 2 ? alternate : fill);
+            if (!isColor(tint)) throw new Error('Use #RRGGBB colors.');
+            return tint;
+        }
         function drawRim(left, top, w, h, requested) {
             const edge = Math.min(rimWidth, requested, left, top, width - left - w, height - top - h);
             if (edge > 0) layers.push(rect(left - edge, top - edge, w + 2 * edge, h + 2 * edge, rim, 3 + edge));

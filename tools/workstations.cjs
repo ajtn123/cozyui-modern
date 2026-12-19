@@ -135,6 +135,29 @@ const dispenserGrid = slots.generate(dispenserLayout,
     {rim: '#d6cfb5', fill: '#686352', alternate: '#79745f', divider: '#8e886f', checkerboard: true});
 write('dispenser/workstation', dispenserLayout.width, dispenserFace.bottom, dispenserFace.group, dispenserGrid.group);
 
+const enchantChoice = {y: 14, width: 108, height: 19, rows: 3, topInset: 1}; // Vanilla choice stack with an art-only top inset.
+const enchantBorder = 1, enchantLedge = 2;
+const enchantingHeight = enchantChoice.y + enchantChoice.rows * enchantChoice.height + STANDARD_GRID_MARGIN
+    + 2 * enchantBorder + enchantLedge;
+const enchantSlots = slots.layout('custom', {width: 176, height: enchantingHeight, x: 15, y: 47, columns: 2, rows: 1, pitch: 20});
+const enchantWell = slots.generate(enchantSlots, {rim: '#bdaeb8', fill: '#665963', alternate: '#665963',
+    divider: '#bdaeb8', checkerboard: false, joinSpacedSlots: true});
+write('enchanting_table/workstation', 176, enchantingHeight,
+    face(1, 0, {width: 174, height: enchantingHeight, radius: 7, border: enchantBorder, ledge: enchantLedge,
+        color: '#b7a0ab', outline: '#221a21', rimColor: '#d8c3cd', ledgeColor: '#7c6772'}), enchantWell.group);
+
+for (const [state, color, rimColor, ledgeColor] of [
+    ['normal', '#465d5d', '#819e9b', '#354747'],
+    ['disabled', '#3c373f', '#55505a', '#302c35'],
+    ['highlighted', '#3a716b', '#84c7be', '#2c544f'],
+]) {
+    // Inset the top by one unit without moving the bottom or changing the click target.
+    write(`enchanting_table/choice_${state}`, enchantChoice.width, enchantChoice.height,
+        face(0, enchantChoice.topInset, {width: enchantChoice.width, height: enchantChoice.height - enchantChoice.topInset,
+            radius: 4, border: 0.75, ledge: 0.5,
+            color, rimColor, ledgeColor, outline: '#201b24'}));
+}
+
 const cartographyStyle = {color: '#a4a9be', rimColor: '#cdd1df', outline: '#202331', ledgeColor: '#6c7287'};
 const cartographyWell = (cx, cy, size, fill) => [
     rect(cx - size / 2, cy - size / 2, size, size, 4, '#ced2e1'),
@@ -149,7 +172,14 @@ write('cartography_table/workstation', 176, 76,
 const creativeGrid = (x, y, columns, rows, style) => slots.generate(
     slots.layout('custom', {width: 195, height: 136, x, y, columns, rows, pitch: 18}), style).group;
 const creativeFace = face(1, 0, {width: 193, height: 136, radius: 7, color: '#b2b4b7', outline: '#151517', rimColor: '#d5d6d8'});
-const creativeHotbar = creativeGrid(9, 112, 9, 1, {...storageStyle, fill: storageStyle.alternate, alternate: storageStyle.fill});
+const creativeHotbarStyle = {...storageStyle, fill: storageStyle.alternate, alternate: storageStyle.fill};
+const creativeHotbar = creativeGrid(9, 112, 9, 1, creativeHotbarStyle);
+// The trash is two units farther from slot nine than the other native slot intervals.
+const creativeHotbarWithTrash = slots.generate(slots.layout('custom', {
+    width: 195, height: 136, x: 9, y: 112, columns: 10, rows: 1, pitch: 18,
+    columnGaps: [...Array(8).fill(0), 2],
+}), {...creativeHotbarStyle, joinSpacedSlots: true, divider: storageStyle.rim,
+    cellFill: (_row, col) => col === 9 ? '#805f61' : undefined});
 const equipmentStyle = {...storageStyle, fill: '#85898e', checkerboard: false, rimWidth: 0.5};
 const armorTop = 6, armorBottom = 33;
 const {rimWidth: equipmentRim} = equipmentStyle;
@@ -162,9 +192,7 @@ write('creative_inventory/tab_inventory', 195, 136,
     rect(72 + equipmentRim, portraitY + equipmentRim, 34 - 2 * equipmentRim, portraitHeight - 2 * equipmentRim, 3, '#303338'),
     ...[[35, 20], [54, armorTop], [54, armorBottom], [108, armorTop], [108, armorBottom]].map(([x, y]) =>
         creativeGrid(x, y, 1, 1, equipmentStyle)),
-    creativeGrid(9, 54, 9, 3, storageStyle),
-    creativeHotbar,
-    creativeGrid(173, 112, 1, 1, {...storageStyle, rim: '#e0cbcd', fill: '#805f61', checkerboard: false}));
+    creativeGrid(9, 54, 9, 3, storageStyle), creativeHotbarWithTrash.group);
 
 for (const search of [false, true]) {
     write(`creative_inventory/tab_${search ? 'item_search' : 'items'}`, 195, 136, creativeFace,

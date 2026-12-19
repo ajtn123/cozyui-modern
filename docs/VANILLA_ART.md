@@ -15,6 +15,8 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/crafter/disabled_slot.svg` | `0 0 18 18` | Dark face for each disabled Crafter input slot |
 | `gui/container/cartography_table/workstation.svg` | `0 0 176 76` | Standard-size upper face with its own outline above the shared inventory |
 | `gui/container/dispenser/workstation.svg` | `0 0 176 78` | Centered 3 × 3 upper panel shared by the Dispenser and Dropper |
+| `gui/container/enchanting_table/workstation.svg` | `0 0 176 78` | Flat upper face with joined input wells and separate choice buttons |
+| `gui/container/enchanting_table/choice_{normal,disabled,highlighted}.svg` | `0 0 108 19` | Enchantment choice faces; the native hitboxes and tier icons are unchanged |
 | `gui/container/creative_inventory/tab_inventory.svg` | `0 0 195 136` | Integrated player inventory, equipment and model wells, and trash-slot face on the Creative Inventory’s player tab |
 | `gui/container/creative_inventory/tab_{items,item_search}.svg` | `0 0 195 136` | Creative item grids, hotbar, scroll track, and search-field recess when applicable |
 | `gui/container/creative_inventory/tab_{top,bottom}_{selected,unselected}.svg` | `0 0 26 32` | Creative tab faces docked four units behind the frame |
@@ -75,7 +77,7 @@ Use `TablerGlyph.drawCentered` and select a `TablerGlyph.Size` by role. These si
 
 ### Creative Inventory
 
-`node tools/workstations.cjs` generates the three native 195 × 136 panels. The player tab has five wells for armor and offhand and a dark recess behind the vanilla player preview whose half-unit rim aligns with the armor wells. The trash slot at `(173, 112)` uses a Tabler `trash-x` (`U+EF88`) above a muted red face with the same one-unit rim as the hotbar. Item and search tabs share a 9 × 5 checkerboard grid, hotbar, and scroll track. The search recess extends behind the grid’s upper-right corner so their outlines meet without a gap.
+`node tools/workstations.cjs` generates the three native 195 × 136 panels. The player tab has five wells for armor and offhand and a dark recess behind the vanilla player preview whose half-unit rim aligns with the armor wells. The trash slot at `(173, 112)` uses a Tabler `trash-x` (`U+EF88`) above a muted red face that shares the hotbar’s one-unit rim and has a divider against the last hotbar slot. Item and search tabs share a 9 × 5 checkerboard grid, hotbar, and scroll track. The search recess extends behind the grid’s upper-right corner so their outlines meet without a gap.
 
 `node tools/creative-tabs.cjs` generates four faces with the same contour generator as Advancement tabs. All seven vanilla columns share them; selected tabs reach two units farther out. The selected face is drawn behind the panel, like the unselected faces. Minecraft retains the tab item icons, positions, tooltips, pager, scroll behavior, search input, equipment markers, trash interaction, and mouse-following player preview. Unrecognized background textures keep their vanilla drawing path.
 
@@ -91,6 +93,10 @@ Both use a single upper face with a 3 × 3 checkerboard input grid and a rimmed 
 
 Both blocks use Minecraft’s same generic 3 × 3 screen and `container/dispenser.png`. `node tools/workstations.cjs` generates a centered olive-gray face with a checkerboard grid at the native nine slots and a label-free player inventory below. The upper face overlaps the inventory frame by one unit. The grid has the standard three-unit clearance on the sides and below it, with extra space for the title above. The two-unit ledge is added below the margin. The default block title or custom name carried over from the placed item stays centered. Slot positions, item transfer, and redstone behavior are unchanged.
 
+### Enchanting Table
+
+`node tools/workstations.cjs` places the book, joined item and lapis wells, and enchantment choices directly on the upper frame without inner panels. The input wells share a rim and a center divider. The flat face ends three units below the last choice, excluding the rim and ledge. The upper frame overlaps the top of the label-free shared inventory. Each choice keeps the full native click rectangle, with state-specific SVG art inset one unit from the top and matching text colors. Minecraft still draws the animated book, tier icons, randomized rune labels and level costs, and handles tooltips, eligibility, and applying the enchantment.
+
 ### Cartography Table
 
 One standard-size upper face holds the inputs, map preview, and result. It ends at `y = 76`, just above the shared inventory frame, with no connecting strip. The vanilla preview sprites and live map pixels are uniformly inset together to fit the upper face, including scale, duplicate, and lock previews. Tabler `plus`, `arrow-right`, and `x` replace the workstation symbols; the arrow switches to the red X only when Minecraft reports an invalid operation. Slot positions and map processing remain vanilla.
@@ -105,7 +111,7 @@ Use one subdirectory per vanilla surface, with separate filenames for layers suc
 
 | Reserved path | Scope and examples |
 | --- | --- |
-| `gui/container/<menu>/<layer>.svg` | Survival inventory, other chest variants, enchanting, merchant, mounts, and other inventory menus |
+| `gui/container/<menu>/<layer>.svg` | Survival inventory, other chest variants, merchant, mounts, and other inventory menus |
 | `gui/screen/<screen>/<layer>.svg` | Title, pause, world selection and creation, multiplayer, server edit, settings, resource and data packs, accessibility, chat input, sign and book editors, advancements, stats, credits, death, loading, confirmation, and other screens |
 | `gui/widget/<widget>/<layer>.svg` | Shared buttons, tabs, sliders, scrollbars, text fields, lists, and reusable frames |
 | `gui/overlay/<overlay>/<layer>.svg` | GUI overlays such as item tooltips, recipe book, notifications, and screen-local popups |

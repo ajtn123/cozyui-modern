@@ -29,7 +29,8 @@
     "CrafterIndicatorsMixin",
     "CartographyTableScreenMixin",
     "CreativeInventoryScreenMixin",
-    "DispenserScreenMixin"
+    "DispenserScreenMixin",
+    "EnchantmentScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
