@@ -25,6 +25,8 @@ GLYPHS |= {0xEA2E, 0xEB4D, 0xEBF2}
 GLYPHS |= {0xEA39, 0xEF01, 0xEFB4}
 # Shared widget icons: open lock and book-page arrows.
 GLYPHS |= {0xEAE1, 0xEB77, 0xEB78}
+# Statistics item categories and their sort chevrons.
+GLYPHS |= {0xEA5F, 0xEA62, 0xEF4F, 0xF13C, 0xFAFC, 0xFD87, 0xFD8D}
 OUTPUT = Path(__file__).resolve().parents[2] / 'src/main/resources/assets/cozyui_modern/font/tabler-icons.ttf'
 
 

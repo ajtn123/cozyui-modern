@@ -2,6 +2,7 @@
 package dev.ajtn123.cozyui.mixin;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import dev.ajtn123.cozyui.svg.ListWidgetArt;
 import dev.ajtn123.cozyui.svg.ToastArt;
 import dev.ajtn123.cozyui.svg.UiArt;
 import dev.ajtn123.cozyui.svg.VanillaIconArt;
@@ -39,6 +40,8 @@ abstract class GuiSpriteArtMixin {
         String path = sprite.getPath();
         if (path.startsWith("toast/")) return ToastArt.draw(graphics, path, x, y, width, height, tint);
         if (path.startsWith("widget/")) return WidgetArt.draw(graphics, path, x, y, width, height, tint);
+        if (path.startsWith("world_list/")) return ListWidgetArt.drawWorldAction(graphics, path, x, y, width, height, tint);
+        if (path.startsWith("statistics/")) return ListWidgetArt.drawStatistic(graphics, path, x, y, width, height, tint);
         return VanillaIconArt.draw(graphics, sprite, x, y, width, height, tint);
     }
 }

@@ -59,6 +59,13 @@ public final class TablerGlyph {
     static final TablerGlyph NUMBER_1 = new TablerGlyph("\uedf1", 293, 25, 775);
     static final TablerGlyph NUMBER_2 = new TablerGlyph("\uedf2", 416, 25, 775);
     static final TablerGlyph NUMBER_3 = new TablerGlyph("\uedf3", 416, 24, 775);
+    static final TablerGlyph PICK = new TablerGlyph("\ufafc", 927, -18, 817);
+    static final TablerGlyph HAMMER_OFF = new TablerGlyph("\uf13c", 931, -19, 821);
+    static final TablerGlyph HAND_CLICK = new TablerGlyph("\uef4f", 885, -59, 863);
+    static final TablerGlyph ARROW_UP_TO_ARC = new TablerGlyph("\ufd8d", 930, -21, 825);
+    static final TablerGlyph ARROW_DOWN_TO_ARC = new TablerGlyph("\ufd87", 928, -19, 821);
+    static final TablerGlyph CHEVRON_UP = new TablerGlyph("\uea62", 805, 0, 568);
+    static final TablerGlyph CHEVRON_DOWN = new TablerGlyph("\uea5f", 804, 0, 569);
     static final TablerGlyph LOCK_OPEN = new TablerGlyph("\ueae1", 844, -17, 865);
     static final TablerGlyph ARROW_BACK_UP = new TablerGlyph("\ueb77", 893, 0, 695);
     static final TablerGlyph ARROW_FORWARD_UP = new TablerGlyph("\ueb78", 845, 0, 693);
