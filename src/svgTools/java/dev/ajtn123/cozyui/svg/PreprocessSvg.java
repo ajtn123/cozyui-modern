@@ -49,17 +49,24 @@ final class PreprocessSvg {
         out.writeDefaultNamespace(SvgParser.NS);
         out.writeAttribute("viewBox", svg.x() + " " + svg.y() + " " + svg.width() + " " + svg.height());
         AnimatedFill animation = svg.animation();
+        AnimatedTranslation motion = svg.translation();
         boolean grouped = animation != null && animation.to() - animation.from() > 1;
         for (int i = 0; i < svg.shapes().size(); i++) {
             Shape shape = svg.shapes().get(i);
             boolean animated = animation != null && animation.contains(i);
+            boolean moving = motion != null && i >= motion.from() && i < motion.to();
             if (grouped && i == animation.from()) {
                 out.writeCharacters("\n  ");
                 out.writeStartElement("g");
                 out.writeAttribute("fill", hex(shape.color()));
                 writeAnimation(out, animation.timing());
             }
-            out.writeCharacters(animated && grouped ? "\n    " : "\n  ");
+            if (motion != null && i == motion.from()) {
+                out.writeCharacters("\n  ");
+                out.writeStartElement("g");
+                writeTranslation(out, motion.timing());
+            }
+            out.writeCharacters((animated && grouped) || moving ? "\n    " : "\n  ");
             boolean inline = animated && !grouped;
             switch (shape) {
                 case Rect r -> {
@@ -95,7 +102,7 @@ final class PreprocessSvg {
             int alpha = shape.color() >>> 24;
             if (!(shape instanceof Line) && alpha != 255) out.writeAttribute("fill-opacity", Double.toString(alpha / 255.0));
             if (inline) writeAnimation(out, animation.timing());
-            if (inline || grouped && i + 1 == animation.to()) {
+            if (inline || (grouped && i + 1 == animation.to()) || (moving && i + 1 == motion.to())) {
                 out.writeCharacters("\n  ");
                 out.writeEndElement();
             }
@@ -114,7 +121,20 @@ final class PreprocessSvg {
         out.writeEmptyElement("animate");
         out.writeAttribute("attributeName", "fill");
         out.writeAttribute("values", String.join(";", animation.colors().stream().map(PreprocessSvg::hex).toList()));
-        out.writeAttribute("dur", BigDecimal.valueOf(animation.durationNanos(), 9).stripTrailingZeros().toPlainString() + "s");
+        writeTiming(out, animation.durationNanos());
+    }
+
+    private static void writeTranslation(XMLStreamWriter out, TranslationAnimation animation) throws Exception {
+        out.writeCharacters("\n    ");
+        out.writeEmptyElement("animateTransform");
+        out.writeAttribute("attributeName", "transform");
+        out.writeAttribute("type", "translate");
+        out.writeAttribute("values", String.join(";", animation.offsets().stream().map(p -> p.x() + " " + p.y()).toList()));
+        writeTiming(out, animation.durationNanos());
+    }
+
+    private static void writeTiming(XMLStreamWriter out, long duration) throws Exception {
+        out.writeAttribute("dur", BigDecimal.valueOf(duration, 9).stripTrailingZeros().toPlainString() + "s");
         out.writeAttribute("calcMode", "linear");
         out.writeAttribute("repeatCount", "indefinite");
     }

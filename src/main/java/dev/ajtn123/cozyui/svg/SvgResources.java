@@ -41,10 +41,11 @@ public final class SvgResources extends SimplePreparableReloadListener<Map<Ident
     @Override
     protected Map<Identifier, Entry> prepare(ResourceManager manager, ProfilerFiller profiler) {
         var loaded = new HashMap<Identifier, Entry>();
+        long animationStart = System.nanoTime();
         manager.listResources(ROOT, id -> id.getNamespace().equals(NAMESPACE) && id.getPath().endsWith(".svg"))
                 .forEach((id, resource) -> {
                     try (var input = resource.open()) {
-                        loaded.put(id, new Ready(new SvgPicture(SvgParser.parse(input, false))));
+                        loaded.put(id, new Ready(new SvgPicture(SvgParser.parse(input, false), animationStart)));
                     } catch (Exception ex) {
                         loaded.put(id, Problem.INVALID);
                         LogUtils.getLogger().warn("Invalid CozyUI Modern SVG {} from {}: {}", id, resource.sourcePackId(), ex.getMessage());

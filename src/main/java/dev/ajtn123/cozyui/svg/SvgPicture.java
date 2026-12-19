@@ -23,18 +23,18 @@ public final class SvgPicture {
     private Size lastSize;
     private Prepared last;
 
-    SvgPicture(Svg svg) { this(svg, false); }
+    SvgPicture(Svg svg, long animationStart) { this(svg, false, animationStart); }
 
-    private SvgPicture(Svg svg, boolean fixedInsets) {
+    private SvgPicture(Svg svg, boolean fixedInsets, long animationStart) {
         this.svg = svg;
         this.fixedInsets = fixedInsets;
-        animationStart = svg.animation() == null ? 0 : System.nanoTime();
+        this.animationStart = animationStart;
     }
 
     /** A resizable card template keeps each rounded rectangle's insets and radius, not its width and height. */
     SvgPicture asInsetPanel() {
-        if (svg.animation() != null || svg.shapes().isEmpty() || svg.shapes().size() > 16) {
-            throw SvgParser.invalid("A card needs 1–16 static rectangles");
+        if (svg.translation() != null || svg.shapes().isEmpty() || svg.shapes().size() > 16) {
+            throw SvgParser.invalid("A card needs 1–16 rectangles without translation animation");
         }
         for (Shape shape : svg.shapes()) {
             if (!(shape instanceof Rect r) || r.x() < svg.x() || r.y() < svg.y()
@@ -42,7 +42,7 @@ public final class SvgPicture {
                 throw SvgParser.invalid("A card needs rectangles entirely inside its viewBox");
             }
         }
-        return new SvgPicture(svg, true);
+        return new SvgPicture(svg, true, animationStart);
     }
 
     public synchronized Prepared prepare(int width, int height, int guiScale) {
@@ -66,7 +66,7 @@ public final class SvgPicture {
     private record Size(int width, int height, int guiScale, boolean bossTrack) {}
 
     private Prepared compileBossTrack(Size size) {
-        if (svg.width() != size.width || svg.height() != size.height || svg.animation() != null || svg.shapes().size() != 2
+        if (svg.width() != size.width || svg.height() != size.height || svg.animation() != null || svg.translation() != null || svg.shapes().size() != 2
                 || !(svg.shapes().get(0) instanceof Rect rim) || !(svg.shapes().get(1) instanceof Rect center)
                 || rim.x() != svg.x() || rim.y() != svg.y() || rim.width() != size.width || rim.height() != size.height
                 || center.x() != svg.x() + 1 || center.y() != svg.y() + 1
@@ -77,7 +77,7 @@ public final class SvgPicture {
         float hw = size.width / 2f, hh = size.height / 2f;
         quad(gui, hw, hh, hw, hh, 0, 0, 1, 0, size.guiScale, rim.color());
         var inset = new InsetTrack(center.color(), (int) Math.round(rim.radius() * 1024), (int) Math.round(center.radius() * 1024));
-        return new Prepared(new CanvasOp[0], gui.toArray(Vertex[]::new), size.width, size.height, null, 0, Span.EMPTY, Span.EMPTY, inset);
+        return new Prepared(new CanvasOp[0], gui.toArray(Vertex[]::new), size.width, size.height, null, null, 0, Span.EMPTY, Span.EMPTY, inset);
     }
 
     private Prepared compile(Size size) {
@@ -88,10 +88,13 @@ public final class SvgPicture {
         var canvas = new ArrayList<CanvasOp>();
         var gui = new ArrayList<Vertex>();
         var animation = svg.animation();
+        var motion = svg.translation();
+        int from = animation != null ? animation.from() : motion != null ? motion.from() : -1;
+        int to = animation != null ? animation.to() : motion != null ? motion.to() : -1;
         int canvasFrom = 0, canvasTo = 0, guiFrom = 0, guiTo = 0;
         for (int i = 0; i < svg.shapes().size(); i++) {
             Shape shape = svg.shapes().get(i);
-            if (animation != null && i == animation.from()) {
+            if (i == from) {
                 canvasFrom = canvas.size();
                 guiFrom = gui.size();
             }
@@ -155,14 +158,14 @@ public final class SvgPicture {
                     }
                 }
             }
-            if (animation != null && i + 1 == animation.to()) {
+            if (i + 1 == to) {
                 canvasTo = canvas.size();
                 guiTo = gui.size();
             }
             if (gui.size() > 65536) throw SvgParser.invalid("SVG exceeds prepared vertex budget");
         }
         return new Prepared(canvas.toArray(CanvasOp[]::new), gui.toArray(Vertex[]::new), size.width, size.height,
-                animation == null ? null : animation.timing(), animationStart,
+                animation == null ? null : animation.timing(), motion == null ? null : motion.timing(), animationStart,
                 new Span(canvasFrom, canvasTo), new Span(guiFrom, guiTo), null);
     }
 
@@ -196,18 +199,21 @@ public final class SvgPicture {
         final int width, height;
         final boolean insideViewport;
         private final FillAnimation animation;
+        private final TranslationAnimation motion;
         private final long animationStart;
         private final Span canvasAnimated;
         final Span guiAnimated;
         final InsetTrack insetTrack;
 
-        private Prepared(CanvasOp[] canvas, Vertex[] gui, int width, int height, FillAnimation animation, long animationStart,
+        private Prepared(CanvasOp[] canvas, Vertex[] gui, int width, int height, FillAnimation animation,
+                         TranslationAnimation motion, long animationStart,
                          Span canvasAnimated, Span guiAnimated, InsetTrack insetTrack) {
             this.canvas = canvas;
             this.gui = gui;
             this.width = width;
             this.height = height;
             this.animation = animation;
+            this.motion = motion;
             this.animationStart = animationStart;
             this.canvasAnimated = canvasAnimated;
             this.guiAnimated = guiAnimated;
@@ -215,9 +221,17 @@ public final class SvgPicture {
             this.insideViewport = Arrays.stream(gui).allMatch(v -> v.x >= 0 && v.y >= 0 && v.x <= width && v.y <= height);
         }
 
-        int animatedTint(int tint) {
+        long animationTime() {
+            return animation == null && motion == null ? 0 : System.nanoTime() - animationStart;
+        }
+
+        Point animatedOffset(long elapsed) {
+            return motion == null ? null : motion.offsetAt(elapsed);
+        }
+
+        int animatedTint(int tint, long elapsed) {
             if (animation == null) return tint;
-            int color = animation.colorAt(System.nanoTime() - animationStart);
+            int color = animation.colorAt(elapsed);
             return tint == -1 ? color : ARGB.multiply(tint, color);
         }
 
@@ -229,12 +243,20 @@ public final class SvgPicture {
                 target.translate(x, y);
                 if (!target.clipRect(0, 0, width, height)) return;
                 paint.setAntiAlias(true);
-                int animated = animatedTint(tint);
+                long elapsed = animationTime();
+                int animated = animatedTint(tint, elapsed);
+                Point offset = animatedOffset(elapsed);
+                int moving = 0;
                 for (int i = 0; i < canvas.length; i++) {
+                    if (offset != null && i == canvasAnimated.from()) {
+                        moving = target.save();
+                        target.translate((float)offset.x(), (float)offset.y());
+                    }
                     CanvasOp op = canvas[i];
                     int modulation = canvasAnimated.contains(i) ? animated : tint;
                     paint.setColor(modulation == -1 ? op.color() : ARGB.multiply(modulation, op.color()));
                     op.draw(target, paint);
+                    if (offset != null && i + 1 == canvasAnimated.to()) target.restoreToCount(moving);
                 }
             } finally {
                 paint.recycle();

@@ -5,7 +5,7 @@ import java.util.List;
 
 /** Flat painter-ordered commands in viewBox coordinates, shared by the tool and client. */
 record Svg(double x, double y, double width, double height, List<Shape> shapes, List<String> comments,
-           AnimatedFill animation) {
+           AnimatedFill animation, AnimatedTranslation translation) {
     /** The contiguous painter-ordered span of shapes that share an animated fill. */
     record AnimatedFill(int from, int to, FillAnimation timing) {
         boolean contains(int index) { return index >= from && index < to; }
@@ -26,6 +26,20 @@ record Svg(double x, double y, double width, double height, List<Shape> shapes, 
         private static int channel(int from, int to, int shift, double fraction) {
             int start = (from >>> shift) & 255, end = (to >>> shift) & 255;
             return (int) Math.round(start + (end - start) * fraction);
+        }
+    }
+
+    /** A painter-ordered group that moves without changing its paint or geometry. */
+    record AnimatedTranslation(int from, int to, TranslationAnimation timing) {}
+
+    record TranslationAnimation(long durationNanos, List<Point> offsets) {
+        Point offsetAt(long elapsedNanos) {
+            int segments = offsets.size() - 1;
+            double position = Math.floorMod(elapsedNanos, durationNanos) * (double) segments / durationNanos;
+            int index = Math.min((int) position, segments - 1);
+            Point from = offsets.get(index), to = offsets.get(index + 1);
+            double fraction = position - index;
+            return new Point(from.x() + (to.x() - from.x()) * fraction, from.y() + (to.y() - from.y()) * fraction);
         }
     }
 

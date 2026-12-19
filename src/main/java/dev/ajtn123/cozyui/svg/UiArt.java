@@ -147,6 +147,7 @@ public enum UiArt {
     HUD_EFFECT("hud/effects/normal", 24, 24),
     HUD_EFFECT_AMBIENT("hud/effects/ambient", 24, 24),
     CHAT_MODIFIED("hud/chat/modified_tag", 9, 9),
+    BUTTON_FOCUS_POINTER("gui/widget/button/focus_pointer", 26, 9),
     CHECKBOX_NORMAL("gui/widget/checkbox/normal", 17, 17),
     CHECKBOX_HIGHLIGHTED("gui/widget/checkbox/highlighted", 17, 17),
     CHECKBOX_SELECTED("gui/widget/checkbox/selected", 17, 17),

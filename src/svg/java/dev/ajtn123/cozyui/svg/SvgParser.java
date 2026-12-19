@@ -36,6 +36,7 @@ final class SvgParser {
         var comments = new ArrayList<String>();
         double[] box = null;
         FillAnimation timing = null;
+        TranslationAnimation motion = null;
         Element animationTarget = null;
         int animationEnd = -1;
         int elements = 0;
@@ -52,27 +53,36 @@ final class SvgParser {
                             a.values.put(reader.getAttributeLocalName(i), reader.getAttributeValue(i));
                         }
                         Element parent = stack.peek();
-                        if (tag.equals("animate")) {
-                            if (parent == null || timing != null || !(parent.visibleFill()
-                                    || parent.tag().equals("g") && parent.explicitFill() && shapes.size() == parent.firstShape())) {
-                                throw invalid("one fill animation is allowed on a visible filled shape or at the start of a group with a solid fill");
+                        if (tag.equals("animate") || tag.equals("animateTransform")) {
+                            if (parent == null || animationTarget != null) throw invalid("only one animation is supported per SVG");
+                            boolean startsGroup = parent.tag().equals("g") && shapes.size() == parent.firstShape();
+                            if (tag.equals("animateTransform")) {
+                                if (!startsGroup || parent.hasTransform()) {
+                                    throw invalid("put translate animation at the start of a group without its own transform");
+                                }
+                                motion = translation(a);
+                            } else {
+                                if (!(parent.visibleFill() || startsGroup && parent.explicitFill())) {
+                                    throw invalid("put fill animation on a visible filled shape or at the start of a group with a solid fill");
+                                }
+                                timing = animation(a);
                             }
-                            timing = animation(a);
                             animationTarget = parent;
-                            stack.push(new Element("animate", parent.style(), shapes.size(), false, false));
+                            stack.push(new Element(tag, parent.style(), shapes.size(), false, false, false));
                             continue;
                         }
-                        if (parent != null && (!parent.style().container() || parent.tag().equals("animate"))) {
+                        if (parent != null && (!parent.style().container() || parent.tag().startsWith("animate"))) {
                             throw invalid("unsupported child of a shape or animation");
                         }
                         boolean explicitFill = a.values.containsKey("fill");
-                        if (animationTarget != null && animationEnd == -1 && animationTarget.tag().equals("g")
+                        if (timing != null && animationEnd == -1 && animationTarget.tag().equals("g")
                                 && (explicitFill || tag.equals("line"))) {
                             throw invalid("animated group descendants must inherit its fill and cannot be lines");
                         }
                         boolean root = parent == null;
                         if (root != tag.equals("svg")) throw invalid("only the root may be <svg>");
                         boolean container = root || tag.equals("g");
+                        boolean hasTransform = a.values.containsKey("transform");
                         Style style = (root ? new Style(true, 0, 0, 0xff000000, 1, 0, 1) : parent.style()).resolve(a, container);
                         boolean visibleFill = false;
                         int firstShape = shapes.size();
@@ -89,13 +99,13 @@ final class SvgParser {
                                 visibleFill = !(shape instanceof Line);
                             }
                         }
-                        stack.push(new Element(tag, style, firstShape, explicitFill && style.fill() != 0, visibleFill));
+                        stack.push(new Element(tag, style, firstShape, explicitFill && style.fill() != 0, visibleFill, hasTransform));
                         if (!a.values.isEmpty()) throw invalid("unsupported attribute(s) on <" + tag + ">: " + a.values.keySet());
                     }
                     case XMLStreamConstants.END_ELEMENT -> {
                         if (stack.pop() == animationTarget) {
                             animationEnd = shapes.size();
-                            if (animationEnd == animationTarget.firstShape()) throw invalid("animated group has no visible fills");
+                            if (animationEnd == animationTarget.firstShape()) throw invalid("animated group has no visible shapes");
                         }
                     }
                     case XMLStreamConstants.COMMENT -> {
@@ -116,26 +126,54 @@ final class SvgParser {
         }
         if (box == null || shapes.isEmpty()) throw invalid("SVG has no visible shapes");
         var animation = timing == null ? null : new AnimatedFill(animationTarget.firstShape(), animationEnd, timing);
-        return new Svg(box[0], box[1], box[2], box[3], List.copyOf(shapes), List.copyOf(comments), animation);
+        var translation = motion == null ? null : new AnimatedTranslation(animationTarget.firstShape(), animationEnd, motion);
+        return new Svg(box[0], box[1], box[2], box[3], List.copyOf(shapes), List.copyOf(comments), animation, translation);
     }
 
-    private record Element(String tag, Style style, int firstShape, boolean explicitFill, boolean visibleFill) {}
+    private record Element(String tag, Style style, int firstShape, boolean explicitFill, boolean visibleFill, boolean hasTransform) {}
 
     private static FillAnimation animation(Attrs a) {
         if (!a.require("attributeName").equals("fill")) throw invalid("only fill color can be animated");
-        String mode = a.take("calcMode");
-        if (mode != null && !mode.equals("linear")) throw invalid("fill animation requires linear interpolation");
-        if (!a.require("repeatCount").equals("indefinite")) throw invalid("fill animation must repeat indefinitely");
-        String duration = a.require("dur").strip();
-        if (!SECONDS.matcher(duration).matches()) throw invalid("fill animation duration must be in seconds, e.g. 40s");
-        double seconds = scalar(duration.substring(0, duration.length() - 1));
-        if (seconds < 0.001 || seconds > 3600) throw invalid("fill animation duration must be between 0.001s and 3600s");
-        String[] keyframes = a.require("values").split(";", 33);
-        if (keyframes.length < 2 || keyframes.length > 32) throw invalid("fill animation requires 2–32 colors");
+        long duration = animationDuration(a);
+        String[] keyframes = animationValues(a);
         var colors = new ArrayList<Integer>(keyframes.length);
         for (String frame : keyframes) colors.add(hexColor(frame.strip()));
-        if (!a.values.isEmpty()) throw invalid("unsupported attribute(s) on <animate>: " + a.values.keySet());
-        return new FillAnimation(Math.round(seconds * 1_000_000_000L), List.copyOf(colors));
+        return new FillAnimation(duration, List.copyOf(colors));
+    }
+
+    private static TranslationAnimation translation(Attrs a) {
+        if (!a.require("attributeName").equals("transform") || !a.require("type").equals("translate")) {
+            throw invalid("only animateTransform type=translate is supported");
+        }
+        long duration = animationDuration(a);
+        String[] keyframes = animationValues(a);
+        var offsets = new ArrayList<Point>(keyframes.length);
+        for (String frame : keyframes) {
+            var tokens = new Tokens(frame);
+            double x = tokens.number();
+            double y = tokens.peek() == 0 ? 0 : tokens.number();
+            tokens.end();
+            offsets.add(new Point(x, y));
+        }
+        return new TranslationAnimation(duration, List.copyOf(offsets));
+    }
+
+    private static long animationDuration(Attrs a) {
+        String mode = a.take("calcMode");
+        if (mode != null && !mode.equals("linear")) throw invalid("animation requires linear interpolation");
+        if (!a.require("repeatCount").equals("indefinite")) throw invalid("animation must repeat indefinitely");
+        String duration = a.require("dur").strip();
+        if (!SECONDS.matcher(duration).matches()) throw invalid("animation duration must be in seconds, e.g. 1.65s");
+        double seconds = scalar(duration.substring(0, duration.length() - 1));
+        if (seconds < 0.001 || seconds > 3600) throw invalid("animation duration must be between 0.001s and 3600s");
+        return Math.round(seconds * 1_000_000_000L);
+    }
+
+    private static String[] animationValues(Attrs a) {
+        String[] keyframes = a.require("values").split(";", 33);
+        if (keyframes.length < 2 || keyframes.length > 32) throw invalid("animation requires 2–32 keyframes");
+        if (!a.values.isEmpty()) throw invalid("unsupported animation attribute(s): " + a.values.keySet());
+        return keyframes;
     }
 
     private static Shape shape(String tag, Attrs a, Style s, boolean authoring) {

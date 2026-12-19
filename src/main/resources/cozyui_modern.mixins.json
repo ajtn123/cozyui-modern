@@ -33,6 +33,7 @@
     "ContainerLabelsMixin",
     "AbstractFurnaceScreenMixin",
     "ImageButtonArtMixin",
+    "DefaultButtonArtMixin",
     "PackListEntryMixin",
     "SliderMixin",
     "SocialInteractionsScreenMixin",

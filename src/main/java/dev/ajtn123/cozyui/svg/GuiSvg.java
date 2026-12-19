@@ -64,14 +64,16 @@ public final class GuiSvg {
         var clip = api.peekScissorStack(graphics);
         if (clip != null) bounds = bounds.intersection(clip);
         if (bounds != null) {
-            boolean wholePicture = width == picture.width && height == picture.height && picture.insideViewport;
+            long elapsed = picture.animationTime();
+            Svg.Point offset = picture.animatedOffset(elapsed);
+            boolean wholePicture = width == picture.width && height == picture.height && picture.insideViewport && offset == null;
             RenderPipeline pipeline = invert ? INVERT_PIPELINE : picture.insetTrack == null ? PIPELINE : INSET_PIPELINE;
-            api.submitGuiElementRenderState(graphics, new State(picture, pose, tint, picture.animatedTint(tint), pipeline,
+            api.submitGuiElementRenderState(graphics, new State(picture, pose, tint, picture.animatedTint(tint, elapsed), offset, pipeline,
                     wholePicture ? clip : bounds, bounds));
         }
     }
 
-    private record State(SvgPicture.Prepared picture, Matrix3x2fc pose, int tint, int animatedTint, RenderPipeline pipeline,
+    private record State(SvgPicture.Prepared picture, Matrix3x2fc pose, int tint, int animatedTint, Svg.Point offset, RenderPipeline pipeline,
                          ScreenRectangle scissorArea, ScreenRectangle bounds) implements GuiElementRenderState {
         @Override public TextureSetup textureSetup() { return TextureSetup.noTexture(); }
         @Override public void buildVertices(VertexConsumer out) {
@@ -79,10 +81,16 @@ public final class GuiSvg {
             int center = inset == null ? 0 : tint(inset.centerColor(), tint);
             for (int i = 0; i < picture.gui.length; i++) {
                 var v = picture.gui[i];
+                boolean animated = picture.guiAnimated.contains(i);
+                float vx = v.x(), vy = v.y();
+                if (animated && offset != null) {
+                    vx += (float)offset.x();
+                    vy += (float)offset.y();
+                }
                 // Avoid a temporary Vector2f for every vertex.
-                float x = Math.fma(pose.m00(), v.x(), Math.fma(pose.m10(), v.y(), pose.m20()));
-                float y = Math.fma(pose.m01(), v.x(), Math.fma(pose.m11(), v.y(), pose.m21()));
-                int modulation = picture.guiAnimated.contains(i) ? animatedTint : tint;
+                float x = Math.fma(pose.m00(), vx, Math.fma(pose.m10(), vy, pose.m20()));
+                float y = Math.fma(pose.m01(), vx, Math.fma(pose.m11(), vy, pose.m21()));
+                int modulation = animated ? animatedTint : tint;
                 out.addVertex(x, y, 0).setColor(tint(v.color(), modulation)).setUv(v.u(), v.v());
                 if (inset == null) {
                     out.setUv2(v.rx(), v.ry());

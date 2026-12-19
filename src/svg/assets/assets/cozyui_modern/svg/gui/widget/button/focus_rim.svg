@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/buttons.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 20">
+  <rect x="0" y="0" width="200" height="20" rx="4.5" fill="#faf8ff">
+    <animate attributeName="fill" values="#faf8ff;#736a9e;#322b49;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#1b172b;#322b49;#736a9e;#faf8ff" dur="1.65s" calcMode="linear" repeatCount="indefinite"/>
+  </rect>
+</svg>

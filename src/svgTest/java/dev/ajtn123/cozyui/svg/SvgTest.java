@@ -13,6 +13,7 @@ final class SvgTest {
         testNormalization();
         testFillOpacity();
         testFillAnimation();
+        testTranslationAnimation();
         testMesh();
         testRejectedInput();
         System.out.println("SVG parser, preprocessing, animation and tessellation checks passed");
@@ -138,6 +139,41 @@ final class SvgTest {
         }) {
             reject(() -> parse(bad, true), bad);
             reject(() -> parse(bad, false), bad);
+        }
+    }
+
+    private static void testTranslationAnimation() throws Exception {
+        String anim = "<animateTransform attributeName='transform' type='translate' values='-2 1;6,5;-2 1' dur='2s' repeatCount='indefinite'/>";
+        String rect = "<rect width='3' height='2' fill='#112233'/>";
+        String polygon = "<polygon points='0,0 3,0 1,2' fill='#556677' fill-opacity='0.5'/>";
+        String group = "<g>" + anim + rect + polygon + "</g>";
+        var svg = parse(rect + group + rect, true);
+        var translation = svg.translation();
+        need(svg.animation() == null && translation.from() == 1 && translation.to() == 3, "only the translated group moves");
+        need(translation.timing().offsetAt(0).equals(new Svg.Point(-2, 1)), "translation starts at first offset");
+        need(translation.timing().offsetAt(500_000_000).equals(new Svg.Point(2, 3)), "translation interpolates both axes");
+        need(translation.timing().offsetAt(2_500_000_000L).equals(new Svg.Point(2, 3)), "translation loops");
+        need(svg.shapes().get(2).color() == 0x80556677, "translation preserves fill and alpha");
+        var normalized = new StringWriter();
+        var writer = XMLOutputFactory.newDefaultFactory().createXMLStreamWriter(normalized);
+        PreprocessSvg.write(writer, svg);
+        writer.close();
+        need(svg.equals(read(normalized.toString(), false)), "normalized SVG preserves motion, paint order, and geometry");
+        need(parse(group.replace("-2 1;6,5;-2 1", "0;2;0"), true).translation().timing().offsetAt(1_000_000_000)
+                .equals(new Svg.Point(2, 0)), "omitting the y offset defaults to zero");
+        for (String bad : new String[]{
+                group.replace("type='translate'", "type='rotate'"), group.replace("type='translate'", "type='scale'"),
+                group.replace("type='translate'", "type='translate' additive='sum'"),
+                group.replace("type='translate'", "type='translate' keyTimes='0;0.5;1'"),
+                group.replace("-2 1;6,5;-2 1", "0;2px"), group.replace("-2 1;6,5;-2 1", "0;1 2 3"),
+                group.replace("-2 1;6,5;-2 1", "0;"), group.replace("-2 1;6,5;-2 1", "0;999999"),
+                group.replace("<g>", "<g transform='translate(1)'>"),
+                rect.replace("/>", ">" + anim + "</rect>"), "<g>" + rect + anim + "</g>",
+                "<g>" + anim + "</g>" + rect, "<g>" + anim + anim + rect + "</g>",
+                group + "<rect width='1' height='1'><animate attributeName='fill' values='#000000;#ffffff' dur='1s' repeatCount='indefinite'/></rect>"
+        }) {
+            reject(() -> parse(bad, true), bad);
+            reject(() -> parse(bad.replace(polygon, rect), false), bad);
         }
     }
 
