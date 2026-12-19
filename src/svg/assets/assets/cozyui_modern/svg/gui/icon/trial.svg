@@ -1,0 +1,8 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/shared-icons.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8">
+  <path fill="#000000" d="M 0.7 3.6 L 3.6 0.7 Q 4 0.3 4.4 0.7 L 7.3 3.6 Q 7.7 4 7.3 4.4 L 4.4 7.3 Q 4 7.7 3.6 7.3 L 0.7 4.4 Q 0.3 4 0.7 3.6 Z"/>
+  <path fill="#65dcbf" d="M 1.8 4 L 4 1.8 L 6.2 4 L 4 6.2 Z">
+    <animate attributeName="fill" dur="1s" calcMode="linear" repeatCount="indefinite" values="#65dcbf;#65dcbf;#65dcbf;#aef8e4;#65dcbf"/>
+  </path>
+</svg>

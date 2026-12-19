@@ -45,16 +45,6 @@ public final class SvgPicture {
         return new SvgPicture(svg, true);
     }
 
-    /** A palette resource is a single opaque color sample, not a picture drawn on the HUD. */
-    int colorSwatchTint() {
-        if (svg.width() != 1 || svg.height() != 1 || svg.shapes().size() != 1
-                || !(svg.shapes().getFirst() instanceof Rect rect) || rect.x() != svg.x() || rect.y() != svg.y()
-                || rect.width() != 1 || rect.height() != 1 || rect.radius() != 0 || rect.color() >>> 24 != 255) {
-            throw SvgParser.invalid("A color swatch needs one opaque rectangle filling a 1 by 1 viewBox");
-        }
-        return svg.animation() == null ? rect.color() : -1;
-    }
-
     public synchronized Prepared prepare(int width, int height, int guiScale) {
         return prepare(new Size(width, height, guiScale, false));
     }
@@ -87,7 +77,7 @@ public final class SvgPicture {
         float hw = size.width / 2f, hh = size.height / 2f;
         quad(gui, hw, hh, hw, hh, 0, 0, 1, 0, size.guiScale, rim.color());
         var inset = new InsetTrack(center.color(), (int) Math.round(rim.radius() * 1024), (int) Math.round(center.radius() * 1024));
-        return new Prepared(new CanvasOp[0], gui.toArray(Vertex[]::new), size.width, size.height, null, 0, inset);
+        return new Prepared(new CanvasOp[0], gui.toArray(Vertex[]::new), size.width, size.height, null, 0, Span.EMPTY, Span.EMPTY, inset);
     }
 
     private Prepared compile(Size size) {
@@ -97,7 +87,16 @@ public final class SvgPicture {
         double dx = -svg.x(), dy = -svg.y();
         var canvas = new ArrayList<CanvasOp>();
         var gui = new ArrayList<Vertex>();
-        for (Shape shape : svg.shapes()) {
+        var animation = svg.animation();
+        int canvasFrom = 0, canvasTo = 0, guiFrom = 0, guiTo = 0;
+        for (int i = 0; i < svg.shapes().size(); i++) {
+            Shape shape = svg.shapes().get(i);
+            if (animation != null && i == animation.from()) {
+                canvasFrom = canvas.size();
+                guiFrom = gui.size();
+            }
+            // Animated fills keep authored coverage/alpha. Their RGB comes from the shared clock at draw time.
+            int color = animation != null && animation.contains(i) ? shape.color() | 0xffffff : shape.color();
             switch (shape) {
                 case Rect r -> {
                     float x = (float) (r.x() + dx), y = (float) (r.y() + dy);
@@ -110,16 +109,14 @@ public final class SvgPicture {
                         }
                     }
                     float w = (float) dw, h = (float) dh, rx = (float) r.radius();
-                    // Animated rectangles keep their authored alpha but use white as a tint mask.
-                    int color = svg.animation() == null ? r.color() : r.color() | 0xffffff;
                     canvas.add(new Box(x, y, w, h, rx, rx, false, color));
                     quad(gui, x + w / 2, y + h / 2, w / 2, h / 2, rx, rx, 1, 0, size.guiScale, color);
                 }
                 case Ellipse e -> {
                     float x = (float) (e.x() + dx), y = (float) (e.y() + dy);
                     float rx = (float) e.rx(), ry = (float) e.ry();
-                    canvas.add(new Box(x - rx, y - ry, rx * 2, ry * 2, rx, ry, true, e.color()));
-                    quad(gui, x, y, rx, ry, rx, ry, 1, 0, size.guiScale, e.color());
+                    canvas.add(new Box(x - rx, y - ry, rx * 2, ry * 2, rx, ry, true, color));
+                    quad(gui, x, y, rx, ry, rx, ry, 1, 0, size.guiScale, color);
                 }
                 case Line l -> {
                     float x = (float) (l.from().x() + dx), y = (float) (l.from().y() + dy);
@@ -136,32 +133,37 @@ public final class SvgPicture {
                     int[] coverage = new int[xy.length / 2];
                     Arrays.fill(coverage, 0, mesh.opaqueVertices(), 0xffffffff);
                     canvas.add(new Triangles(FloatBuffer.wrap(xy).asReadOnlyBuffer(), IntBuffer.wrap(coverage).asReadOnlyBuffer(),
-                            ShortBuffer.wrap(mesh.indices()).asReadOnlyBuffer(), p.color()));
+                            ShortBuffer.wrap(mesh.indices()).asReadOnlyBuffer(), color));
                     Vertex[] points = new Vertex[coverage.length];
-                    for (int i = 0; i < points.length; i++) {
-                        int color = i < mesh.opaqueVertices() ? p.color() : p.color() & 0xffffff;
-                        points[i] = new Vertex(xy[2 * i], xy[2 * i + 1], 0, 0, -1, -1, color);
+                    for (int j = 0; j < points.length; j++) {
+                        int vertexColor = j < mesh.opaqueVertices() ? color : color & 0xffffff;
+                        points[j] = new Vertex(xy[2 * j], xy[2 * j + 1], 0, 0, -1, -1, vertexColor);
                     }
                     short[] indices = mesh.indices();
                     int fringeStart = (mesh.opaqueVertices() - 2) * 3;
-                    for (int i = 0; i < fringeStart; i += 3) {
-                        gui.add(points[indices[i]]);
-                        gui.add(points[indices[i + 1]]);
-                        gui.add(points[indices[i + 2]]);
-                        gui.add(points[indices[i + 2]]); // Minecraft GUI batches quads; second triangle is degenerate.
+                    for (int j = 0; j < fringeStart; j += 3) {
+                        gui.add(points[indices[j]]);
+                        gui.add(points[indices[j + 1]]);
+                        gui.add(points[indices[j + 2]]);
+                        gui.add(points[indices[j + 2]]); // Minecraft GUI batches quads; second triangle is degenerate.
                     }
-                    for (int i = fringeStart; i < indices.length; i += 6) {
-                        gui.add(points[indices[i]]);
-                        gui.add(points[indices[i + 1]]);
-                        gui.add(points[indices[i + 2]]);
-                        gui.add(points[indices[i + 5]]);
+                    for (int j = fringeStart; j < indices.length; j += 6) {
+                        gui.add(points[indices[j]]);
+                        gui.add(points[indices[j + 1]]);
+                        gui.add(points[indices[j + 2]]);
+                        gui.add(points[indices[j + 5]]);
                     }
                 }
+            }
+            if (animation != null && i + 1 == animation.to()) {
+                canvasTo = canvas.size();
+                guiTo = gui.size();
             }
             if (gui.size() > 65536) throw SvgParser.invalid("SVG exceeds prepared vertex budget");
         }
         return new Prepared(canvas.toArray(CanvasOp[]::new), gui.toArray(Vertex[]::new), size.width, size.height,
-                svg.animation(), animationStart, null);
+                animation == null ? null : animation.timing(), animationStart,
+                new Span(canvasFrom, canvasTo), new Span(guiFrom, guiTo), null);
     }
 
     private static void quad(ArrayList<Vertex> out, float cx, float cy, float hw, float hh, float rx, float ry,
@@ -183,6 +185,11 @@ public final class SvgPicture {
     record Vertex(float x, float y, float u, float v, int rx, int ry, int color) {}
     record InsetTrack(int centerColor, int outerRadius, int innerRadius) {}
 
+    record Span(int from, int to) {
+        static final Span EMPTY = new Span(0, 0);
+        boolean contains(int i) { return i >= from && i < to; }
+    }
+
     public static final class Prepared {
         private final CanvasOp[] canvas;
         final Vertex[] gui;
@@ -190,16 +197,20 @@ public final class SvgPicture {
         final boolean insideViewport;
         private final FillAnimation animation;
         private final long animationStart;
+        private final Span canvasAnimated;
+        final Span guiAnimated;
         final InsetTrack insetTrack;
 
         private Prepared(CanvasOp[] canvas, Vertex[] gui, int width, int height, FillAnimation animation, long animationStart,
-                         InsetTrack insetTrack) {
+                         Span canvasAnimated, Span guiAnimated, InsetTrack insetTrack) {
             this.canvas = canvas;
             this.gui = gui;
             this.width = width;
             this.height = height;
             this.animation = animation;
             this.animationStart = animationStart;
+            this.canvasAnimated = canvasAnimated;
+            this.guiAnimated = guiAnimated;
             this.insetTrack = insetTrack;
             this.insideViewport = Arrays.stream(gui).allMatch(v -> v.x >= 0 && v.y >= 0 && v.x <= width && v.y <= height);
         }
@@ -218,9 +229,11 @@ public final class SvgPicture {
                 target.translate(x, y);
                 if (!target.clipRect(0, 0, width, height)) return;
                 paint.setAntiAlias(true);
-                tint = animatedTint(tint);
-                for (CanvasOp op : canvas) {
-                    paint.setColor(tint == -1 ? op.color() : ARGB.multiply(tint, op.color()));
+                int animated = animatedTint(tint);
+                for (int i = 0; i < canvas.length; i++) {
+                    CanvasOp op = canvas[i];
+                    int modulation = canvasAnimated.contains(i) ? animated : tint;
+                    paint.setColor(modulation == -1 ? op.color() : ARGB.multiply(modulation, op.color()));
                     op.draw(target, paint);
                 }
             } finally {

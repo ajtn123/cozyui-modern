@@ -5,7 +5,7 @@
   "client": [
     "ChestScreenMixin",
     "HighlightMixin",
-    "SharedSlotArtMixin",
+    "GuiSpriteArtMixin",
     "HotbarMixin",
     "CrosshairMixin",
     "ExperienceBarMixin",

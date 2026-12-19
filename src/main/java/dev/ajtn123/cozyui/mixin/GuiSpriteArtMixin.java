@@ -3,6 +3,7 @@ package dev.ajtn123.cozyui.mixin;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.ajtn123.cozyui.svg.UiArt;
+import dev.ajtn123.cozyui.svg.VanillaIconArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
@@ -13,16 +14,21 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(GuiGraphicsExtractor.class)
-abstract class SharedSlotArtMixin {
+abstract class GuiSpriteArtMixin {
     @Unique private static final Identifier cozyui$slot = Identifier.withDefaultNamespace("container/slot");
 
-    // Match only the shared well, never the item silhouettes under container/slot/.
+    // Route whole GUI sprites only; do not touch atlas slices or the item silhouettes under container/slot/.
     @Inject(method = "blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V",
             at = @At("HEAD"), cancellable = true)
-    private void cozyui$drawSlot(RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height, int color,
+    private void cozyui$drawSprite(RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height, int color,
                                  CallbackInfo ci) {
-        if (pipeline != RenderPipelines.GUI_TEXTURED || width != 18 || height != 18 || !cozyui$slot.equals(sprite)) return;
-        UiArt.SHARED_SLOT.drawTinted((GuiGraphicsExtractor) (Object) this, x, y, color);
-        ci.cancel();
+        if (pipeline != RenderPipelines.GUI_TEXTURED || !sprite.getNamespace().equals("minecraft")) return;
+        var graphics = (GuiGraphicsExtractor) (Object) this;
+        if (width == 18 && height == 18 && cozyui$slot.equals(sprite)) {
+            UiArt.SHARED_SLOT.drawTinted(graphics, x, y, color);
+            ci.cancel();
+        } else if (sprite.getPath().startsWith("icon/") && VanillaIconArt.draw(graphics, sprite, x, y, width, height, color)) {
+            ci.cancel();
+        }
     }
 }

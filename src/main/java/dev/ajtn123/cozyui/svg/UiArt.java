@@ -89,7 +89,8 @@ public enum UiArt {
     SLOT_HOVER("gui/container/shared/slot_hover", 20, 20),
     HOTBAR("hud/hotbar/background", 182, 22),
     HOTBAR_SELECTION("hud/hotbar/selection", 24, 23),
-    HOTBAR_SELECTION_COLOR("hud/hotbar/selection_color", 1, 1),
+    REALMS_NEW_ACCENTS("gui/icon/new_realm_accents", 40, 20),
+    REALMS_TRIAL("gui/icon/trial", 8, 8),
     HOTBAR_OFFHAND_LEFT("hud/hotbar/offhand_left", 29, 24),
     HOTBAR_OFFHAND_RIGHT("hud/hotbar/offhand_right", 29, 24),
     LOCATOR_TRACK("hud/locator/track", 182, 5),
@@ -200,7 +201,6 @@ public enum UiArt {
     private SvgResources.Entry lastEntry;
     private int lastScale;
     private SvgPicture.Prepared prepared;
-    private int swatchTint;
     private Component error;
 
     UiArt(String name, int width, int height) { this(name, width, height, 0); }
@@ -275,7 +275,6 @@ public enum UiArt {
         switch (entry) {
             case SvgResources.Ready asset -> {
                 try {
-                    if (this == HOTBAR_SELECTION_COLOR) swatchTint = asset.picture().colorSwatchTint();
                     prepared = this == BOSS_TRACK ? asset.picture().prepareBossTrack(scale) : asset.picture().prepare(width, height, scale);
                 } catch (IllegalArgumentException ex) {
                     error = SvgResources.Problem.UNPREPARABLE.label(id);
@@ -292,17 +291,6 @@ public enum UiArt {
     int height() { return height; }
 
     public boolean draw(GuiGraphicsExtractor graphics, int x, int y) { return draw(graphics, x, y, width); }
-
-    public static void drawHotbarSelection(GuiGraphicsExtractor graphics, int x, int y) {
-        var swatch = HOTBAR_SELECTION_COLOR;
-        swatch.update();
-        if (swatch.prepared == null) {
-            var font = Minecraft.getInstance().font;
-            drawDiagnostic(graphics, swatch.error, x + 2, y - font.lineHeight - 3);
-        } else {
-            HOTBAR_SELECTION.drawTinted(graphics, x, y, swatch.prepared.animatedTint(swatch.swatchTint));
-        }
-    }
 
     /** Returns true only if the picture, rather than its diagnostic, was submitted. */
     public boolean draw(GuiGraphicsExtractor graphics, int x, int y, int clipWidth) {

@@ -26,8 +26,7 @@ abstract class HotbarMixin {
             default -> null;
         };
         if (art == null || !art.matchesSize(width, height)) return true;
-        if (art == UiArt.HOTBAR_SELECTION) UiArt.drawHotbarSelection(graphics, x, y);
-        else art.draw(graphics, x, y);
+        art.draw(graphics, x, y);
         return false;
     }
 

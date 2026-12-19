@@ -14,6 +14,8 @@ SOURCE_SHA256 = 'a9e331c852e59df002de9274d0931772dae78065d7382de0a844b4cd8b4cf81
 GLYPHS = {0xEA06, 0xEA16, 0xEA1F, 0xEA45, 0xEA5E, 0xEA60, 0xEA61, 0xEAC5, 0xEAED, 0xEAF2, 0xEB0B, 0xEB1C, 0xEB55, 0xEC2C, 0xEC2E, 0xEC9D, 0xED40, 0xEEC5, 0xEF88, 0xEF91}  # alert-triangle, arrow-down, arrow-right, box, check, chevron-left, chevron-right, info-circle, message-circle, minus, plus, search, x, flame, hand-stop, question-mark, message-circle-off, pyramid, trash-x, hammer
 # Cartography lock and enchantment tiers.
 GLYPHS |= {0xEAE2, 0xEDF1, 0xEDF2, 0xEDF3}
+# Shared icons: alert-circle, external-link, mail, music, news, world, language, device-tv-old, mail-down.
+GLYPHS |= {0xEA05, 0xEA99, 0xEAE5, 0xEAFC, 0xEAFD, 0xEB54, 0xEBBE, 0xF1D3, 0xF93D}
 OUTPUT = Path(__file__).resolve().parents[2] / 'src/main/resources/assets/cozyui_modern/font/tabler-icons.ttf'
 
 

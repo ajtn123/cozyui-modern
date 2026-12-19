@@ -18,12 +18,12 @@ ${art.join('\n')}
 
 const n = x => +x.toFixed(3);
 const rect = (x, y, w, h, r, color, opacity = 1) => `  <rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${r}" fill="${color}" fill-opacity="${opacity}"/>`;
-function rim(x, y, size, radius, thickness, color, opacity = 1) {
+function rim(x, y, size, radius, thickness, color, opacity = 1, animation = '') {
     // Two hole-free halves, just like the main hotbar rim. The middle stays transparent.
     const [l, t, r, b, mid] = [x, y, x + size, y + size, y + size / 2].map(n);
     const [ix, it, ir, ib] = [l + thickness, t + thickness, r - thickness, b - thickness].map(n);
     const [lx, rx, ty, by] = [l + radius, r - radius, t + radius, b - radius].map(n);
-    return `  <g fill="${color}" fill-opacity="${opacity}">
+    return `  <g fill="${color}" fill-opacity="${opacity}">${animation ? `\n    ${animation}` : ''}
     <path d="M ${l} ${mid} V ${ty} Q ${l} ${t} ${lx} ${t} H ${rx} Q ${r} ${t} ${r} ${ty} V ${mid} H ${ir} V ${ty} Q ${ir} ${it} ${rx} ${it} H ${lx} Q ${ix} ${it} ${ix} ${ty} V ${mid} Z"/>
     <path d="M ${r} ${mid} V ${by} Q ${r} ${b} ${rx} ${b} H ${lx} Q ${l} ${b} ${l} ${by} V ${mid} H ${ix} V ${by} Q ${ix} ${ib} ${lx} ${ib} H ${rx} Q ${ir} ${ib} ${ir} ${by} V ${mid} Z"/>
   </g>`;
@@ -33,12 +33,9 @@ const frame = 20;
 const frameY = 2;
 write('hotbar/selection', 24, 23,
     rim(2, frameY, frame, 4, .7, '#000000', .85),
-    rim(2.7, frameY + .7, frame - 1.4, 3.3, 1.15, '#ffffff'));
-// The swatch tints the whole white rim uniformly; the black outline stays black.
-write('hotbar/selection_color', 1, 1, `  <rect width="1" height="1" fill="#ffc68a">
-    <animate attributeName="fill" dur="40s" calcMode="linear" repeatCount="indefinite"
-      values="#ffc68a;#f2dc8f;#bbe68f;#8fe3bd;#93d8f8;#a5b6ff;#d4a7f1;#f5a8c5;#ffc68a"/>
-  </rect>`);
+    rim(2.7, frameY + .7, frame - 1.4, 3.3, 1.15, '#ffc68a', 1,
+        `<animate attributeName="fill" dur="40s" calcMode="linear" repeatCount="indefinite"
+      values="#ffc68a;#f2dc8f;#bbe68f;#8fe3bd;#93d8f8;#a5b6ff;#d4a7f1;#f5a8c5;#ffc68a"/>`));
 for (const [side, center] of [['left', 11], ['right', 18]]) {
     // Centers follow vanilla's item anchors, with the same 20-unit outline as selection.
     const x = center - frame / 2;

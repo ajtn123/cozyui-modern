@@ -35,7 +35,9 @@ final class SvgParser {
         var shapes = new ArrayList<Shape>();
         var comments = new ArrayList<String>();
         double[] box = null;
-        FillAnimation animation = null;
+        FillAnimation timing = null;
+        Element animationTarget = null;
+        int animationEnd = -1;
         int elements = 0;
         try {
             while (reader.hasNext()) {
@@ -51,19 +53,29 @@ final class SvgParser {
                         }
                         Element parent = stack.peek();
                         if (tag.equals("animate")) {
-                            if (parent == null || !parent.visibleRect() || animation != null) {
-                                throw invalid("one <animate> is allowed inside a visible <rect>");
+                            if (parent == null || timing != null || !(parent.visibleFill()
+                                    || parent.tag().equals("g") && parent.explicitFill() && shapes.size() == parent.firstShape())) {
+                                throw invalid("one fill animation is allowed on a visible filled shape or at the start of a group with a solid fill");
                             }
-                            animation = animation(a);
-                            stack.push(new Element(parent.style(), false));
+                            timing = animation(a);
+                            animationTarget = parent;
+                            stack.push(new Element("animate", parent.style(), shapes.size(), false, false));
                             continue;
                         }
-                        if (parent != null && !parent.style().container()) throw invalid("unsupported child of a shape");
+                        if (parent != null && (!parent.style().container() || parent.tag().equals("animate"))) {
+                            throw invalid("unsupported child of a shape or animation");
+                        }
+                        boolean explicitFill = a.values.containsKey("fill");
+                        if (animationTarget != null && animationEnd == -1 && animationTarget.tag().equals("g")
+                                && (explicitFill || tag.equals("line"))) {
+                            throw invalid("animated group descendants must inherit its fill and cannot be lines");
+                        }
                         boolean root = parent == null;
                         if (root != tag.equals("svg")) throw invalid("only the root may be <svg>");
                         boolean container = root || tag.equals("g");
                         Style style = (root ? new Style(true, 0, 0, 0xff000000, 1, 0, 1) : parent.style()).resolve(a, container);
-                        Shape visible = null;
+                        boolean visibleFill = false;
+                        int firstShape = shapes.size();
                         if (root) {
                             box = new double[4];
                             var tokens = new Tokens(a.require("viewBox"));
@@ -74,13 +86,18 @@ final class SvgParser {
                             Shape shape = shape(tag, a, style, authoring);
                             if (shape != null && (shape.color() >>> 24) != 0) {
                                 shapes.add(shape);
-                                visible = shape;
+                                visibleFill = !(shape instanceof Line);
                             }
                         }
-                        stack.push(new Element(style, tag.equals("rect") && visible instanceof Rect));
+                        stack.push(new Element(tag, style, firstShape, explicitFill && style.fill() != 0, visibleFill));
                         if (!a.values.isEmpty()) throw invalid("unsupported attribute(s) on <" + tag + ">: " + a.values.keySet());
                     }
-                    case XMLStreamConstants.END_ELEMENT -> stack.pop();
+                    case XMLStreamConstants.END_ELEMENT -> {
+                        if (stack.pop() == animationTarget) {
+                            animationEnd = shapes.size();
+                            if (animationEnd == animationTarget.firstShape()) throw invalid("animated group has no visible fills");
+                        }
+                    }
                     case XMLStreamConstants.COMMENT -> {
                         if (authoring) comments.add(reader.getText());
                     }
@@ -98,11 +115,11 @@ final class SvgParser {
             reader.close();
         }
         if (box == null || shapes.isEmpty()) throw invalid("SVG has no visible shapes");
-        if (animation != null && shapes.size() != 1) throw invalid("animated SVG must have just one visible rectangle");
+        var animation = timing == null ? null : new AnimatedFill(animationTarget.firstShape(), animationEnd, timing);
         return new Svg(box[0], box[1], box[2], box[3], List.copyOf(shapes), List.copyOf(comments), animation);
     }
 
-    private record Element(Style style, boolean visibleRect) {}
+    private record Element(String tag, Style style, int firstShape, boolean explicitFill, boolean visibleFill) {}
 
     private static FillAnimation animation(Attrs a) {
         if (!a.require("attributeName").equals("fill")) throw invalid("only fill color can be animated");

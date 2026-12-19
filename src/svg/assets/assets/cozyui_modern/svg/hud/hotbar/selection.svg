@@ -5,7 +5,9 @@
     <path d="M 2 12 V 6 Q 2 2 6 2 H 18 Q 22 2 22 6 V 12 H 21.3 V 6 Q 21.3 2.7 18 2.7 H 6 Q 2.7 2.7 2.7 6 V 12 Z"/>
     <path d="M 22 12 V 18 Q 22 22 18 22 H 6 Q 2 22 2 18 V 12 H 2.7 V 18 Q 2.7 21.3 6 21.3 H 18 Q 21.3 21.3 21.3 18 V 12 Z"/>
   </g>
-  <g fill="#ffffff" fill-opacity="1">
+  <g fill="#ffc68a" fill-opacity="1">
+    <animate attributeName="fill" dur="40s" calcMode="linear" repeatCount="indefinite"
+      values="#ffc68a;#f2dc8f;#bbe68f;#8fe3bd;#93d8f8;#a5b6ff;#d4a7f1;#f5a8c5;#ffc68a"/>
     <path d="M 2.7 12 V 6 Q 2.7 2.7 6 2.7 H 18 Q 21.3 2.7 21.3 6 V 12 H 20.15 V 6 Q 20.15 3.85 18 3.85 H 6 Q 3.85 3.85 3.85 6 V 12 Z"/>
     <path d="M 21.3 12 V 18 Q 21.3 21.3 18 21.3 H 6 Q 2.7 21.3 2.7 18 V 12 H 3.85 V 18 Q 3.85 20.15 6 20.15 H 18 Q 20.15 20.15 20.15 18 V 12 Z"/>
   </g>

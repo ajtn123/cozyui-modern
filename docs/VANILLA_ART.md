@@ -69,7 +69,6 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/shared/slot_hover.svg` | `0 0 20 20` | Shared hover art behind the item in container screens |
 | `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop |
 | `hud/hotbar/selection.svg` | `0 0 24 23` | Animated-color outline around the selected hotbar item |
-| `hud/hotbar/selection_color.svg` | `0 0 1 1` | Opaque color swatch with the selection outline’s 40-second loop |
 | `hud/hotbar/offhand_{left,right}.svg` | `0 0 29 24` | Mirrored offhand trays at the vanilla item anchors |
 | `hud/locator/track.svg` | `0 0 182 5` | Locator bar track |
 | `hud/locator/arrow_{up,down}.svg` | `0 0 7 5` | Locator elevation markers |
@@ -224,7 +223,7 @@ If an artwork needs an SVG feature that the README doesn't list, flag it for rev
 
 ### Hotbar selection, offhand, and locator bar
 
-`node tools/hud-slots.cjs` generates the hotbar’s transparent-center selection rim and both translucent offhand trays. All three visible frames are 20 × 20, matching one hotbar slot’s pitch and the main tray’s visible height. Their top and bottom edges align with the tray while retaining the native sprite canvases and item anchors. The selection rim has one uniform color at a time, sampled from a 40-second loop in `selection_color.svg`; a static opaque swatch also works. Item placement, handedness, and attack-indicator behavior are unchanged. It also generates the locator track, both elevation arrows, the four distance markers, and the bowtie. Minecraft still controls the active contextual bar, waypoint tint and style, distance switching, placement, and elevation; custom waypoint sprites are not intercepted.
+`node tools/hud-slots.cjs` generates the hotbar’s transparent-center selection rim and both translucent offhand trays. All three visible frames are 20 × 20, matching one hotbar slot’s pitch and the main tray’s visible height. Their top and bottom edges align with the tray while retaining the native sprite canvases and item anchors. The selection rim animates a uniform color over 40 seconds directly in `selection.svg`; the dark edge remains static. Item placement, handedness, and attack-indicator behavior are unchanged. It also generates the locator track, both elevation arrows, the four distance markers, and the bowtie. Minecraft still controls the active contextual bar, waypoint tint and style, distance switching, placement, and elevation; custom waypoint sprites are not intercepted.
 
 ### Modified chat message badge
 
@@ -250,7 +249,7 @@ The hooks preserve the vanilla edit box, focus and text placement, filter state,
 
 ### Accessibility-button example
 
-[`gui/widget/accessibility/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/accessibility/) contains two 20 × 20 SVG faces, `normal.svg` and `highlighted.svg`. The enabled icon-only button draws Tabler's `hand-stop` (`U+EC2E`) over the face with the `cozyui_modern:tabler_icons` font. It uses the shared 12-unit `LARGE` size, centered above the 2-unit ledge, with a text drop shadow like the CozyUI+ reference. The GUI pose sets the size because Modern UI doesn't use the TTF provider's size and shift settings. Disabled and labeled variants keep their vanilla art. Minecraft still owns button placement, state, input, and narration; the font character is used only for drawing.
+[`gui/widget/accessibility/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/accessibility/) contains two 20 × 20 SVG faces, `normal.svg` and `highlighted.svg`. The enabled icon-only button draws Tabler's `hand-stop` (`U+EC2E`) over the face with the `cozyui_modern:tabler_icons` font. It uses the shared 12-unit `LARGE` size, centered above the 2-unit ledge, with a text drop shadow like the CozyUI+ reference. The GUI pose sets the size because Modern UI doesn't use the TTF provider's size and shift settings. Disabled and labeled variants keep their vanilla button faces and use the same Tabler glyph. Minecraft still owns button placement, state, input, and narration; the font character is used only for drawing.
 
 To regenerate the faces, run `node tools/accessibility.cjs` from the mod directory. To regenerate the checked-in TTF subset, download the pinned [`tabler-icons.ttf`](https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.33.0/dist/fonts/tabler-icons.ttf), install `fonttools==4.63.0`, and run `python tools/icons/subset-tabler.py path/to/tabler-icons.ttf`. Add glyphs to the subset only when a UI element uses them. While batching font changes, regenerate the local TTF before previewing new glyphs. The normal Gradle build doesn't need Node, Python, or the full font. Keep the [Tabler attribution and MIT license](../NOTICE.md) with the glyph.
 
@@ -266,11 +265,17 @@ Run `node tools/advancement-widgets.cjs` to regenerate the six item frames, the 
 
 Run `node tools/menu-controls.cjs` to regenerate these faces. `resource_packs.png` and `server_selection.png` are legacy sheets; their current `transferable_list/*` and `server_list/*` arrow sprites share beveled SVG triangles. Horizontal controls use 16 × 22 faces and reorder controls use 12 × 13 faces, placed inside the native 32 × 32 icon overlays. Minecraft still draws the pack/server icon and chooses which commands to show or highlight. The existing connection indicators and their independent placement are unchanged.
 
-The `widget/slider*` sprites use resizable tracks and 8-unit handles with fixed-radius edges. Values, motion, keyboard focus, input, label alignment, and alpha are still vanilla. `social_interactions/background` uses a dark resizable panel with a two-unit ledge, and the screen-local search icon uses the existing Tabler magnifier. The 20 × 20 report and chat-visibility controls use SVG faces with shadowed Tabler glyphs, including the disabled report face. Player rows, skins, search input, moderation logic, status text, and the draft-report badge are unchanged. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; none of its PNGs are bundled.
+The `widget/slider*` sprites use resizable tracks and 8-unit handles with fixed-radius edges. Values, motion, keyboard focus, input, label alignment, and alpha are still vanilla. `social_interactions/background` uses a dark resizable panel with a two-unit ledge, and the screen-local search icon uses the existing Tabler magnifier. The 20 × 20 report and chat-visibility controls use SVG faces with shadowed Tabler glyphs, including the disabled report face. Player rows, skins, search input, moderation logic, and status text are unchanged. The draft-report badge uses the shared icon described below. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; none of its PNGs are bundled.
 
 ### Dialog warning button
 
 `node tools/menu-controls.cjs` regenerates all three `sprites/dialog/warning_button*` replacements. The 20 × 20 faces are gray, purple on hover or keyboard focus, and dark when disabled. They use a shadowed Tabler `alert-triangle` with a muted gold tint when disabled. Minecraft still owns the warning tooltip, narration, and the confirmation screen’s Back and Disconnect actions. The rest of the dialog is unchanged. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; its PNGs are not bundled.
+
+### Shared `sprites/icon/*` artwork
+
+The shared icon draw hook matches complete vanilla GUI sprites at their native dimensions. Language and music controls use Tabler `language` and `music`; the now-playing toast retains Minecraft’s animated note tint. Report drafts use `mail-down`, invites use `mail`, news uses `news`, and unseen notifications use `alert-circle`. Realms website and trailer links use `external-link` and `device-tv-old` with distinct normal and highlighted colors. New Realm uses a shadowed Tabler `world` with SVG sparkles, and the trial marker uses an SVG diamond with a one-second color pulse. Realms service-quality indicators reuse the styled player-list pings. Existing accessibility, chat, search, checkmark, and info replacements are retained. No invitations, links, reports, or Realms services are changed.
+
+`node tools/shared-icons.cjs` generates `gui/icon/{new_realm_accents,trial}.svg`, at 40 × 20 and 8 × 8 respectively. The diamond’s fill animation is authored directly in `trial.svg`. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; its PNGs are not bundled.
 
 ### Friends List (not in 26.1.2)
 

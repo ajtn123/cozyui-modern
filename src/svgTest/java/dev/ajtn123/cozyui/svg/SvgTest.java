@@ -84,7 +84,7 @@ final class SvgTest {
         String animate = "<animate " + attrs + "/>";
         String rect = "<rect width='10' height='3' fill='#102030' fill-opacity='0.5'>" + animate + "</rect>";
         var svg = parse(rect, true);
-        var animation = svg.animation();
+        var animation = svg.animation().timing();
         need(animation.durationNanos() == 1_500_000_000L, "clock duration in seconds");
         need(animation.colorAt(0) == 0xff102030, "animation starts at first keyframe");
         need(animation.colorAt(375_000_000) == 0xff506070, "interpolate RGB channels");
@@ -97,6 +97,26 @@ final class SvgTest {
         writer.close();
         need(svg.equals(read(buffer.toString(), false)), "normalized SVG preserves the color animation");
 
+        String filledPath = "<path d='M 0 0 L 3 0 L 2 3 Z'/>";
+        String group = "<g fill='#102030'>" + animate + filledPath
+                + "<g transform='translate(3 2)'><circle cx='1' cy='1' r='1' fill-opacity='0.5'/></g></g>";
+        String staticRect = "<rect width='1' height='2' fill='#112233'/>";
+        var mixed = parse(staticRect + group + staticRect, true);
+        need(mixed.animation().from() == 1 && mixed.animation().to() == 3, "only the painter span of inherited fills animates");
+        need(mixed.shapes().get(1) instanceof Svg.Path, "animated path retained");
+        need(mixed.shapes().get(2).color() == 0x80102030, "descendant alpha retained");
+        need(mixed.shapes().get(0).color() == 0xff112233 && mixed.shapes().get(3).color() == 0xff112233, "static siblings retained");
+        for (String markup : new String[]{staticRect + group + staticRect, staticRect + rect + staticRect,
+                "<g fill='#102030'>" + animate + filledPath + "</g>",
+                "<path d='M 0 0 L 3 0 L 2 3 Z'>" + animate + "</path>", "<circle r='1'>" + animate + "</circle>"}) {
+            var authored = parse(markup, true);
+            var normalized = new StringWriter();
+            var out = XMLOutputFactory.newDefaultFactory().createXMLStreamWriter(normalized);
+            PreprocessSvg.write(out, authored);
+            out.close();
+            need(authored.equals(read(normalized.toString(), false)), "normalized SVG preserves animated fills: " + markup);
+        }
+
         for (String bad : new String[]{
                 rect.replace("attributeName='fill'", "attributeName='width'"),
                 rect.replace("dur='1.5s'", "dur='0s'"), rect.replace("dur='1.5s'", "dur='500ms'"),
@@ -106,9 +126,15 @@ final class SvgTest {
                 rect.replace("<animate ", "<animate begin='1s' "),
                 rect.replace("<animate ", "<animate keyTimes='0;0.5;1' "),
                 rect.replace(animate, animate + animate),
-                rect + "<rect width='1' height='1'/>",
+                rect + rect,
                 rect.replace("fill-opacity='0.5'", "fill-opacity='0'"),
-                "<circle r='1'>" + animate + "</circle>", animate
+                "<line x2='2' stroke='#ffffff'>" + animate + "</line>",
+                "<g>" + animate + filledPath + "</g>",
+                "<g fill='#001122'>" + filledPath + animate + "</g>",
+                staticRect + "<g fill='#001122'>" + animate + "</g>",
+                group.replace("fill-opacity='0.5'", "fill='#ffffff'"),
+                group.replace(filledPath, "<line x2='2' stroke='#ffffff'/>"),
+                rect.replace(animate, animate.replace("/>", ">" + filledPath + "</animate>")), animate
         }) {
             reject(() -> parse(bad, true), bad);
             reject(() -> parse(bad, false), bad);

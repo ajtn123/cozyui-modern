@@ -82,15 +82,19 @@ public final class HudMeterArt {
     }
 
     public static boolean ping(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height) {
+        return ping(graphics, sprite, x, y, width, height, -1);
+    }
+
+    static boolean ping(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int tint) {
         if (width != 10 || height != 8 || !sprite.getNamespace().equals("minecraft")) return false;
         String path = sprite.getPath();
         if (path.equals("icon/ping_unknown") || path.equals("server_list/unreachable")) {
-            TablerGlyph.X.drawCentered(graphics, x + 5, y + 4, TablerGlyph.Size.COMPACT, 0xffff8275, true);
+            TablerGlyph.X.drawCentered(graphics, x + 5, y + 4, TablerGlyph.Size.COMPACT, ARGB.multiply(0xffff8275, tint), false);
             return true;
         }
-        var art = PINGS.get(path);
+        UiArt art = PINGS.get(path);
         if (art == null) return false;
-        art.draw(graphics, x, y);
+        art.drawTinted(graphics, x, y, tint);
         return true;
     }
 }

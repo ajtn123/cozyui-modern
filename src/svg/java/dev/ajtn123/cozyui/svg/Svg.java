@@ -5,7 +5,12 @@ import java.util.List;
 
 /** Flat painter-ordered commands in viewBox coordinates, shared by the tool and client. */
 record Svg(double x, double y, double width, double height, List<Shape> shapes, List<String> comments,
-           FillAnimation animation) {
+           AnimatedFill animation) {
+    /** The contiguous painter-ordered span of shapes that share an animated fill. */
+    record AnimatedFill(int from, int to, FillAnimation timing) {
+        boolean contains(int index) { return index >= from && index < to; }
+    }
+
     /** Equally spaced sRGB keyframes in a repeating, linear color cycle. */
     record FillAnimation(long durationNanos, List<Integer> colors) {
         int colorAt(long elapsedNanos) {

@@ -66,22 +66,24 @@ public final class GuiSvg {
         if (bounds != null) {
             boolean wholePicture = width == picture.width && height == picture.height && picture.insideViewport;
             RenderPipeline pipeline = invert ? INVERT_PIPELINE : picture.insetTrack == null ? PIPELINE : INSET_PIPELINE;
-            api.submitGuiElementRenderState(graphics, new State(picture, pose, picture.animatedTint(tint), pipeline,
+            api.submitGuiElementRenderState(graphics, new State(picture, pose, tint, picture.animatedTint(tint), pipeline,
                     wholePicture ? clip : bounds, bounds));
         }
     }
 
-    private record State(SvgPicture.Prepared picture, Matrix3x2fc pose, int tint, RenderPipeline pipeline,
+    private record State(SvgPicture.Prepared picture, Matrix3x2fc pose, int tint, int animatedTint, RenderPipeline pipeline,
                          ScreenRectangle scissorArea, ScreenRectangle bounds) implements GuiElementRenderState {
         @Override public TextureSetup textureSetup() { return TextureSetup.noTexture(); }
         @Override public void buildVertices(VertexConsumer out) {
             var inset = picture.insetTrack;
-            int center = inset == null ? 0 : tint(inset.centerColor());
-            for (var v : picture.gui) {
+            int center = inset == null ? 0 : tint(inset.centerColor(), tint);
+            for (int i = 0; i < picture.gui.length; i++) {
+                var v = picture.gui[i];
                 // Avoid a temporary Vector2f for every vertex.
                 float x = Math.fma(pose.m00(), v.x(), Math.fma(pose.m10(), v.y(), pose.m20()));
                 float y = Math.fma(pose.m01(), v.x(), Math.fma(pose.m11(), v.y(), pose.m21()));
-                out.addVertex(x, y, 0).setColor(tint(v.color())).setUv(v.u(), v.v());
+                int modulation = picture.guiAnimated.contains(i) ? animatedTint : tint;
+                out.addVertex(x, y, 0).setColor(tint(v.color(), modulation)).setUv(v.u(), v.v());
                 if (inset == null) {
                     out.setUv2(v.rx(), v.ry());
                 } else {
@@ -91,7 +93,7 @@ public final class GuiSvg {
             }
         }
 
-        private int tint(int color) { return tint == -1 ? color : ARGB.multiply(tint, color); }
+        private static int tint(int color, int modulation) { return modulation == -1 ? color : ARGB.multiply(modulation, color); }
     }
 
     private GuiSvg() {}

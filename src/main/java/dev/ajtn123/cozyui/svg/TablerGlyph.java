@@ -54,6 +54,16 @@ public final class TablerGlyph {
     static final TablerGlyph NUMBER_3 = new TablerGlyph("\uedf3", 416, 24, 775);
     static final TablerGlyph LOCK = new TablerGlyph("\ueae2", 668, -16, 817);
 
+    static final TablerGlyph ALERT_CIRCLE = new TablerGlyph("\uea05", 927, -16, 827);
+    static final TablerGlyph EXTERNAL_LINK = new TablerGlyph("\uea99", 884, 0, 776);
+    static final TablerGlyph MAIL = new TablerGlyph("\ueae5", 926, 0, 734);
+    static final TablerGlyph MUSIC = new TablerGlyph("\ueafc", 844, 0, 775);
+    static final TablerGlyph NEWS = new TablerGlyph("\ueafd", 885, 0, 776);
+    static final TablerGlyph WORLD = new TablerGlyph("\ueb54", 934, -19, 819);
+    static final TablerGlyph LANGUAGE = new TablerGlyph("\uebbe", 885, 0, 821);
+    static final TablerGlyph TV = new TablerGlyph("\uf1d3", 927, 0, 820);
+    static final TablerGlyph MAIL_DOWN = new TablerGlyph("\uf93d", 968, -60, 733);
+
     private final Component text;
     private final float inkCenterX;
     private final float inkCenterY;

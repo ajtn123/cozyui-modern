@@ -48,19 +48,28 @@ final class PreprocessSvg {
         out.writeStartElement("svg");
         out.writeDefaultNamespace(SvgParser.NS);
         out.writeAttribute("viewBox", svg.x() + " " + svg.y() + " " + svg.width() + " " + svg.height());
-        FillAnimation animation = svg.animation();
-        for (Shape shape : svg.shapes()) {
-            out.writeCharacters("\n  ");
+        AnimatedFill animation = svg.animation();
+        boolean grouped = animation != null && animation.to() - animation.from() > 1;
+        for (int i = 0; i < svg.shapes().size(); i++) {
+            Shape shape = svg.shapes().get(i);
+            boolean animated = animation != null && animation.contains(i);
+            if (grouped && i == animation.from()) {
+                out.writeCharacters("\n  ");
+                out.writeStartElement("g");
+                out.writeAttribute("fill", hex(shape.color()));
+                writeAnimation(out, animation.timing());
+            }
+            out.writeCharacters(animated && grouped ? "\n    " : "\n  ");
+            boolean inline = animated && !grouped;
             switch (shape) {
                 case Rect r -> {
-                    if (animation == null) out.writeEmptyElement("rect");
-                    else out.writeStartElement("rect");
+                    element(out, "rect", inline);
                     attr(out, "x", r.x()); attr(out, "y", r.y());
                     attr(out, "width", r.width()); attr(out, "height", r.height());
                     if (r.radius() > 0) attr(out, "rx", r.radius());
                 }
                 case Ellipse e -> {
-                    out.writeEmptyElement(e.rx() == e.ry() ? "circle" : "ellipse");
+                    element(out, e.rx() == e.ry() ? "circle" : "ellipse", inline);
                     attr(out, "cx", e.x()); attr(out, "cy", e.y());
                     if (e.rx() == e.ry()) attr(out, "r", e.rx());
                     else { attr(out, "rx", e.rx()); attr(out, "ry", e.ry()); }
@@ -71,7 +80,7 @@ final class PreprocessSvg {
                     attr(out, "x2", l.to().x()); attr(out, "y2", l.to().y()); attr(out, "stroke-width", l.width());
                 }
                 case Path p -> {
-                    out.writeEmptyElement("path");
+                    element(out, "path", inline);
                     var data = new StringBuilder("M");
                     append(data, p.start());
                     for (var segment : p.segments()) {
@@ -82,23 +91,32 @@ final class PreprocessSvg {
                     out.writeAttribute("d", data.append(" Z").toString());
                 }
             }
-            out.writeAttribute(shape instanceof Line ? "stroke" : "fill", hex(shape.color()));
+            if (!animated || !grouped) out.writeAttribute(shape instanceof Line ? "stroke" : "fill", hex(shape.color()));
             int alpha = shape.color() >>> 24;
             if (!(shape instanceof Line) && alpha != 255) out.writeAttribute("fill-opacity", Double.toString(alpha / 255.0));
-            if (animation != null) {
-                out.writeCharacters("\n    ");
-                out.writeEmptyElement("animate");
-                out.writeAttribute("attributeName", "fill");
-                out.writeAttribute("values", String.join(";", animation.colors().stream().map(PreprocessSvg::hex).toList()));
-                out.writeAttribute("dur", BigDecimal.valueOf(animation.durationNanos(), 9).stripTrailingZeros().toPlainString() + "s");
-                out.writeAttribute("calcMode", "linear");
-                out.writeAttribute("repeatCount", "indefinite");
+            if (inline) writeAnimation(out, animation.timing());
+            if (inline || grouped && i + 1 == animation.to()) {
                 out.writeCharacters("\n  ");
                 out.writeEndElement();
             }
         }
         out.writeCharacters("\n");
         out.writeEndElement();
+    }
+
+    private static void element(XMLStreamWriter out, String name, boolean hasChild) throws Exception {
+        if (hasChild) out.writeStartElement(name);
+        else out.writeEmptyElement(name);
+    }
+
+    private static void writeAnimation(XMLStreamWriter out, FillAnimation animation) throws Exception {
+        out.writeCharacters("\n    ");
+        out.writeEmptyElement("animate");
+        out.writeAttribute("attributeName", "fill");
+        out.writeAttribute("values", String.join(";", animation.colors().stream().map(PreprocessSvg::hex).toList()));
+        out.writeAttribute("dur", BigDecimal.valueOf(animation.durationNanos(), 9).stripTrailingZeros().toPlainString() + "s");
+        out.writeAttribute("calcMode", "linear");
+        out.writeAttribute("repeatCount", "indefinite");
     }
 
     private static String hex(int color) { return "#%06x".formatted(color & 0xffffff); }
