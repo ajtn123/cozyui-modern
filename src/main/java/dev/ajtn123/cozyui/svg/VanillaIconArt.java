@@ -39,6 +39,12 @@ public final class VanillaIconArt {
     private static final Face OPERATOR = new Face(TablerGlyph.CROWN, MINI, 8, 7, 0xffffca78);
     private static final Face REMOVE_PLAYER = new Face(TablerGlyph.X, MINI, 8, 7, 0xffff8275);
 
+    private static final Face SPECTATOR_CLOSE = new Face(TablerGlyph.BAN, LARGE, 16, 0xfff3f3fa);
+    private static final Face SPECTATOR_PREVIOUS = new Face(TablerGlyph.CHEVRON_LEFT, STANDARD, 16, 0xfff3f3fa);
+    private static final Face SPECTATOR_NEXT = new Face(TablerGlyph.CHEVRON_RIGHT, STANDARD, 16, 0xfff3f3fa);
+    private static final Face SPECTATOR_PLAYER = new Face(TablerGlyph.USER, LARGE, 16, 0xffbfe5ff);
+    private static final Face SPECTATOR_TEAM = new Face(TablerGlyph.USERS, LARGE, 16, 0xffddd1ff);
+
     private VanillaIconArt() {}
 
     public static boolean drawNotification(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height) {
@@ -102,6 +108,11 @@ public final class VanillaIconArt {
             case "player_list/make_operator" -> MEMBER;
             case "player_list/remove_operator" -> OPERATOR;
             case "player_list/remove_player" -> REMOVE_PLAYER;
+            case "spectator/close" -> SPECTATOR_CLOSE;
+            case "spectator/scroll_left" -> SPECTATOR_PREVIOUS;
+            case "spectator/scroll_right" -> SPECTATOR_NEXT;
+            case "spectator/teleport_to_player" -> SPECTATOR_PLAYER;
+            case "spectator/teleport_to_team" -> SPECTATOR_TEAM;
             default -> null;
         };
         if (icon == null || width != icon.width || height != icon.height) return false;

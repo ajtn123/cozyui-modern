@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/toasts.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <rect x="4" y="1" width="12" height="18" rx="5.5" fill="#414559"/>
+  <path fill="#f1f1f6" d="M 5.1 10 H 14.9 V 13.1 Q 14.9 17.9 10 17.9 Q 5.1 17.9 5.1 13.1 Z"/>
+  <path fill="#f1f1f6" d="M 5.1 9 V 6 Q 5.1 2.3 9.5 2.1 V 9 Z"/>
+  <path fill="#9c8cec" d="M 10.5 9 V 2.1 Q 14.9 2.3 14.9 6 V 9 Z"/>
+  <rect x="9.15" y="4" width="1.7" height="3.2" rx=".7" fill="#414559"/>
+</svg>

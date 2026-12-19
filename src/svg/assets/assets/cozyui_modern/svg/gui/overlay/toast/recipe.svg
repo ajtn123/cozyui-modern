@@ -1,0 +1,8 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/toasts.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 32">
+  <rect x="0" y="0" width="160" height="32" rx="5" fill="#2a282f"/>
+  <rect x="0.9" y="0.9" width="158.2" height="30.2" rx="4.1" fill="#90929d"/>
+  <rect x="0.9" y="0.9" width="158.2" height="29.3" rx="4.1" fill="#eff0f4"/>
+  <rect x="1.8" y="1.8" width="156.4" height="27.5" rx="3.2" fill="#d3d5dd"/>
+</svg>

@@ -13,6 +13,11 @@ public enum InsetPanelArt {
     BUNDLE_FULL("gui/container/bundle/full"),
     RECIPE_CHOICES("gui/overlay/recipe_book/choices"),
     POPUP_BACKGROUND("gui/overlay/popup/background"),
+    TOAST_ADVANCEMENT("gui/overlay/toast/advancement"),
+    TOAST_NOW_PLAYING("gui/overlay/toast/now_playing"),
+    TOAST_RECIPE("gui/overlay/toast/recipe"),
+    TOAST_SYSTEM("gui/overlay/toast/system"),
+    TOAST_TUTORIAL("gui/overlay/toast/tutorial"),
     SOCIAL_PANEL("gui/screen/social/panel"),
     SLIDER_TRACK("gui/widget/slider/track"),
     SLIDER_TRACK_FOCUSED("gui/widget/slider/track_focused"),
@@ -80,20 +85,20 @@ public enum InsetPanelArt {
         drawSlice(graphics, x, y, width, height, x, width);
     }
 
-    void drawTinted(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int tint) {
-        drawSlice(graphics, x, y, width, height, x, width, tint);
+    boolean drawTinted(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int tint) {
+        return drawSlice(graphics, x, y, width, height, x, width, tint);
     }
 
     public void drawSlice(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int clipX, int clipWidth) {
         drawSlice(graphics, x, y, width, height, clipX, clipWidth, -1);
     }
 
-    private void drawSlice(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int clipX, int clipWidth, int tint) {
-        if (clipWidth <= 0 || width <= 0 || height <= 0) return;
+    private boolean drawSlice(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int clipX, int clipWidth, int tint) {
+        if (clipWidth <= 0 || width <= 0 || height <= 0 || tint >>> 24 == 0) return false;
         update(width, height);
         if (prepared == null) {
             UiArt.drawDiagnostic(graphics, error, clipX + 2, y + 2);
-            return;
+            return false;
         }
         boolean slice = clipWidth != width || clipX != x;
         if (slice) graphics.enableScissor(clipX, y, clipX + clipWidth, y + height);
@@ -102,5 +107,6 @@ public enum InsetPanelArt {
         } finally {
             if (slice) graphics.disableScissor();
         }
+        return true;
     }
 }

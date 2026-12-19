@@ -40,6 +40,12 @@ public final class TablerGlyph {
     static final TablerGlyph FLAME = new TablerGlyph("\uec2c", 670, -21, 858);
     public static final TablerGlyph TRASH_X = new TablerGlyph("\uef88", 756, -17, 817);
 
+    static final TablerGlyph BOOK = new TablerGlyph("\uea39", 927, 0, 746);
+    static final TablerGlyph TREE = new TablerGlyph("\uef01", 812, -21, 822);
+    static final TablerGlyph EXCLAMATION_MARK = new TablerGlyph("\uefb4", 555, 0, 733);
+    static final TablerGlyph BAN = new TablerGlyph("\uea2e", 941, -16, 829);
+    static final TablerGlyph USER = new TablerGlyph("\ueb4d", 802, -21, 825);
+    static final TablerGlyph USERS = new TablerGlyph("\uebf2", 927, -21, 825);
     static final TablerGlyph CROWN = new TablerGlyph("\ued12", 927, 0, 693);
     static final TablerGlyph SEARCH = new TablerGlyph("\ueb1c", 834, -17, 816);
     static final TablerGlyph BOX = new TablerGlyph("\uea45", 750, -17, 817);

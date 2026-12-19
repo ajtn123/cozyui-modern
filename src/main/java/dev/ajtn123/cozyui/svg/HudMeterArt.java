@@ -88,9 +88,11 @@ public final class HudMeterArt {
     static boolean ping(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int tint) {
         if (width != 10 || height != 8 || !sprite.getNamespace().equals("minecraft")) return false;
         String path = sprite.getPath();
-        if (path.equals("icon/ping_unknown") || path.equals("server_list/unreachable")) {
-            TablerGlyph.X.drawCentered(graphics, x + 5, y + 4, TablerGlyph.Size.COMPACT, ARGB.multiply(0xffff8275, tint), false);
-            return true;
+        switch (path) {
+            case "icon/ping_unknown", "server_list/unreachable", "server_list/incompatible" -> {
+                TablerGlyph.X.drawCentered(graphics, x + 5, y + 4, TablerGlyph.Size.COMPACT, ARGB.multiply(0xffff8275, tint), false);
+                return true;
+            }
         }
         UiArt art = PINGS.get(path);
         if (art == null) return false;

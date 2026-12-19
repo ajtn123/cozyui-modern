@@ -18,6 +18,10 @@ GLYPHS |= {0xEAE2, 0xEDF1, 0xEDF2, 0xEDF3}
 GLYPHS |= {0xEA05, 0xEA99, 0xEAE5, 0xEAFC, 0xEAFD, 0xEB54, 0xEBBE, 0xF1D3, 0xF93D}
 # Realms player role indicator.
 GLYPHS.add(0xED12)
+# Spectator menu: ban, user, and users.
+GLYPHS |= {0xEA2E, 0xEB4D, 0xEBF2}
+# Tutorial book/tree and system toast exclamation mark.
+GLYPHS |= {0xEA39, 0xEF01, 0xEFB4}
 OUTPUT = Path(__file__).resolve().parents[2] / 'src/main/resources/assets/cozyui_modern/font/tabler-icons.ttf'
 
 

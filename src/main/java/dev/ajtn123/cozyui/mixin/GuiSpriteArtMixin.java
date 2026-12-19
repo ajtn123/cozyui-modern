@@ -2,6 +2,7 @@
 package dev.ajtn123.cozyui.mixin;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import dev.ajtn123.cozyui.svg.ToastArt;
 import dev.ajtn123.cozyui.svg.UiArt;
 import dev.ajtn123.cozyui.svg.VanillaIconArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -27,7 +28,9 @@ abstract class GuiSpriteArtMixin {
         if (width == 18 && height == 18 && cozyui$slot.equals(sprite)) {
             UiArt.SHARED_SLOT.drawTinted(graphics, x, y, color);
             ci.cancel();
-        } else if (VanillaIconArt.draw(graphics, sprite, x, y, width, height, color)) {
+        } else if (sprite.getPath().startsWith("toast/")
+                ? ToastArt.draw(graphics, sprite.getPath(), x, y, width, height, color)
+                : VanillaIconArt.draw(graphics, sprite, x, y, width, height, color)) {
             ci.cancel();
         }
     }
