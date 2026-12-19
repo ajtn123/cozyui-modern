@@ -4,8 +4,8 @@ CozyUI Modern's code and original artwork are licensed under GPL-3.0-only; see [
 
 ## Tabler Icons
 
-The accessibility button uses `hand-stop` (`U+EC2E`) and the modified chat message badge uses `question-mark` (`U+EC9D`) from [`@tabler/icons-webfont` 3.33.0](https://www.npmjs.com/package/@tabler/icons-webfont/v/3.33.0), Copyright (c) 2020–2024 Paweł Kuna, under the MIT License. `tabler-icons.ttf` is a subset of the upstream `dist/fonts/tabler-icons.ttf` containing only those two encoded glyphs. The upstream [MIT license](src/main/resources/META-INF/licenses/tabler-icons-webfont-3.33.0.txt) is distributed with the font under `META-INF/licenses/` in the mod JAR.
+The accessibility button uses `hand-stop` (`U+EC2E`), the modified chat message badge uses `question-mark` (`U+EC9D`), and the checkbox uses `check` (`U+EA5E`) from [`@tabler/icons-webfont` 3.33.0](https://www.npmjs.com/package/@tabler/icons-webfont/v/3.33.0), Copyright (c) 2020–2024 Paweł Kuna, under the MIT License. `tabler-icons.ttf` is a subset of the upstream `dist/fonts/tabler-icons.ttf` containing only those three encoded glyphs. The upstream [MIT license](src/main/resources/META-INF/licenses/tabler-icons-webfont-3.33.0.txt) is distributed with the font under `META-INF/licenses/` in the mod JAR.
 
 ## Visual reference
 
-The accessibility button and modified-message badge take design cues from CozyUI+ v1.11 by Fogg05 (零雾〇五). The SVG faces are original CozyUI Modern geometry. No CozyUI+ texture or font is packaged.
+The accessibility button, modified-message badge, and checkboxes take design cues from CozyUI+ v1.11 by Fogg05 (零雾〇五). The SVG faces are original CozyUI Modern geometry. No CozyUI+ texture or font is packaged.

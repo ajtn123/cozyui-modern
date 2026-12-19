@@ -18,6 +18,7 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `hud/boss_bar/fill_{pink,blue,red,green,yellow,purple,white}.svg` | `0 0 182 5` | Boss health fill, clipped to Minecraft's current progress |
 | `hud/boss_bar/notches_{6,10,12,20}.svg` | `0 0 182 5` | Dividers drawn once over the track and fill for the corresponding segmented styles |
 | `hud/chat/modified_tag.svg` | `0 0 9 9` | Badge behind the question mark for a modified chat message |
+| `gui/widget/checkbox/{normal,highlighted,selected}.svg` | `0 0 17 17` | Flat checkbox faces; focused states share the highlighted face |
 | `gui/widget/accessibility/{normal,highlighted}.svg` | `0 0 20 20` | Enabled icon-only accessibility button face, selected by hover or keyboard focus |
 | `gui/screen/advancements/frame.svg` | `0 0 252 140` | Solid window panel and bezel beneath the vanilla graph |
 | `gui/screen/advancements/tab_{above,below}[_selected].svg` | `0 0 28 32` | Top and bottom tab backgrounds |
@@ -53,11 +54,15 @@ If an artwork needs an SVG feature that the README doesn't list, flag it for rev
 
 `chat_tags.png` was the old atlas for what is now `minecraft:icon/chat_modified`. CozyUI Modern draws a 9 × 9 SVG badge and Tabler’s `question-mark` (`U+EC9D`) at that sprite’s vanilla position. The chat scale, tag indicator strip, hitbox, tooltip, and hover-only visibility still come from Minecraft. Other tags are unchanged.
 
+### Checkbox
+
+`node tools/checkbox.cjs` generates three 17 × 17 rounded panels with equal margins on all sides and no bottom ledge. The checked state adds the Tabler `check` glyph (`U+EA5E`): green on the green selected panel and white on the focused purple panel. The same purple face is used for both focused states. The hook changes only the checkbox sprite draw, not Minecraft’s labels, focus rules, value changes, hitbox, tooltips, or narration.
+
 ### Accessibility-button example
 
 [`gui/widget/accessibility/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/accessibility/) contains two 20 × 20 SVG faces, `normal.svg` and `highlighted.svg`. The enabled icon-only button draws Tabler's `hand-stop` (`U+EC2E`) over the face with the `cozyui_modern:tabler_icons` font. It uses a roughly 12-unit icon area centered above the 2-unit ledge, with a slight offset for optical centering and a text drop shadow like the CozyUI+ reference. The GUI pose sets the size because Modern UI doesn't use the TTF provider's size and shift settings. Disabled and labeled variants keep their vanilla art. Minecraft still owns button placement, state, input, and narration; the font character is used only for drawing.
 
-To regenerate the faces, run `node tools/accessibility.cjs` from the mod directory. To regenerate the checked-in TTF subset, download the pinned [`tabler-icons.ttf`](https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.33.0/dist/fonts/tabler-icons.ttf), install `fonttools==4.63.0`, and run `python tools/icons/subset-tabler.py path/to/tabler-icons.ttf`. Add glyphs to the subset only when a UI element uses them. The normal Gradle build doesn't need Node, Python, or the full font. Keep the [Tabler attribution and MIT license](../NOTICE.md) with the glyph.
+To regenerate the faces, run `node tools/accessibility.cjs` from the mod directory. To regenerate the checked-in TTF subset, download the pinned [`tabler-icons.ttf`](https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.33.0/dist/fonts/tabler-icons.ttf), install `fonttools==4.63.0`, and run `python tools/icons/subset-tabler.py path/to/tabler-icons.ttf`. Add glyphs to the subset only when a UI element uses them. While batching font changes, regenerate the local TTF before previewing new glyphs. The normal Gradle build doesn't need Node, Python, or the full font. Keep the [Tabler attribution and MIT license](../NOTICE.md) with the glyph.
 
 ### Advancements tabs
 

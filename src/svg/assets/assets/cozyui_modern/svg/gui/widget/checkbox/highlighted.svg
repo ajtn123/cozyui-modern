@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/checkbox.cjs using the panel generator; no ledge. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 17">
+  <rect x="1" y="1" width="15" height="15" rx="3.5" fill="#b9bbfb"/>
+  <rect x="1.45" y="1.45" width="14.1" height="14.1" rx="3.05" fill="#9996e5"/>
+  <rect x="1.9" y="1.9" width="13.2" height="13.2" rx="2.6" fill="#7971c0"/>
+</svg>

@@ -12,6 +12,7 @@ public final class TablerGlyph {
     private static final FontDescription FONT = new FontDescription.Resource(
             Identifier.fromNamespaceAndPath("cozyui_modern", "tabler_icons"));
     static final TablerGlyph HAND_STOP = new TablerGlyph("\uec2e");
+    public static final TablerGlyph CHECK = new TablerGlyph("\uea5e");
     public static final TablerGlyph QUESTION_MARK = new TablerGlyph("\uec9d");
 
     private final Component text;

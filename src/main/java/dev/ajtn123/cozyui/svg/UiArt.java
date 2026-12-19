@@ -22,6 +22,9 @@ public enum UiArt {
     BOSS_NOTCHES_6("hud/boss_bar/notches_6", 182, 5), BOSS_NOTCHES_10("hud/boss_bar/notches_10", 182, 5),
     BOSS_NOTCHES_12("hud/boss_bar/notches_12", 182, 5), BOSS_NOTCHES_20("hud/boss_bar/notches_20", 182, 5),
     CHAT_MODIFIED("hud/chat/modified_tag", 9, 9),
+    CHECKBOX_NORMAL("gui/widget/checkbox/normal", 17, 17),
+    CHECKBOX_HIGHLIGHTED("gui/widget/checkbox/highlighted", 17, 17),
+    CHECKBOX_SELECTED("gui/widget/checkbox/selected", 17, 17),
     ACCESSIBILITY_NORMAL("gui/widget/accessibility/normal", 20, 20),
     ACCESSIBILITY_HIGHLIGHTED("gui/widget/accessibility/highlighted", 20, 20),
     ADVANCEMENTS_FRAME("gui/screen/advancements/frame", 252, 140),
@@ -81,6 +84,29 @@ public enum UiArt {
         if (art == null || width != art.width || height != art.height) return false;
         art.draw(graphics, x, y);
         return true;
+    }
+
+    public static boolean drawCheckbox(GuiGraphicsExtractor graphics, Identifier sprite,
+                                       int x, int y, int width, int height, int tint) {
+        if (!sprite.getNamespace().equals("minecraft")) return false;
+        UiArt art = switch (sprite.getPath()) {
+            case "widget/checkbox" -> CHECKBOX_NORMAL;
+            case "widget/checkbox_highlighted", "widget/checkbox_selected_highlighted" -> CHECKBOX_HIGHLIGHTED;
+            case "widget/checkbox_selected" -> CHECKBOX_SELECTED;
+            default -> null;
+        };
+        if (art == null || width != art.width || height != art.height) return false;
+        if (art.draw(graphics, x, y, width, tint)) {
+            switch (sprite.getPath()) {
+                case "widget/checkbox_selected" -> drawCheckmark(graphics, x, y, (tint & 0xff000000) | 0x72df52);
+                case "widget/checkbox_selected_highlighted" -> drawCheckmark(graphics, x, y, tint);
+            }
+        }
+        return true;
+    }
+
+    private static void drawCheckmark(GuiGraphicsExtractor graphics, int x, int y, int tint) {
+        TablerGlyph.CHECK.draw(graphics, x + 3.85f, y + 2.2f, 1.65f, tint, false);
     }
 
     static void warm() {
