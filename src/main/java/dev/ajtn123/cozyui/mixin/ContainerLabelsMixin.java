@@ -8,6 +8,9 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.client.gui.screens.inventory.BlastFurnaceScreen;
 import net.minecraft.client.gui.screens.inventory.BrewingStandScreen;
+import net.minecraft.client.gui.screens.inventory.CartographyTableScreen;
+import net.minecraft.client.gui.screens.inventory.CrafterScreen;
+import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.client.gui.screens.inventory.FurnaceScreen;
 import net.minecraft.client.gui.screens.inventory.SmokerScreen;
 import net.minecraft.network.chat.Component;
@@ -23,6 +26,7 @@ abstract class ContainerLabelsMixin {
         // Beacon already omits this label in vanilla. Other containers keep theirs for now.
         Object screen = this;
         return !(screen instanceof AnvilScreen || screen instanceof FurnaceScreen
-                || screen instanceof BlastFurnaceScreen || screen instanceof SmokerScreen || screen instanceof BrewingStandScreen);
+                || screen instanceof BlastFurnaceScreen || screen instanceof SmokerScreen || screen instanceof BrewingStandScreen
+                || screen instanceof CraftingScreen || screen instanceof CrafterScreen || screen instanceof CartographyTableScreen);
     }
 }

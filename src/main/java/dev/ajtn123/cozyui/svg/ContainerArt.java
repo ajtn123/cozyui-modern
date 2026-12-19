@@ -38,7 +38,17 @@ public final class ContainerArt {
         }
     }
 
+    public static void drawCartographyIcons(GuiGraphicsExtractor graphics, int x, int y, boolean invalid) {
+        TablerGlyph.PLUS.draw(graphics, x + 18.75f, y + 35, 1.7f, ICON_COLOR, true);
+        if (invalid) {
+            TablerGlyph.X.draw(graphics, x + 44.25f, y + 34.5f, 2, 0xfff07161, true);
+        } else {
+            TablerGlyph.ARROW_RIGHT.draw(graphics, x + 43.25f, y + 33.5f, 2.2f, ICON_COLOR, true);
+        }
+    }
+
     public static void drawBeacon(GuiGraphicsExtractor graphics, int x, int y, BeaconMenu menu) {
+        drawPlayerInventory(graphics, x, y, menu.getSlot(1));
         if (UiArt.BEACON_WORKSTATION.draw(graphics, x, y)) {
             var font = Minecraft.getInstance().font;
             for (int tier = 0; tier < BEACON_TIERS.length; tier++) {
@@ -48,6 +58,5 @@ public final class ContainerArt {
                 graphics.text(font, BEACON_TIERS[tier], left + 13, top + 2, ICON_COLOR, false);
             }
         }
-        drawPlayerInventory(graphics, x, y, menu.getSlot(1));
     }
 }

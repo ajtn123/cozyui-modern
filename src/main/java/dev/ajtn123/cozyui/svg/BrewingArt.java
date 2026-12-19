@@ -13,12 +13,17 @@ public final class BrewingArt {
     private static final int VANILLA_ARROW_X = 97;
     private static final int VANILLA_ARROW_Y = 16;
     private static final int METER_SHIFT_X = -5; // Center the fuel and bubble clips over the left bottle slot.
+    private static final int FUEL_SHIFT_Y = -1; // Leave room for the bar's shadow above the bottle well.
 
     private BrewingArt() {}
 
     public static void drawBackground(GuiGraphicsExtractor graphics, int x, int y, Slot firstStorage) {
         ContainerArt.drawPlayerInventory(graphics, x, y, firstStorage);
-        if (UiArt.BREWING_WORKSTATION.draw(graphics, x, y)) drawArrow(graphics, x + ARROW_X, y + ARROW_Y, 0xff7d6455);
+        if (UiArt.BREWING_WORKSTATION.draw(graphics, x, y)) {
+            // Like the SVG meters, the arrow casts one fixed shadow, not another shadow on each clipped fill.
+            drawArrow(graphics, x + ARROW_X + 1, y + ARROW_Y + 1, 0xff60473b);
+            drawArrow(graphics, x + ARROW_X, y + ARROW_Y, 0xff7d6455);
+        }
     }
 
     public static boolean drawProgress(GuiGraphicsExtractor graphics, String sprite, int spriteWidth, int spriteHeight,
@@ -44,9 +49,10 @@ public final class BrewingArt {
             }
         } else {
             int left = x + METER_SHIFT_X;
-            graphics.enableScissor(left, y, left + width, y + height);
+            int top = y + (art == UiArt.BREWING_FUEL ? FUEL_SHIFT_Y : 0);
+            graphics.enableScissor(left, top, left + width, top + height);
             try {
-                art.draw(graphics, left - u, y - v);
+                art.draw(graphics, left - u, top - v);
             } finally {
                 graphics.disableScissor();
             }

@@ -47,8 +47,9 @@ for (const [state, color, rimColor] of [['name', '#21262e', '#a9b3c1'], ['name_d
         border: 0.75, ledge: 0, color, rimColor, outline: '#242932'}));
 }
 
-write('beacon/workstation', 230, 132,
-    face(7, 98, {width: 216, height: 34, radius: 7, color: '#bbb396', outline: '#222019', rimColor: '#ddd4b7'}),
+const beaconHeight = 134;
+write('beacon/workstation', 230, beaconHeight,
+    face(7, 98, {width: 216, height: beaconHeight - 98, radius: 7, color: '#bbb396', outline: '#222019', rimColor: '#ddd4b7'}),
     face(3, 0, {width: 224, height: 106, radius: 8, color: '#8abbb6', outline: '#172524', rimColor: '#c4e4e1'}),
     // An even margin gives two equal integer-width wells and the same gap between them.
     rect(9, 6, 103, 94, 4, '#d2e9e6'), rect(118, 6, 103, 94, 4, '#d2e9e6'),
@@ -80,16 +81,48 @@ for (const [kind, color, rim, well, wellRim] of [
         face(1, 0, {width: 174, height: 76, radius: 7, color, rimColor: rim, outline: '#191a1c'}), ...wells);
 }
 
+const brewingHeight = 81;
 const brewingStyle = {rim: '#e8d9bf', fill: '#89715f', alternate: '#89715f', divider: '#89715f', checkerboard: false};
 const brewingWells = [[17, 17], [79, 17], [56, 51], [79, 58], [102, 51]].map(([x, y]) =>
-    slots.generate(slots.layout('custom', {width: 176, height: 80, x, y, columns: 1, rows: 1, pitch: 18}), brewingStyle).group);
+    slots.generate(slots.layout('custom', {width: 176, height: brewingHeight, x, y, columns: 1, rows: 1, pitch: 18}), brewingStyle).group);
 const leftBottleCenter = 56 + 8; // Vanilla item X plus half the 16-unit item width.
+const fuelY = 43; // Keep one clear row between the shadow and the bottle well.
 const bubbles = [[5.5, 3, 1], [8, 8, 1.1], [3, 12, 1.35], [8.75, 16, 1.45], [4, 20, 1.65], [8, 25, 2.05]];
-const bubbleShapes = color => bubbles.map(([cx, cy, r]) => `  <circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/>`);
-write('brewing_stand/workstation', 176, 80,
-    face(1, 0, {width: 174, height: 80, radius: 7, color: '#c8af98', rimColor: '#e6d1bc',
+const brewingShadow = '#60473b';
+const bubbleShapes = (color, offset = 0) => bubbles.map(([cx, cy, r]) =>
+    `  <circle cx="${cx + offset}" cy="${cy + offset}" r="${r}" fill="${color}"/>`);
+write('brewing_stand/workstation', 176, brewingHeight,
+    face(1, 0, {width: 174, height: brewingHeight, radius: 7, color: '#c8af98', rimColor: '#e6d1bc',
         outline: '#251c18', ledgeColor: '#937664'}),
-    rect(leftBottleCenter - 9, 44, 18, 4, 2, '#89715f'),
-    `  <g transform="translate(${leftBottleCenter - 6} 14)">`, ...bubbleShapes('#9b7c68'), '  </g>', ...brewingWells);
+    // Cast the meter shadows once, behind both the idle shapes and the clipped active fills.
+    rect(leftBottleCenter - 8, fuelY + 1, 18, 4, 2, brewingShadow),
+    rect(leftBottleCenter - 9, fuelY, 18, 4, 2, '#89715f'),
+    `  <g transform="translate(${leftBottleCenter - 6} 14)">`,
+    ...bubbleShapes(brewingShadow, 1), ...bubbleShapes('#9b7c68'), '  </g>', ...brewingWells);
 write('brewing_stand/fuel', 18, 4, rect(0, 0, 18, 4, 2, '#f4bc68'));
 write('brewing_stand/bubbles', 12, 29, ...bubbleShapes('#fff2db'));
+
+for (const [kind, inputX, resultX, faceColor, faceRim, gridRim, well, alternate, divider] of [
+    ['crafting_table', 30, 124, '#b4b5b7', '#dadbdd', '#e0e0e2', '#888b8e', '#989b9e', '#aaadaf'],
+    ['crafter', 26, 134, '#b99d99', '#dfc7c2', '#dbc2bc', '#887770', '#978480', '#ae9791'],
+]) {
+    const grid = slots.generate(slots.layout('custom', {width: 176, height: 76, x: inputX, y: 17, columns: 3, rows: 3, pitch: 18}),
+        {rim: gridRim, fill: well, alternate, divider, checkerboard: true});
+    const resultCenter = resultX + 8;
+    write(`${kind}/workstation`, 176, 76,
+        face(1, 0, {width: 174, height: 76, radius: 7, color: faceColor, rimColor: faceRim, outline: '#211c1c'}),
+        grid.group, rect(resultCenter - 13, 30, 26, 26, 5, gridRim), rect(resultCenter - 12, 31, 24, 24, 4, well));
+}
+write('crafter/disabled_slot', 18, 18,
+    rect(0, 0, 18, 18, 3, '#5d4847'), rect(1, 1, 16, 16, 2, '#3b2c2c'));
+
+const cartographyStyle = {color: '#a4a9be', rimColor: '#cdd1df', outline: '#202331', ledgeColor: '#6c7287'};
+const cartographyWell = (cx, cy, size, fill) => [
+    rect(cx - size / 2, cy - size / 2, size, size, 4, '#ced2e1'),
+    rect(cx - size / 2 + 1, cy - size / 2 + 1, size - 2, size - 2, 3, fill),
+];
+// Use the standard upper panel size. Its lower outline meets, but does not share, the inventory frame.
+write('cartography_table/workstation', 176, 76,
+    face(1, 0, {width: 174, height: 76, radius: 7, ...cartographyStyle}),
+    ...cartographyWell(23, 23, 20, '#656c83'), ...cartographyWell(23, 60, 20, '#656c83'),
+    ...cartographyWell(153, 47, 24, '#535b73'));

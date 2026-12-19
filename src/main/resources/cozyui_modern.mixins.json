@@ -2,6 +2,34 @@
   "required": true,
   "package": "dev.ajtn123.cozyui.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["ChestScreenMixin", "HighlightMixin", "HotbarMixin", "ExperienceBarMixin", "SpriteIconButtonAccessor", "CenteredIconButtonMixin", "AdvancementTabTypeMixin", "AdvancementsScreenMixin", "AdvancementWidgetMixin", "BossHealthOverlayMixin", "GuiMessageTagIconMixin", "CheckboxMixin", "ChatSelectionMessageEntryMixin", "ItemCombinerScreenMixin", "AnvilScreenMixin", "BeaconScreenMixin", "BeaconScreenButtonMixin", "BeaconSpriteButtonMixin", "ContainerLabelsMixin", "AbstractFurnaceScreenMixin", "RecipeBookButtonMixin", "BrewingStandScreenMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "client": [
+    "ChestScreenMixin",
+    "HighlightMixin",
+    "HotbarMixin",
+    "ExperienceBarMixin",
+    "SpriteIconButtonAccessor",
+    "CenteredIconButtonMixin",
+    "AdvancementTabTypeMixin",
+    "AdvancementsScreenMixin",
+    "AdvancementWidgetMixin",
+    "BossHealthOverlayMixin",
+    "GuiMessageTagIconMixin",
+    "CheckboxMixin",
+    "ChatSelectionMessageEntryMixin",
+    "ItemCombinerScreenMixin",
+    "AnvilScreenMixin",
+    "BeaconScreenMixin",
+    "BeaconScreenButtonMixin",
+    "BeaconSpriteButtonMixin",
+    "ContainerLabelsMixin",
+    "AbstractFurnaceScreenMixin",
+    "RecipeBookButtonMixin",
+    "BrewingStandScreenMixin",
+    "CraftingBackgroundMixin",
+    "CrafterIndicatorsMixin",
+    "CartographyTableScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }
