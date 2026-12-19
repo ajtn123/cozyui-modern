@@ -20,3 +20,10 @@ modId = "modernui"
 type = "required"
 versionRange = "[3.13.0.5,)"
 side = "CLIENT"
+
+# The generated border must come after Xaero's original within NeoForge's Mod Resources group.
+[[dependencies.cozyui_modern]]
+modId = "xaerominimap"
+type = "optional"
+ordering = "AFTER"
+side = "CLIENT"

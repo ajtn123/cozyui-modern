@@ -4,6 +4,9 @@ package dev.ajtn123.cozyui.svg;
 import java.io.ByteArrayInputStream;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import javax.imageio.ImageIO;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamException;
 
@@ -16,6 +19,7 @@ final class SvgTest {
         testTranslationAnimation();
         testMesh();
         testAtlas();
+        testBakedAtlas(Path.of(args[0]));
         testRejectedInput();
         System.out.println("SVG parser, preprocessing, animation, tessellation and atlas checks passed");
     }
@@ -221,6 +225,14 @@ final class SvgTest {
         reject(() -> SvgAtlas.rasterize(source, 9, 10, 4), "atlas with a mismatched viewBox");
         reject(() -> SvgAtlas.rasterize(parse("<rect x='9' width='2' height='2'/>", false), 10, 10, 4), "out-of-bounds atlas shape");
         reject(() -> SvgAtlas.rasterize(parse("<circle cx='4' cy='4' r='2'/>", false), 10, 10, 4), "unsupported atlas primitive");
+    }
+
+    private static void testBakedAtlas(Path generated) throws Exception {
+        var frame = ImageIO.read(generated.resolve("assets/xaerobetterpvp/gui/minimap_frame.png").toFile());
+        need(frame != null && frame.getWidth() == 1024 && frame.getHeight() == 1024 && frame.getColorModel().hasAlpha(),
+                "minimap builds as a 1024-square transparent PNG at its native path");
+        need(!Files.exists(generated.resolve("assets/cozyui_modern/svg/compat/xaero/minimap_frame.svg")),
+                "the build does not ship the texture-only source SVG");
     }
 
     private static void testRejectedInput() throws Exception {

@@ -32,10 +32,11 @@ def svgOutput = layout.buildDirectory.dir('generated/cozyuiSvg')
 def rawSvgResources = fileTree('src/main/resources') { include 'assets/cozyui_modern/svg/**/*.svg' }
 def preprocessSvg = tasks.register('preprocessSvg', JavaExec) {
     group = 'build'
-    description = 'Validate and normalize CozyUI Modern SVG assets for the client.'
+    description = 'Validate and normalize SVG assets and bake texture-only replacements.'
     javaLauncher = javaToolchains.launcherFor(java.toolchain)
     classpath = sourceSets.svgTools.runtimeClasspath
     mainClass = 'dev.ajtn123.cozyui.svg.PreprocessSvg'
+    systemProperty 'java.awt.headless', 'true'
     inputs.dir(svgSource).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.files(rawSvgResources).withPathSensitivity(PathSensitivity.RELATIVE)
     outputs.dir(svgOutput)
@@ -75,9 +76,12 @@ dependencies {
 
 def testSvg = tasks.register('testSvg', JavaExec) {
     group = 'verification'
-    description = 'Test SVG normalization, subset validation and geometry without starting Minecraft.'
+    description = 'Test SVG validation, geometry and generated textures without starting Minecraft.'
+    dependsOn preprocessSvg
     javaLauncher = javaToolchains.launcherFor(java.toolchain)
     classpath = sourceSets.svgTest.runtimeClasspath
     mainClass = 'dev.ajtn123.cozyui.svg.SvgTest'
+    systemProperty 'java.awt.headless', 'true'
+    args svgOutput.get().asFile.absolutePath
 }
 tasks.named('check') { dependsOn testSvg }

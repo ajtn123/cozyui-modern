@@ -3,17 +3,23 @@ package dev.ajtn123.cozyui.svg;
 
 import static dev.ajtn123.cozyui.svg.Svg.*;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Comparator;
+import javax.imageio.ImageIO;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamWriter;
 
 final class PreprocessSvg {
+    private static final Path MINIMAP_SVG = Path.of("assets/cozyui_modern/svg/compat/xaero/minimap_frame.svg");
+    private static final Path MINIMAP_PNG = Path.of("assets/xaerobetterpvp/gui/minimap_frame.png");
+
     public static void main(String[] args) throws Exception {
-        var sources = java.nio.file.Path.of(args[0]);
-        var output = java.nio.file.Path.of(args[1]);
+        var sources = Path.of(args[0]);
+        var output = Path.of(args[1]);
         if (Files.exists(output)) {
             try (var files = Files.walk(output)) {
                 for (var file : files.sorted(Comparator.reverseOrder()).toList()) Files.delete(file);
@@ -22,9 +28,15 @@ final class PreprocessSvg {
         try (var files = Files.walk(sources)) {
             for (var source : files.filter(Files::isRegularFile).sorted().toList()) {
                 if (!source.toString().endsWith(".svg")) continue;
-                var target = output.resolve(sources.relativize(source));
+                var relative = sources.relativize(source);
                 try (var input = Files.newInputStream(source)) {
                     var svg = SvgParser.parse(input, true);
+                    if (relative.equals(MINIMAP_SVG)) {
+                        // Xaero's normalized UVs address a logical 256-unit atlas, regardless of resolution.
+                        writePng(output.resolve(MINIMAP_PNG), SvgAtlas.rasterize(svg, 256, 256, 4));
+                        continue;
+                    }
+                    var target = output.resolve(relative);
                     Files.createDirectories(target.getParent());
                     try (var stream = Files.newOutputStream(target)) {
                         var writer = XMLOutputFactory.newDefaultFactory().createXMLStreamWriter(stream, "UTF-8");
@@ -37,6 +49,15 @@ final class PreprocessSvg {
                     throw new IOException(source + ": " + ex.getMessage(), ex);
                 }
             }
+        }
+    }
+
+    private static void writePng(Path target, SvgAtlas.Raster raster) throws IOException {
+        var image = new BufferedImage(raster.width(), raster.height(), BufferedImage.TYPE_INT_ARGB);
+        image.setRGB(0, 0, raster.width(), raster.height(), raster.argb(), 0, raster.width());
+        Files.createDirectories(target.getParent());
+        try (var stream = Files.newOutputStream(target)) {
+            if (!ImageIO.write(image, "PNG", stream)) throw new IOException("No PNG writer available");
         }
     }
 
@@ -86,7 +107,7 @@ final class PreprocessSvg {
                     attr(out, "x1", l.from().x()); attr(out, "y1", l.from().y());
                     attr(out, "x2", l.to().x()); attr(out, "y2", l.to().y()); attr(out, "stroke-width", l.width());
                 }
-                case Path p -> {
+                case Svg.Path p -> {
                     element(out, "path", inline);
                     var data = new StringBuilder("M");
                     append(data, p.start());
