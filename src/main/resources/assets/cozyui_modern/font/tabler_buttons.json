@@ -1,5 +1,0 @@
-{
-  "providers": [
-    { "type": "ttf", "file": "cozyui_modern:tabler-buttons.ttf", "size": 8, "oversample": 4 }
-  ]
-}

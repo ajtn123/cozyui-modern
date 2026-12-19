@@ -21,6 +21,7 @@ public enum UiArt {
     BOSS_WHITE("hud/boss_bar/fill_white", 182, 5),
     BOSS_NOTCHES_6("hud/boss_bar/notches_6", 182, 5), BOSS_NOTCHES_10("hud/boss_bar/notches_10", 182, 5),
     BOSS_NOTCHES_12("hud/boss_bar/notches_12", 182, 5), BOSS_NOTCHES_20("hud/boss_bar/notches_20", 182, 5),
+    CHAT_MODIFIED("hud/chat/modified_tag", 9, 9),
     ACCESSIBILITY_NORMAL("gui/widget/accessibility/normal", 20, 20),
     ACCESSIBILITY_HIGHLIGHTED("gui/widget/accessibility/highlighted", 20, 20),
     ADVANCEMENTS_FRAME("gui/screen/advancements/frame", 252, 140),

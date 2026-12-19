@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package dev.ajtn123.cozyui.svg;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.resources.Identifier;
+
+/** Render-only glyphs from the bundled Tabler subset; not used as narration or tooltip text. */
+public final class TablerGlyph {
+    private static final FontDescription FONT = new FontDescription.Resource(
+            Identifier.fromNamespaceAndPath("cozyui_modern", "tabler_icons"));
+    static final TablerGlyph HAND_STOP = new TablerGlyph("\uec2e");
+    public static final TablerGlyph QUESTION_MARK = new TablerGlyph("\uec9d");
+
+    private final Component text;
+
+    private TablerGlyph(String character) {
+        text = Component.literal(character).withStyle(style -> style.withFont(FONT));
+    }
+
+    public void draw(GuiGraphicsExtractor graphics, float x, float y, float scale, int tint, boolean shadow) {
+        // Modern UI ignores TTF provider sizing. Size the glyph with the GUI pose.
+        var pose = graphics.pose();
+        pose.pushMatrix().translate(x, y).scale(scale, scale);
+        graphics.text(Minecraft.getInstance().font, text, 0, 0, tint, shadow);
+        pose.popMatrix();
+    }
+}

@@ -37,4 +37,4 @@ Use JDK 25 and run `./gradlew build` or `./gradlew.bat build`. The JAR is under 
 
 CozyUI Modern is an independent project and contains no CozyUI+ textures or fonts. Its code and original SVGs are licensed under [GPL-3.0-only](LICENSE). The Gradle wrapper retains its upstream license.
 
-The 20 × 20 icon-only accessibility button pairs an SVG face with the MIT-licensed `hand-stop` glyph from [Tabler Icons Webfont 3.33.0](https://www.npmjs.com/package/@tabler/icons-webfont/v/3.33.0). The JAR includes a one-glyph TTF subset, not the full icon font. See [NOTICE.md](NOTICE.md) and the [Tabler webfont MIT license](src/main/resources/META-INF/licenses/tabler-icons-webfont-3.33.0.txt).
+The 20 × 20 icon-only accessibility button pairs an SVG face with the MIT-licensed `hand-stop` glyph from [Tabler Icons Webfont 3.33.0](https://www.npmjs.com/package/@tabler/icons-webfont/v/3.33.0). The modified chat message badge uses Tabler’s `question-mark` glyph. The JAR includes a small TTF subset, not the full icon font. See [NOTICE.md](NOTICE.md) and the [Tabler webfont MIT license](src/main/resources/META-INF/licenses/tabler-icons-webfont-3.33.0.txt).
