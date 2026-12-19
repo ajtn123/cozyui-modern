@@ -1,8 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 168">
-  <rect x="1" y="1" width="174" height="167" rx="8" fill="#17171b"/>
-  <rect x="2" y="2" width="172" height="165" rx="7" fill="#ebebed"/>
-  <rect x="3" y="3" width="170" height="162" rx="6" fill="#bbbcc0"/>
+  <!-- Frame generated with tools/panel.html (chest preset). -->
+  <g>
+    <rect x="1" y="1" width="174" height="167" rx="8" fill="#1a1a1b"/>
+    <rect x="2" y="2" width="172" height="165" rx="7" fill="#7f8083"/>
+    <rect x="2" y="2" width="172" height="163" rx="7" fill="#e2e2e4"/>
+    <rect x="3" y="3" width="170" height="161" rx="6" fill="#bbbcc0"/>
+  </g>
   <g transform="translate(7 17)" fill="#808185">
     <rect x="-1" y="-1" width="164" height="56" rx="4" fill="#e1e2e4"/>
     <path d="M 3 0 H 18 V 18 H 0 V 3 Q 0 0 3 0 Z"/>

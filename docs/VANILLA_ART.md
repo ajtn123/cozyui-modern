@@ -4,7 +4,7 @@ Artists work under `src/svg/assets/assets/cozyui_modern/svg/`. A resource pack u
 
 ## Active slots
 
-These slots already have a draw hook. Replace or override the listed file to preview new artwork without a code change. The viewBox sizes below are in Minecraft GUI units, not monitor pixels.
+These slots already have a draw hook. Replace or override the listed file to preview new artwork without a code change. Use the viewBoxes below to match the in-game clip rectangle: one SVG unit equals one Minecraft GUI unit, not one monitor pixel. The viewBox origin is anchored at the top-left of the draw slot. Art is not scaled or centered to fit, and anything outside the slot is clipped.
 
 | Path relative to `svg/` | ViewBox | Placement |
 | --- | --- | --- |
@@ -14,6 +14,8 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop; selection and offhand sprites are separate |
 | `hud/experience/track.svg` | `0 0 182 5` | Track when vanilla shows the experience bar |
 | `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill; Minecraft's current XP clips it from the right |
+
+Open [the panel generator](../tools/panel.html) from your checkout to preview a frame with adjacent borders and a bottom-only ledge, copy an SVG `<g>`, or download a complete SVG. The chest presets generate just the outer frame. Keep the slot artwork above it: the 18-unit cell grid starts at `(7, 17)` and the 16-unit item area starts at `(8, 18)`. For three/six rows, the inventory grid starts at `y=84/138` and the hotbar at `y=142/196`, each one unit above its vanilla item origin. Frame margins do not move the grids.
 
 Active slots report missing or bad SVGs in place rather than falling back. Vanilla elements without a CozyUI Modern draw hook are not considered missing.
 

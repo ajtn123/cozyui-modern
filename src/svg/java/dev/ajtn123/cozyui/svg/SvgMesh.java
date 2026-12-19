@@ -26,10 +26,10 @@ final class SvgMesh {
         triangulate(contour, new short[(contour.size() - 2) * 3]);
     }
 
-    static Mesh build(Path path, double fit, double dx, double dy, double guiScale) {
+    static Mesh build(Path path, double dx, double dy, double guiScale) {
         // Flatten in device pixels, then return positions in GUI units. This keeps the
-        // error and the coverage ramp independent of both requested size and GUI scale.
-        List<Point> contour = flatten(path, fit * guiScale, dx * guiScale, dy * guiScale, 0.2);
+        // error and the coverage ramp independent of GUI scale without scaling the artwork.
+        List<Point> contour = flatten(path, guiScale, dx * guiScale, dy * guiScale, 0.2);
         int n = contour.size();
         float[] xy = new float[n * 4];
         short[] triangles = new short[(n - 2) * 3 + n * 6];

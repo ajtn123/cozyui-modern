@@ -36,36 +36,36 @@ public final class SvgPicture {
     private record Size(int width, int height, int guiScale) {}
 
     private Prepared compile(Size size) {
-        double fit = Math.min(size.width / svg.width(), size.height / svg.height());
-        double dx = (size.width - svg.width() * fit) / 2 - svg.x() * fit;
-        double dy = (size.height - svg.height() * fit) / 2 - svg.y() * fit;
+        // The viewBox origin maps to the slot origin at 1 SVG unit per GUI unit.
+        // The destination size determines clipping, not the scale of the artwork.
+        double dx = -svg.x(), dy = -svg.y();
         var canvas = new ArrayList<CanvasOp>();
         var gui = new ArrayList<Vertex>();
         for (Shape shape : svg.shapes()) {
             switch (shape) {
                 case Rect r -> {
-                    float x = (float) (r.x() * fit + dx), y = (float) (r.y() * fit + dy);
-                    float w = (float) (r.width() * fit), h = (float) (r.height() * fit), rx = (float) (r.radius() * fit);
+                    float x = (float) (r.x() + dx), y = (float) (r.y() + dy);
+                    float w = (float) r.width(), h = (float) r.height(), rx = (float) r.radius();
                     canvas.add(new Box(x, y, w, h, rx, rx, false, r.color()));
                     quad(gui, x + w / 2, y + h / 2, w / 2, h / 2, rx, rx, 1, 0, size.guiScale, r.color());
                 }
                 case Ellipse e -> {
-                    float x = (float) (e.x() * fit + dx), y = (float) (e.y() * fit + dy);
-                    float rx = (float) (e.rx() * fit), ry = (float) (e.ry() * fit);
+                    float x = (float) (e.x() + dx), y = (float) (e.y() + dy);
+                    float rx = (float) e.rx(), ry = (float) e.ry();
                     canvas.add(new Box(x - rx, y - ry, rx * 2, ry * 2, rx, ry, true, e.color()));
                     quad(gui, x, y, rx, ry, rx, ry, 1, 0, size.guiScale, e.color());
                 }
                 case Line l -> {
-                    float x = (float) (l.from().x() * fit + dx), y = (float) (l.from().y() * fit + dy);
-                    float ex = (float) (l.to().x() * fit + dx), ey = (float) (l.to().y() * fit + dy);
-                    float length = (float) Math.hypot(ex - x, ey - y), width = (float) (l.width() * fit);
+                    float x = (float) (l.from().x() + dx), y = (float) (l.from().y() + dy);
+                    float ex = (float) (l.to().x() + dx), ey = (float) (l.to().y() + dy);
+                    float length = (float) Math.hypot(ex - x, ey - y), width = (float) l.width();
                     if (length == 0 || width == 0) continue;
                     canvas.add(new Stroke(x, y, ex, ey, width, l.color()));
                     quad(gui, (x + ex) / 2, (y + ey) / 2, length / 2, width / 2, 0, 0,
                             (ex - x) / length, (ey - y) / length, size.guiScale, l.color());
                 }
                 case Path p -> {
-                    var mesh = SvgMesh.build(p, fit, dx, dy, size.guiScale);
+                    var mesh = SvgMesh.build(p, dx, dy, size.guiScale);
                     float[] xy = mesh.xy();
                     int[] coverage = new int[xy.length / 2];
                     Arrays.fill(coverage, 0, mesh.opaqueVertices(), 0xffffffff);

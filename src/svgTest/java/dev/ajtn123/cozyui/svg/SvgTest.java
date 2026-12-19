@@ -55,12 +55,15 @@ final class SvgTest {
     }
 
     private static void testMesh() throws Exception {
-        var path = (Svg.Path) parse("<path d='M 0 0 H 8 V 2 H 2 V 8 H 0 Z'/>", false).shapes().getFirst();
+        var svg = read("<svg xmlns='" + SvgParser.NS + "' viewBox='-4 -6 40 30'>"
+                + "<path d='M 0 0 H 8 V 2 H 2 V 8 H 0 Z'/></svg>", false);
+        var path = (Svg.Path) svg.shapes().getFirst();
         for (int scale : new int[]{1, 2, 4}) {
-            var mesh = SvgMesh.build(path, 1, 0, 0, scale);
+            var mesh = SvgMesh.build(path, -svg.x(), -svg.y(), scale);
             int n = mesh.opaqueVertices();
             need(n == 6 && mesh.indices().length == 48, "one fill and one fringe");
             float[] xy = mesh.xy();
+            need(xy[0] == 4 && xy[1] == 6 && xy[2] == 12 && xy[3] == 6, "translation without artwork scaling");
             short[] index = mesh.indices();
             double area = 0;
             for (int i = 0; i < (n - 2) * 3; i += 3) {
@@ -69,15 +72,14 @@ final class SvgTest {
                 area += ((xy[b] - xy[a]) * (xy[c + 1] - xy[a + 1]) - (xy[b + 1] - xy[a + 1]) * (xy[c] - xy[a])) / 2;
             }
             need(area == 28, "concave triangulation covers the contour exactly");
-            need(xy[2 * n] == -1f / scale && xy[2 * n + 1] == -1f / scale, "fringe is one device pixel wide");
+            need(xy[2 * n] == 4 - 1f / scale && xy[2 * n + 1] == 6 - 1f / scale, "fringe is one device pixel wide");
             for (int i = (n - 2) * 3; i < index.length; i += 3) {
                 need(index[i] < n && index[i + 1] >= n, "fringe connects opaque edge to transparent vertices");
             }
         }
         var curve = (Svg.Path) parse("<path d='M 0 8 Q 4 0 8 8 Z'/>", false).shapes().getFirst();
-        int small = SvgMesh.build(curve, 1, 0, 0, 1).opaqueVertices();
-        need(SvgMesh.build(curve, 1, 0, 0, 4).opaqueVertices() > small, "curve adapts to GUI scale");
-        need(SvgMesh.build(curve, 4, 0, 0, 1).opaqueVertices() > small, "curve adapts to drawn size");
+        int small = SvgMesh.build(curve, 0, 0, 1).opaqueVertices();
+        need(SvgMesh.build(curve, 0, 0, 4).opaqueVertices() > small, "curve adapts to GUI scale");
     }
 
     private static void testRejectedInput() throws Exception {
