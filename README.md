@@ -4,7 +4,7 @@ A client-side GUI and HUD mod for Minecraft 26.1.2 on NeoForge. Install [Modern 
 
 ## SVG artwork
 
-CozyUI Modern has six demo assets under `assets/cozyui_modern/svg/`. Their paths and viewBox sizes are listed in the [vanilla artwork guide](docs/VANILLA_ART.md), which also reserves space for the rest of Minecraft's GUI and HUD. The rest is left for artists; reserved paths don't change rendering until they have a draw hook.
+CozyUI Modern keeps its SVG artwork under `assets/cozyui_modern/svg/`. Their paths and viewBox sizes are listed in the [vanilla artwork guide](docs/VANILLA_ART.md), which also reserves space for the rest of Minecraft's GUI and HUD. The rest is left for artists; reserved paths don't change rendering until they have a draw hook.
 
 Resource packs can replace the demo files at the same paths; F3+T reloads them. The top-priority file is authoritative. If an active slot's SVG is missing, invalid, or cannot be prepared, CozyUI Modern draws diagnostic text instead of that element. It doesn't try a lower-priority SVG or restore the replaced texture. The log includes the resource path and parse or preparation error.
 
@@ -35,4 +35,4 @@ Use JDK 25 and run `./gradlew build` or `./gradlew.bat build`. The JAR is under 
 
 CozyUI Modern is an independent project and contains no CozyUI+ textures or fonts. Its code and original SVGs are licensed under [GPL-3.0-only](LICENSE). The Gradle wrapper retains its upstream license.
 
-Use [Tabler Icons](https://github.com/tabler/tabler-icons) for future controls and include the upstream license with any distributed icons. This release adds no icons.
+The 20 × 20 icon-only accessibility button uses the MIT-licensed `hand-stop` glyph from [Tabler Icons](https://github.com/tabler/tabler-icons). See [NOTICE.md](NOTICE.md) and the [Tabler MIT license](src/main/resources/META-INF/licenses/tabler-icons.txt).

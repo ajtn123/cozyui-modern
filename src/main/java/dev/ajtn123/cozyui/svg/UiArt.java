@@ -11,7 +11,10 @@ import net.minecraft.resources.Identifier;
 public enum UiArt {
     CHEST_3("gui/container/chest/three_rows", 176, 168), CHEST_6("gui/container/chest/six_rows", 176, 222),
     SLOT_HOVER("gui/container/chest/slot_hover", 20, 20), HOTBAR("hud/hotbar/background", 182, 22),
-    XP_TRACK("hud/experience/track", 182, 5), XP_FILL("hud/experience/fill", 182, 5, 1);
+    XP_TRACK("hud/experience/track", 182, 5), XP_FILL("hud/experience/fill", 182, 5, 1),
+    ACCESSIBILITY_NORMAL("gui/widget/accessibility/normal", 20, 20),
+    ACCESSIBILITY_HIGHLIGHTED("gui/widget/accessibility/highlighted", 20, 20),
+    ACCESSIBILITY_ICON("gui/widget/accessibility/hand_stop", 12, 12);
 
     private static final UiArt[] ALL = values();
     private final Identifier id;
@@ -55,13 +58,24 @@ public enum UiArt {
         }
     }
 
+    int width() { return width; }
+    int height() { return height; }
+
     public boolean draw(GuiGraphicsExtractor graphics, int x, int y) { return draw(graphics, x, y, width); }
 
     /** Returns true only if the picture, rather than its diagnostic, was submitted. */
     public boolean draw(GuiGraphicsExtractor graphics, int x, int y, int clipWidth) {
+        return draw(graphics, x, y, clipWidth, -1);
+    }
+
+    void drawTinted(GuiGraphicsExtractor graphics, int x, int y, int tint) {
+        draw(graphics, x, y, width, tint);
+    }
+
+    private boolean draw(GuiGraphicsExtractor graphics, int x, int y, int clipWidth, int tint) {
         update();
         if (prepared != null) {
-            GuiSvg.draw(graphics, prepared, x, y, -1, clipWidth);
+            GuiSvg.draw(graphics, prepared, x, y, tint, clipWidth);
             return true;
         }
         var font = Minecraft.getInstance().font;

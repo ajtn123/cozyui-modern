@@ -1,0 +1,8 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/icons/generate-accessibility.cjs using the panel generator. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <rect x="0" y="0" width="20" height="20" rx="5" fill="#131212"/>
+  <rect x="1" y="1" width="18" height="18" rx="4" fill="#5a5859"/>
+  <rect x="1" y="1" width="18" height="16" rx="4" fill="#cbc9ca"/>
+  <rect x="2" y="2" width="16" height="14" rx="3" fill="#858183"/>
+</svg>

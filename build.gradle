@@ -53,7 +53,7 @@ tasks.named('processResources') {
 }
 
 tasks.named('jar') {
-    from('LICENSE') { into 'META-INF' }
+    from(['LICENSE', 'NOTICE.md']) { into 'META-INF' }
 }
 
 repositories {

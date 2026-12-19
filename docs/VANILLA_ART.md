@@ -14,6 +14,8 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop; selection and offhand sprites are separate |
 | `hud/experience/track.svg` | `0 0 182 5` | Track when vanilla shows the experience bar |
 | `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill; Minecraft's current XP clips it from the right |
+| `gui/widget/accessibility/{normal,highlighted}.svg` | `0 0 20 20` | Enabled icon-only accessibility button face, selected by hover or keyboard focus |
+| `gui/widget/accessibility/hand_stop.svg` | `0 0 12 12` | On top of the accessibility button face, at `(4, 3)` relative to the button |
 
 Open [the panel generator](../tools/panel.html) from your checkout to preview a frame with adjacent borders and a bottom-only ledge, copy an SVG `<g>`, or download a complete SVG. The chest presets generate just the outer frame. Keep the slot artwork above it: the 18-unit cell grid starts at `(7, 17)` and the 16-unit item area starts at `(8, 18)`. For three/six rows, the inventory grid starts at `y=84/138` and the hotbar at `y=142/196`, each one unit above its vanilla item origin. Frame margins do not move the grids.
 
@@ -34,3 +36,9 @@ Use one subdirectory per vanilla surface, with separate filenames for layers suc
 Reserved paths are for contributions, not active mappings. **Dropping in a file for a reserved slot does not replace a vanilla draw by itself.** For a new slot, include the intended screen or HUD element, size and alignment, and which vanilla draws should stay in front of or behind the art. That defines where the draw hook will go. Icons already baked into textures, including icons inside a larger GUI texture, stay textured.
 
 If an artwork needs an SVG feature that the README doesn't list, flag it for review. Don't assume the SVG renderer accepts arbitrary exports from a drawing tool.
+
+### Accessibility-button example
+
+[`gui/widget/accessibility/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/accessibility/) contains two separate 20 × 20 faces, `normal.svg` and `highlighted.svg`, plus a transparent 12 × 12 `hand_stop.svg`. Place the glyph at `(4, 3)` relative to either face: center it in the 20 × 18 area above the 2-unit bottom ledge. Other icon-only buttons with the same dimensions and style can share the faces and use the same centering rule for their glyphs. The enabled 20 × 20 icon-only accessibility button uses this artwork. Disabled and labeled variants keep their vanilla art. Minecraft still owns button placement, state, input, and narration.
+
+To regenerate it, run `npm ci --prefix tools/icons` and `npm --prefix tools/icons run generate:accessibility` from the mod directory. The optional authoring tool expands the vendored Tabler outline into filled contours and uses the panel generator for the faces. The normal Gradle build and the client do not need Node or the conversion libraries. Keep the [Tabler attribution and MIT license](../NOTICE.md) with the glyph.

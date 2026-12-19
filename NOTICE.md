@@ -1,0 +1,11 @@
+# CozyUI Modern notices
+
+CozyUI Modern's code and original artwork are licensed under GPL-3.0-only; see [LICENSE](LICENSE).
+
+## Tabler Icons
+
+The accessibility button's `hand_stop.svg` adapts the [`hand-stop` outline icon](https://github.com/tabler/tabler-icons/blob/v3.60.0/icons/outline/hand-stop.svg) from Tabler Icons v3.60.0, Copyright (c) 2020–2026 Paweł Kuna, under the MIT License. CozyUI Modern expands its strokes to filled outlines, splits the union into hole-free pieces, and mirrors and sizes the glyph to 12 × 12 GUI units. The glyph retains its MIT license. The complete text is in [tabler-icons.txt](src/main/resources/META-INF/licenses/tabler-icons.txt) and is distributed at `META-INF/licenses/tabler-icons.txt` in the mod JAR.
+
+## Visual reference
+
+The accessibility example takes design cues from CozyUI+ v1.11 by Fogg05 (零雾〇五). The button faces are original CozyUI Modern geometry. No CozyUI+ texture or font is packaged with the example.
