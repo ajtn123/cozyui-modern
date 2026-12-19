@@ -5,9 +5,10 @@ const {svg, svgWriter} = require('./svg-output.cjs');
 const panel = require('./panel.js');
 const write = svgWriter('compat', 'Generated with tools/pack-mods.cjs.');
 
-// Jade controls opacity and draws the frame separately; overlapping shapes would compound its alpha.
+// Jade's native nine-sliced textures have eight transparent units on every edge of the draw bounds.
+// Inset panels preserve that gutter and the corner radius at every tooltip size.
 for (const [theme, face] of [['dark', '#2c2737'], ['waila', '#373840'], ['create', '#483929']]) {
-    write(`jade/${theme}`, svg(100, 100, `  <rect width="100" height="100" rx="4" fill="${face}"/>`));
+    write(`jade/${theme}`, svg(100, 100, `  <rect x="8" y="8" width="84" height="84" rx="4" fill="${face}"/>`));
 }
 
 // Light recipe panels contrast with the darker item-list surfaces.

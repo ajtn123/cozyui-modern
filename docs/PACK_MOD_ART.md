@@ -5,7 +5,7 @@ This first pass targets the Minecraft 26.1.2 NeoForge builds pinned in GTOCEuM. 
 | Mod in the pack | Version | Styled in this pass | Still native |
 | --- | --- | --- | --- |
 | Overflowing Bars | 26.1.0 | Armor and overflow hearts, including mixed armor, half hearts, blinking, and Hardcore | Toughness and tiny row counts |
-| Jade | 26.1.12 | Dark, Waila, and Create tooltip backdrops | Selected theme, opacity, foreground, progress, frames, and custom theme sprites |
+| Jade | 26.1.12 | Dark, Waila, and Create tooltip backdrops, with the native eight-unit transparent gutter | Selected theme, opacity, foreground, progress, frames, and custom theme sprites |
 | Just Enough Items | 29.54.0.123 | Recipe, ingredient, and bookmark panels; category tabs; supported slot, button, search, scrollbar, and page-arrow sprites. Catalyst slots and recipe-option buttons float without side backplates. Navigation title and page labels have no backdrop. | Recipe content, input, item stacks, and unlisted sprite draws |
 | Xaero’s Minimap | 26.6.2 | Rounded corners on the square minimap border; styled round border; translucent and thin options | Terrain, compass, waypoints, other markers, and visibility, sizing and positioning rules |
 | Xaero’s World Map | 1.47.2 | None | All World Map artwork and controls |

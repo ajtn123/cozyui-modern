@@ -48,6 +48,8 @@ public final class PackModArt {
     }
 
     private static boolean drawJade(GuiGraphicsExtractor graphics, String path, int x, int y, int width, int height, int tint) {
+        // Leave unusually small draws native: two 8-unit gutters and a 4-unit corner radius need 24 units.
+        if (width < 24 || height < 24) return false;
         var art = switch (path) {
             case "tooltip/dark_background" -> InsetPanelArt.JADE_DARK;
             case "tooltip/waila_background" -> InsetPanelArt.JADE_WAILA;
