@@ -20,6 +20,7 @@ import net.minecraft.client.gui.screens.inventory.GrindstoneScreen;
 import net.minecraft.client.gui.screens.inventory.HopperScreen;
 import net.minecraft.client.gui.screens.inventory.HorseInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.LoomScreen;
+import net.minecraft.client.gui.screens.inventory.NautilusInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
 import net.minecraft.client.gui.screens.inventory.SmithingScreen;
 import net.minecraft.client.gui.screens.inventory.SmokerScreen;
@@ -58,6 +59,7 @@ abstract class ContainerLabelsMixin {
                 || screen instanceof GrindstoneScreen || screen instanceof HopperScreen || screen instanceof LoomScreen
                 || screen instanceof SmithingScreen || screen instanceof StonecutterScreen || screen instanceof ShulkerBoxScreen
                 || (screen instanceof HorseInventoryScreen horse && InventoryArt.supportsHorse(horse))
+                || (screen instanceof NautilusInventoryScreen nautilus && InventoryArt.supportsNautilus(nautilus))
                 || ChestPanel.art(screen) != null);
     }
 }

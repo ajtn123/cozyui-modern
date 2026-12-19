@@ -9,6 +9,13 @@ import net.minecraft.resources.Identifier;
 
 /** Resource-backed rectangular panels with fixed radii and insets at Minecraft's layout size. */
 public enum InsetPanelArt {
+    CHAT_LINE("hud/chat/line"),
+    CHAT_INPUT("hud/chat/input"),
+    SCOREBOARD_HEADER("hud/scoreboard/header"),
+    SCOREBOARD_BODY("hud/scoreboard/body"),
+    PLAYER_LIST_PANEL("hud/player_list/panel"),
+    PLAYER_LIST_ROW("hud/player_list/row"),
+    SUBTITLE_BACKDROP("hud/subtitles/backdrop"),
     BUNDLE_FILL("gui/container/bundle/fill"),
     BUNDLE_FULL("gui/container/bundle/full"),
     RECIPE_CHOICES("gui/overlay/recipe_book/choices"),
@@ -46,7 +53,11 @@ public enum InsetPanelArt {
     LIST_SEPARATOR_SOLID("gui/widget/list_separator/solid"),
     LIST_SEPARATOR_SOFT("gui/widget/list_separator/soft"),
     INWORLD_LIST_SEPARATOR("gui/widget/list_separator/inworld"),
-    INWORLD_MENU_BACKGROUND("gui/screen/inworld/menu_background");
+    MENU_BACKGROUND("gui/screen/menu/background"),
+    MENU_LIST_BACKGROUND("gui/screen/menu/list_background"),
+    MENU_TAB_HEADER("gui/screen/menu/tab_header"),
+    INWORLD_MENU_BACKGROUND("gui/screen/inworld/menu_background"),
+    INWORLD_LIST_BACKGROUND("gui/screen/inworld/list_background");
 
     private final Identifier id;
     private SvgResources.Entry lastEntry;
@@ -102,6 +113,11 @@ public enum InsetPanelArt {
 
     boolean drawTinted(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int tint) {
         return drawSlice(graphics, x, y, width, height, x, width, tint);
+    }
+
+    /** Replace a vanilla fill's RGB while keeping its exact option- and fade-controlled alpha. */
+    public void drawBackdrop(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int vanillaColor) {
+        drawTinted(graphics, x0, y0, x1 - x0, y1 - y0, vanillaColor | 0x00ffffff);
     }
 
     /** Draw disjoint edge strips of a panel, without painting into the native content opening. */

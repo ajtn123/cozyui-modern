@@ -306,6 +306,10 @@ write('horse/panel', 176, horseHeight,
     rect(25, 16, 54, 56, 4, storageStyle.rim), rect(26, 17, 52, 54, 3, '#303338'),
     rect(78, 16, 92, 56, 4, storageStyle.rim), rect(79, 17, 90, 54, 3, '#3c3f45'));
 
+write('nautilus/panel', 176, horseHeight,
+    face(1, 0, {width: 174, height: horseHeight, radius: 7, color: '#abbebc', outline: '#151517', rimColor: '#d8e6e3'}),
+    rect(27, 16, 50, 56, 4, '#657773'), rect(28, 17, 48, 54, 3, '#293b3e'));
+
 const mountEquipmentStyle = {...storageStyle, fill: '#909499', alternate: '#85898e'};
 for (const [name, rows] of [['equipment_single', 1], ['equipment_pair', 2]]) {
     const height = rows * 18 + 2;
