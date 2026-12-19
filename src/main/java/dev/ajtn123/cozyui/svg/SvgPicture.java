@@ -46,18 +46,41 @@ public final class SvgPicture {
     }
 
     public synchronized Prepared prepare(int width, int height, int guiScale) {
-        if (width <= 0 || height <= 0 || guiScale <= 0) throw new IllegalArgumentException("nonpositive SVG draw size/scale");
-        if (lastSize != null && lastSize.width == width && lastSize.height == height && lastSize.guiScale == guiScale) return last;
-        var size = new Size(width, height, guiScale);
+        return prepare(new Size(width, height, guiScale, false));
+    }
+
+    synchronized Prepared prepareBossTrack(int guiScale) {
+        return prepare(new Size(182, 5, guiScale, true));
+    }
+
+    private Prepared prepare(Size size) {
+        if (size.width <= 0 || size.height <= 0 || size.guiScale <= 0) throw new IllegalArgumentException("nonpositive SVG draw size/scale");
+        if (size.equals(lastSize)) return last;
         Prepared prepared = sizes.computeIfAbsent(size, this::compile);
         if (sizes.size() > 8) sizes.pollFirstEntry();
         lastSize = size;
         return last = prepared;
     }
 
-    private record Size(int width, int height, int guiScale) {}
+    private record Size(int width, int height, int guiScale, boolean bossTrack) {}
+
+    private Prepared compileBossTrack(Size size) {
+        if (svg.width() != size.width || svg.height() != size.height || svg.animation() != null || svg.shapes().size() != 2
+                || !(svg.shapes().get(0) instanceof Rect rim) || !(svg.shapes().get(1) instanceof Rect center)
+                || rim.x() != svg.x() || rim.y() != svg.y() || rim.width() != size.width || rim.height() != size.height
+                || center.x() != svg.x() + 1 || center.y() != svg.y() + 1
+                || center.width() != size.width - 2 || center.height() != size.height - 2) {
+            throw SvgParser.invalid("The boss track needs a full-size rectangle and a one-unit inset rectangle");
+        }
+        var gui = new ArrayList<Vertex>(4);
+        float hw = size.width / 2f, hh = size.height / 2f;
+        quad(gui, hw, hh, hw, hh, 0, 0, 1, 0, size.guiScale, rim.color());
+        var inset = new InsetTrack(center.color(), (int) Math.round(rim.radius() * 1024), (int) Math.round(center.radius() * 1024));
+        return new Prepared(new CanvasOp[0], gui.toArray(Vertex[]::new), size.width, size.height, null, 0, inset);
+    }
 
     private Prepared compile(Size size) {
+        if (size.bossTrack) return compileBossTrack(size);
         // The viewBox origin maps to the slot origin at 1 SVG unit per GUI unit.
         // The destination size determines clipping, not the scale of the artwork.
         double dx = -svg.x(), dy = -svg.y();
@@ -127,7 +150,7 @@ public final class SvgPicture {
             if (gui.size() > 65536) throw SvgParser.invalid("SVG exceeds prepared vertex budget");
         }
         return new Prepared(canvas.toArray(CanvasOp[]::new), gui.toArray(Vertex[]::new), size.width, size.height,
-                svg.animation(), animationStart);
+                svg.animation(), animationStart, null);
     }
 
     private static void quad(ArrayList<Vertex> out, float cx, float cy, float hw, float hh, float rx, float ry,
@@ -147,6 +170,7 @@ public final class SvgPicture {
     }
 
     record Vertex(float x, float y, float u, float v, int rx, int ry, int color) {}
+    record InsetTrack(int centerColor, int outerRadius, int innerRadius) {}
 
     public static final class Prepared {
         private final CanvasOp[] canvas;
@@ -155,14 +179,17 @@ public final class SvgPicture {
         final boolean insideViewport;
         private final FillAnimation animation;
         private final long animationStart;
+        final InsetTrack insetTrack;
 
-        private Prepared(CanvasOp[] canvas, Vertex[] gui, int width, int height, FillAnimation animation, long animationStart) {
+        private Prepared(CanvasOp[] canvas, Vertex[] gui, int width, int height, FillAnimation animation, long animationStart,
+                         InsetTrack insetTrack) {
             this.canvas = canvas;
             this.gui = gui;
             this.width = width;
             this.height = height;
             this.animation = animation;
             this.animationStart = animationStart;
+            this.insetTrack = insetTrack;
             this.insideViewport = Arrays.stream(gui).allMatch(v -> v.x >= 0 && v.y >= 0 && v.x <= width && v.y <= height);
         }
 

@@ -14,6 +14,9 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop; selection and offhand sprites are separate |
 | `hud/experience/track.svg` | `0 0 182 5` | Track when vanilla shows the experience bar |
 | `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill with a 40-second color cycle; Minecraft's current XP clips it from the right |
+| `hud/boss_bar/track.svg` | `0 0 182 5` | Shared boss-bar track with independent rim and center opacity |
+| `hud/boss_bar/fill_{pink,blue,red,green,yellow,purple,white}.svg` | `0 0 182 5` | Boss health fill, clipped to Minecraft's current progress |
+| `hud/boss_bar/notches_{6,10,12,20}.svg` | `0 0 182 5` | Dividers drawn once over the track and fill for the corresponding segmented styles |
 | `gui/widget/accessibility/{normal,highlighted}.svg` | `0 0 20 20` | Enabled icon-only accessibility button face, selected by hover or keyboard focus |
 | `gui/screen/advancements/frame.svg` | `0 0 252 140` | Solid window panel and bezel beneath the vanilla graph |
 | `gui/screen/advancements/tab_{above,below}[_selected].svg` | `0 0 28 32` | Top and bottom tab backgrounds |
@@ -26,6 +29,8 @@ Open [the panel generator](../tools/panel.html) from your checkout to preview a 
 The [slot-grid generator](../tools/slots.html) exports the survival inventory and three- and six-row chest layouts, or a custom grid, using the six-row chest SVG as the style reference. It exports the slot wells alone, with no background frame. Its optional item guides mark Minecraft’s 16 × 16 item areas but are not exported. The survival inventory preset is an art reference only until that screen has a draw hook.
 
 Active slots report missing or bad SVGs in place rather than falling back. Vanilla elements without a CozyUI Modern draw hook are not considered missing.
+
+Run `node tools/boss-bars.cjs` to regenerate the boss-bar SVGs. The track uses a slot-specific two-rectangle template: a 182 × 5 outer rectangle and a centered 180 × 3 inner rectangle. The shader uses the rectangles' colors, radii and `fill-opacity` independently, as disjoint regions of a single draw. A browser reading the source as ordinary SVG will blend the center over the rim instead. Minecraft still selects the color and segment style, interpolates progress, and controls the label and bar stacking. NeoForge's boss-overlay customization event still runs before the bar is drawn.
 
 ## Reserved space for the rest of vanilla
 

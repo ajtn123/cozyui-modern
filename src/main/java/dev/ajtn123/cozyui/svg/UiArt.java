@@ -14,6 +14,13 @@ public enum UiArt {
     CHEST_3("gui/container/chest/three_rows", 176, 168), CHEST_6("gui/container/chest/six_rows", 176, 222),
     SLOT_HOVER("gui/container/chest/slot_hover", 20, 20), HOTBAR("hud/hotbar/background", 182, 22),
     XP_TRACK("hud/experience/track", 182, 5), XP_FILL("hud/experience/fill", 182, 5, 1),
+    BOSS_TRACK("hud/boss_bar/track", 182, 5),
+    BOSS_PINK("hud/boss_bar/fill_pink", 182, 5), BOSS_BLUE("hud/boss_bar/fill_blue", 182, 5),
+    BOSS_RED("hud/boss_bar/fill_red", 182, 5), BOSS_GREEN("hud/boss_bar/fill_green", 182, 5),
+    BOSS_YELLOW("hud/boss_bar/fill_yellow", 182, 5), BOSS_PURPLE("hud/boss_bar/fill_purple", 182, 5),
+    BOSS_WHITE("hud/boss_bar/fill_white", 182, 5),
+    BOSS_NOTCHES_6("hud/boss_bar/notches_6", 182, 5), BOSS_NOTCHES_10("hud/boss_bar/notches_10", 182, 5),
+    BOSS_NOTCHES_12("hud/boss_bar/notches_12", 182, 5), BOSS_NOTCHES_20("hud/boss_bar/notches_20", 182, 5),
     ACCESSIBILITY_NORMAL("gui/widget/accessibility/normal", 20, 20),
     ACCESSIBILITY_HIGHLIGHTED("gui/widget/accessibility/highlighted", 20, 20),
     ADVANCEMENTS_FRAME("gui/screen/advancements/frame", 252, 140),
@@ -90,7 +97,7 @@ public enum UiArt {
         switch (entry) {
             case SvgResources.Ready asset -> {
                 try {
-                    prepared = asset.picture().prepare(width, height, scale);
+                    prepared = this == BOSS_TRACK ? asset.picture().prepareBossTrack(scale) : asset.picture().prepare(width, height, scale);
                 } catch (IllegalArgumentException ex) {
                     error = SvgResources.Problem.UNPREPARABLE.label(id);
                     LogUtils.getLogger().warn("Cannot prepare CozyUI Modern SVG {} at GUI scale {}: {}", id, scale, ex.getMessage());

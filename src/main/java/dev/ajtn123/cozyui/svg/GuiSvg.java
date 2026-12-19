@@ -5,6 +5,7 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormatElement;
 import icyllis.modernui.mc.MuiModApi;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -24,6 +25,15 @@ public final class GuiSvg {
             .withVertexShader(SHADER).withFragmentShader(SHADER).withCull(false)
             .withVertexFormat(DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP, VertexFormat.Mode.QUADS)
             .build();
+    private static final Identifier INSET_SHADER = Identifier.fromNamespaceAndPath("cozyui_modern", "core/svg_inset_track");
+    private static final RenderPipeline INSET_PIPELINE = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
+            .withLocation(Identifier.fromNamespaceAndPath("cozyui_modern", "pipeline/svg_inset_track"))
+            .withVertexShader(INSET_SHADER).withFragmentShader(INSET_SHADER).withCull(false)
+            .withVertexFormat(VertexFormat.builder()
+                    .add("Position", VertexFormatElement.POSITION).add("Color", VertexFormatElement.COLOR)
+                    .add("UV0", VertexFormatElement.UV0).add("UV1", VertexFormatElement.UV1).add("UV2", VertexFormatElement.UV2)
+                    .build(), VertexFormat.Mode.QUADS)
+            .build();
 
     /** Uses the existing GUI pose and scissor. The optional visible width clips, never resizes, the artwork. */
     public static void draw(GuiGraphicsExtractor graphics, SvgPicture.Prepared picture, int x, int y, int tint, int visibleWidth) {
@@ -41,17 +51,26 @@ public final class GuiSvg {
 
     private record State(SvgPicture.Prepared picture, Matrix3x2fc pose, int tint, ScreenRectangle scissorArea,
                          ScreenRectangle bounds) implements GuiElementRenderState {
-        @Override public RenderPipeline pipeline() { return PIPELINE; }
+        @Override public RenderPipeline pipeline() { return picture.insetTrack == null ? PIPELINE : INSET_PIPELINE; }
         @Override public TextureSetup textureSetup() { return TextureSetup.noTexture(); }
         @Override public void buildVertices(VertexConsumer out) {
+            var inset = picture.insetTrack;
+            int center = inset == null ? 0 : tint(inset.centerColor());
             for (var v : picture.gui) {
                 // Avoid a temporary Vector2f for every vertex.
                 float x = Math.fma(pose.m00(), v.x(), Math.fma(pose.m10(), v.y(), pose.m20()));
                 float y = Math.fma(pose.m01(), v.x(), Math.fma(pose.m11(), v.y(), pose.m21()));
-                out.addVertex(x, y, 0).setColor(tint == -1 ? v.color() : ARGB.multiply(tint, v.color()))
-                        .setUv(v.u(), v.v()).setUv2(v.rx(), v.ry());
+                out.addVertex(x, y, 0).setColor(tint(v.color())).setUv(v.u(), v.v());
+                if (inset == null) {
+                    out.setUv2(v.rx(), v.ry());
+                } else {
+                    // Pack the inner ARGB into the two shorts normally used for the overlay UV.
+                    out.setUv1(center & 65535, center >>> 16).setUv2(inset.outerRadius(), inset.innerRadius());
+                }
             }
         }
+
+        private int tint(int color) { return tint == -1 ? color : ARGB.multiply(tint, color); }
     }
 
     private GuiSvg() {}
