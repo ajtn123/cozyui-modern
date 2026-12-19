@@ -28,6 +28,11 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/enchanting_table/choice_{normal,disabled,highlighted}.svg` | `0 0 108 19` | Enchantment choice faces; the native hitboxes and tier icons are unchanged |
 | `gui/container/gamemode_switcher/panel.svg` | `0 0 125 75` | Translucent debug game mode switcher frame with an inset divider |
 | `gui/container/gamemode_switcher/{slot,selection}.svg` | `0 0 26 26` | Normal and selected mode faces beneath the vanilla item icons |
+| `gui/container/inventory/effect_background{,_ambient}.svg` | `0 0 32 32` template | Inventory effect cards, preserving fixed corners at vanilla’s compact or label-sized widths |
+| `gui/container/inventory/panel.svg` | `0 0 176 166` | Integrated Survival Inventory: crafting, equipment, model recess, storage, and hotbar |
+| `gui/container/horse/panel.svg` | `0 0 176 78` | Horse-family panel with a mount recess and space for chest storage |
+| `gui/container/horse/equipment_{single,pair}.svg` | `0 0 20 20` or `0 0 20 38` | One visible equipment well or a joined saddle and armor column |
+| `gui/container/horse/storage_{1…5}.svg` | `0 0 (18 × columns + 2) 56` | Three-row checkerboard sized to the vanilla mount’s chest capacity |
 | `gui/container/creative_inventory/tab_inventory.svg` | `0 0 195 136` | Integrated player inventory, equipment and model wells, and trash-slot face on the Creative Inventory’s player tab |
 | `gui/container/creative_inventory/tab_{items,item_search}.svg` | `0 0 195 136` | Creative item grids, hotbar, scroll track, and search-field recess when applicable |
 | `gui/container/creative_inventory/tab_{top,bottom}_{selected,unselected}.svg` | `0 0 26 32` | Creative tab faces docked four units behind the frame |
@@ -47,6 +52,7 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `hud/boss_bar/track.svg` | `0 0 182 5` | Shared boss-bar track with independent rim and center opacity |
 | `hud/boss_bar/fill_{pink,blue,red,green,yellow,purple,white}.svg` | `0 0 182 5` | Boss health fill, clipped to Minecraft's current progress |
 | `hud/boss_bar/notches_{6,10,12,20}.svg` | `0 0 182 5` | Dividers drawn once over the track and fill for the corresponding segmented styles |
+| `hud/effects/{normal,ambient}.svg` | `0 0 24 24` | Effect badges under vanilla HUD icons |
 | `hud/chat/modified_tag.svg` | `0 0 9 9` | Badge behind the question mark for a modified chat message |
 | `gui/widget/checkbox/{normal,highlighted,selected}.svg` | `0 0 17 17` | Flat checkbox faces; focused states share the highlighted face |
 | `gui/widget/recipe_book/{normal,highlighted}.svg` | `0 0 20 18` | Shared recipe-book toggle face, highlighted on hover or focus |
@@ -59,7 +65,7 @@ These slots already have a draw hook. Replace or override the listed file to pre
 
 Open [the panel generator](../tools/panel.html) from your checkout to preview a frame with adjacent borders and a bottom-only ledge, copy an SVG `<g>`, or download a complete SVG. The chest presets generate just the outer frame. Keep the slot artwork above it: the 18-unit cell grid starts at `(7, 17)` and the 16-unit item area starts at `(8, 18)`. For three/six rows, the inventory grid starts at `y=84/138` and the hotbar at `y=142/196`, each one unit above its vanilla item origin. Frame margins do not move the grids.
 
-The [slot-grid generator](../tools/slots.html) exports the survival inventory and three- and six-row chest layouts, or a custom grid, using the six-row chest SVG as the style reference. It exports the slot wells alone, with no background frame. Its optional item guides mark Minecraft’s 16 × 16 item areas but are not exported. The survival inventory preset is an art reference only until that screen has a draw hook.
+The [slot-grid generator](../tools/slots.html) exports the survival inventory and three- and six-row chest layouts, or a custom grid, using the six-row chest SVG as the style reference. It exports the slot wells alone, with no background frame. Its optional item guides mark Minecraft’s 16 × 16 item areas but are not exported. The Survival Inventory panel uses the same slot layout as the preset.
 
 Active slots report missing or bad SVGs in place rather than falling back. Vanilla elements without a CozyUI Modern draw hook are not considered missing.
 
@@ -98,6 +104,16 @@ Use `TablerGlyph.drawCentered` and select a `TablerGlyph.Size` by role. These si
 
 `node tools/gamemode-switcher.cjs` generates the translucent panel, inset divider below the title, and both slot states. The selected face replaces the normal face beneath the item icon. Minecraft still draws the mode names, key hint, and all four item icons, and handles keyboard cycling, mouse selection, and permission checks.
 
+### Survival and Horse Inventory
+
+`node tools/workstations.cjs` generates the integrated Survival Inventory face from the survival slot-grid preset, with a dark recess behind the existing player preview and a Tabler crafting arrow. Armor, offhand, the crafting label, effects, and both wide and narrow recipe-book behavior stay vanilla. The status-effect backgrounds are separate art slots, not part of the inventory panel.
+
+Horse-family screens reuse the label-free player inventory. The upper panel uses vanilla’s saddle and armor availability to show one or both wells, and vanilla’s chest column count to draw zero to five columns of storage. Item icons and the mouse-following mount preview remain vanilla. Other mount textures, such as Nautilus, keep their original draw path.
+
+### Status effects
+
+`node tools/effects.cjs` generates the regular warm-gray and ambient purple backgrounds. Inventory cards use the same resizable rectangle template as Advancement cards: the width comes from Minecraft and the corners and insets stay fixed. The HUD badges are fixed at 24 × 24. Both hooks only replace the background; Minecraft and NeoForge still control effect icons, HUD expiry flashing, labels, durations, tooltips, stacking and compact layout.
+
 ### Creative Inventory
 
 `node tools/workstations.cjs` generates the three native 195 × 136 panels. The player tab has five wells for armor and offhand and a dark recess behind the vanilla player preview whose half-unit rim aligns with the armor wells. The trash slot at `(173, 112)` uses a Tabler `trash-x` (`U+EF88`) above a muted red face that shares the hotbar’s one-unit rim and has a divider against the last hotbar slot. Item and search tabs share a 9 × 5 checkerboard grid, hotbar, and scroll track. The search recess extends behind the grid’s upper-right corner so their outlines meet without a gap.
@@ -134,7 +150,7 @@ Use one subdirectory per vanilla surface, with separate filenames for layers suc
 
 | Reserved path | Scope and examples |
 | --- | --- |
-| `gui/container/<menu>/<layer>.svg` | Survival inventory, other chest variants, merchant, mounts, and other inventory menus |
+| `gui/container/<menu>/<layer>.svg` | Other chest variants, merchant, Nautilus, and other inventory menus |
 | `gui/screen/<screen>/<layer>.svg` | Title, pause, world selection and creation, multiplayer, server edit, settings, resource and data packs, accessibility, chat input, sign and book editors, advancements, stats, credits, death, loading, confirmation, and other screens |
 | `gui/widget/<widget>/<layer>.svg` | Shared buttons, tabs, sliders, scrollbars, text fields, lists, and reusable frames |
 | `gui/overlay/<overlay>/<layer>.svg` | GUI overlays such as item tooltips, recipe book, notifications, and screen-local popups |

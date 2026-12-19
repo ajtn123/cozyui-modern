@@ -2,6 +2,7 @@
 package dev.ajtn123.cozyui.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import dev.ajtn123.cozyui.svg.InventoryArt;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -16,6 +17,7 @@ import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
 import net.minecraft.client.gui.screens.inventory.FurnaceScreen;
 import net.minecraft.client.gui.screens.inventory.GrindstoneScreen;
 import net.minecraft.client.gui.screens.inventory.HopperScreen;
+import net.minecraft.client.gui.screens.inventory.HorseInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.LoomScreen;
 import net.minecraft.client.gui.screens.inventory.SmithingScreen;
 import net.minecraft.client.gui.screens.inventory.SmokerScreen;
@@ -47,6 +49,7 @@ abstract class ContainerLabelsMixin {
                 || screen instanceof CraftingScreen || screen instanceof CrafterScreen || screen instanceof CartographyTableScreen
                 || screen instanceof DispenserScreen || screen instanceof EnchantmentScreen
                 || screen instanceof GrindstoneScreen || screen instanceof HopperScreen || screen instanceof LoomScreen
-                || screen instanceof SmithingScreen || screen instanceof StonecutterScreen);
+                || screen instanceof SmithingScreen || screen instanceof StonecutterScreen
+                || (screen instanceof HorseInventoryScreen horse && InventoryArt.supportsHorse(horse)));
     }
 }

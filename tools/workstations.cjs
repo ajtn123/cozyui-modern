@@ -293,3 +293,27 @@ for (const [name, color, rimColor] of [
         face(0, 0, {width: 12, height: 15, radius: 3, border: 0.75, ledge: 1.5,
             color, rimColor, outline: '#151517'}));
 }
+
+const survivalLayout = slots.layout('inventory');
+write('inventory/panel', survivalLayout.width, survivalLayout.height,
+    face(1, 0, {width: 174, height: survivalLayout.height, radius: 7, color: '#b2b4b7', outline: '#151517', rimColor: '#d5d6d8'}),
+    rect(25, 6, 51, 74, 4, storageStyle.rim), rect(26, 7, 49, 72, 3, '#303338'),
+    slots.generate(survivalLayout, storageStyle).group);
+
+const horseHeight = 78;
+write('horse/panel', 176, horseHeight,
+    face(1, 0, {width: 174, height: horseHeight, radius: 7, color: '#b2b4b7', outline: '#151517', rimColor: '#d5d6d8'}),
+    rect(25, 16, 54, 56, 4, storageStyle.rim), rect(26, 17, 52, 54, 3, '#303338'),
+    rect(78, 16, 92, 56, 4, storageStyle.rim), rect(79, 17, 90, 54, 3, '#3c3f45'));
+
+const mountEquipmentStyle = {...storageStyle, fill: '#909499', alternate: '#85898e'};
+for (const [name, rows] of [['equipment_single', 1], ['equipment_pair', 2]]) {
+    const height = rows * 18 + 2;
+    const layout = slots.layout('custom', {width: 20, height, x: 2, y: 2, columns: 1, rows, pitch: 18});
+    write(`horse/${name}`, layout.width, height, slots.generate(layout, mountEquipmentStyle).group);
+}
+for (let columns = 1; columns <= 5; columns++) {
+    const width = columns * 18 + 2;
+    const layout = slots.layout('custom', {width, height: 56, x: 2, y: 2, columns, rows: 3, pitch: 18});
+    write(`horse/storage_${columns}`, width, layout.height, slots.generate(layout, storageStyle).group);
+}

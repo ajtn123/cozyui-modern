@@ -57,7 +57,8 @@ public final class SvgPicture {
         if (size.width <= 0 || size.height <= 0 || size.guiScale <= 0) throw new IllegalArgumentException("nonpositive SVG draw size/scale");
         if (size.equals(lastSize)) return last;
         Prepared prepared = sizes.computeIfAbsent(size, this::compile);
-        if (sizes.size() > 8) sizes.pollFirstEntry();
+        // Several inset panels with distinct text widths can be visible in the same frame.
+        if (sizes.size() > (fixedInsets ? 32 : 8)) sizes.pollFirstEntry();
         lastSize = size;
         return last = prepared;
     }

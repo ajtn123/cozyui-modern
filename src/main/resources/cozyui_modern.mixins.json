@@ -36,7 +36,11 @@
     "GrindstoneScreenMixin",
     "HopperScreenMixin",
     "LoomScreenMixin",
-    "StonecutterScreenMixin"
+    "StonecutterScreenMixin",
+    "InventoryScreenMixin",
+    "MountInventoryScreenMixin",
+    "InventoryEffectsMixin",
+    "HudEffectsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

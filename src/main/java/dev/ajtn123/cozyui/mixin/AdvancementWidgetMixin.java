@@ -3,7 +3,7 @@ package dev.ajtn123.cozyui.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import dev.ajtn123.cozyui.svg.AdvancementCardArt;
+import dev.ajtn123.cozyui.svg.InsetPanelArt;
 import dev.ajtn123.cozyui.svg.UiArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.advancements.AdvancementWidget;
@@ -41,7 +41,7 @@ abstract class AdvancementWidgetMixin {
                 return false;
             }
         }
-        var card = sprite.getPath().equals("advancements/title_box") ? AdvancementCardArt.CARD : cozyui$bar(sprite);
+        var card = sprite.getPath().equals("advancements/title_box") ? InsetPanelArt.CARD : cozyui$bar(sprite);
         if (card == null) return true;
         card.draw(graphics, x, y, width, height);
         return false;
@@ -68,11 +68,11 @@ abstract class AdvancementWidgetMixin {
     }
 
     @Unique
-    private static AdvancementCardArt cozyui$bar(Identifier sprite) {
+    private static InsetPanelArt cozyui$bar(Identifier sprite) {
         if (!sprite.getNamespace().equals("minecraft")) return null;
         return switch (sprite.getPath()) {
-            case "advancements/box_obtained" -> AdvancementCardArt.OBTAINED;
-            case "advancements/box_unobtained" -> AdvancementCardArt.UNOBTAINED;
+            case "advancements/box_obtained" -> InsetPanelArt.OBTAINED;
+            case "advancements/box_unobtained" -> InsetPanelArt.UNOBTAINED;
             default -> null;
         };
     }

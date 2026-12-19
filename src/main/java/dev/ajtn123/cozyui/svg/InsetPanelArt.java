@@ -7,9 +7,13 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-/** Resource-backed hover cards: fixed corner radii and insets, with Minecraft's layout size. */
-public enum AdvancementCardArt {
-    CARD("card"), OBTAINED("bar_obtained"), UNOBTAINED("bar_unobtained");
+/** Resource-backed rectangular panels with fixed radii and insets at Minecraft's layout size. */
+public enum InsetPanelArt {
+    CARD("gui/screen/advancements/widget/card"),
+    OBTAINED("gui/screen/advancements/widget/bar_obtained"),
+    UNOBTAINED("gui/screen/advancements/widget/bar_unobtained"),
+    INVENTORY_EFFECT("gui/container/inventory/effect_background"),
+    INVENTORY_EFFECT_AMBIENT("gui/container/inventory/effect_background_ambient");
 
     private final Identifier id;
     private SvgResources.Entry lastEntry;
@@ -18,8 +22,8 @@ public enum AdvancementCardArt {
     private int lastWidth, lastHeight, lastScale;
     private SvgPicture.Prepared prepared;
 
-    AdvancementCardArt(String name) {
-        id = SvgResources.id("gui/screen/advancements/widget/" + name);
+    InsetPanelArt(String name) {
+        id = SvgResources.id(name);
     }
 
     private void update(int width, int height) {
@@ -55,7 +59,7 @@ public enum AdvancementCardArt {
     }
 
     private Component report(IllegalArgumentException ex) {
-        LogUtils.getLogger().warn("Cannot prepare CozyUI Modern card {}: {}", id, ex.getMessage());
+        LogUtils.getLogger().warn("Cannot prepare CozyUI Modern inset panel {}: {}", id, ex.getMessage());
         return SvgResources.Problem.UNPREPARABLE.label(id);
     }
 
