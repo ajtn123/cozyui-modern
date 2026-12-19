@@ -38,7 +38,7 @@ public final class MinimapFrameArt {
         if (!(entry instanceof SvgResources.Ready ready)) return;
         var image = new NativeImage(SIZE, SIZE, true);
         try {
-            ready.picture().writeRectAtlas(image);
+            ready.picture().writeAtlas(image);
         } catch (IllegalArgumentException ex) {
             image.close();
             LogUtils.getLogger().warn("Cannot prepare CozyUI Modern minimap frame {}: {}", SOURCE, ex.getMessage());

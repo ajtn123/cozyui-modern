@@ -7,14 +7,6 @@
   <rect x="31" y="97" width="1" height="113" fill="#26222d"/>
   <rect x="32" y="97" width="1" height="113" fill="#26222d"/>
   <rect x="63" y="97" width="1" height="113" fill="#26222d"/>
-  <rect x="192" y="97" width="16" height="1" fill="#26222d"/>
-  <rect x="192" y="98" width="1" height="15" fill="#26222d"/>
-  <rect x="192" y="113" width="16" height="1" fill="#26222d"/>
-  <rect x="207" y="114" width="1" height="15" fill="#26222d"/>
-  <rect x="192" y="144" width="16" height="1" fill="#26222d"/>
-  <rect x="192" y="129" width="1" height="15" fill="#26222d"/>
-  <rect x="192" y="160" width="16" height="1" fill="#26222d"/>
-  <rect x="207" y="145" width="1" height="15" fill="#26222d"/>
   <rect x="0" y="210" width="256" height="1" fill="#26222d"/>
   <rect x="0" y="1" width="226" height="1" fill="#bfb2d2"/>
   <rect x="0" y="30" width="226" height="1" fill="#80728f"/>
@@ -22,14 +14,6 @@
   <rect x="30" y="97" width="1" height="113" fill="#80728f"/>
   <rect x="33" y="97" width="1" height="113" fill="#bfb2d2"/>
   <rect x="62" y="97" width="1" height="113" fill="#80728f"/>
-  <rect x="193" y="98" width="15" height="1" fill="#bfb2d2"/>
-  <rect x="193" y="99" width="1" height="14" fill="#bfb2d2"/>
-  <rect x="192" y="114" width="15" height="1" fill="#bfb2d2"/>
-  <rect x="206" y="115" width="1" height="14" fill="#80728f"/>
-  <rect x="193" y="143" width="15" height="1" fill="#80728f"/>
-  <rect x="193" y="129" width="1" height="14" fill="#bfb2d2"/>
-  <rect x="192" y="159" width="15" height="1" fill="#80728f"/>
-  <rect x="206" y="145" width="1" height="14" fill="#80728f"/>
   <rect x="0" y="211" width="256" height="1" fill="#bfb2d2"/>
   <rect x="0" y="2" width="226" height="1" fill="#685a7c"/>
   <rect x="0" y="29" width="226" height="1" fill="#554966"/>
@@ -37,14 +21,6 @@
   <rect x="29" y="97" width="1" height="113" fill="#554966"/>
   <rect x="34" y="97" width="1" height="113" fill="#685a7c"/>
   <rect x="61" y="97" width="1" height="113" fill="#554966"/>
-  <rect x="194" y="99" width="14" height="1" fill="#685a7c"/>
-  <rect x="194" y="100" width="1" height="13" fill="#685a7c"/>
-  <rect x="192" y="115" width="14" height="1" fill="#685a7c"/>
-  <rect x="205" y="116" width="1" height="13" fill="#554966"/>
-  <rect x="194" y="142" width="14" height="1" fill="#554966"/>
-  <rect x="194" y="129" width="1" height="13" fill="#685a7c"/>
-  <rect x="192" y="158" width="14" height="1" fill="#554966"/>
-  <rect x="205" y="145" width="1" height="13" fill="#554966"/>
   <rect x="0" y="212" width="256" height="1" fill="#685a7c"/>
   <rect x="0" y="3" width="226" height="1" fill="#342b41"/>
   <rect x="0" y="28" width="226" height="1" fill="#342b41"/>
@@ -52,29 +28,45 @@
   <rect x="28" y="97" width="1" height="113" fill="#342b41"/>
   <rect x="35" y="97" width="1" height="113" fill="#342b41"/>
   <rect x="60" y="97" width="1" height="113" fill="#342b41"/>
-  <rect x="195" y="100" width="13" height="1" fill="#342b41"/>
-  <rect x="195" y="101" width="1" height="12" fill="#342b41"/>
-  <rect x="192" y="116" width="13" height="1" fill="#342b41"/>
-  <rect x="204" y="117" width="1" height="12" fill="#342b41"/>
-  <rect x="195" y="141" width="13" height="1" fill="#342b41"/>
-  <rect x="195" y="129" width="1" height="12" fill="#342b41"/>
-  <rect x="192" y="157" width="13" height="1" fill="#342b41"/>
-  <rect x="204" y="145" width="1" height="12" fill="#342b41"/>
   <rect x="0" y="213" width="256" height="1" fill="#342b41"/>
+  <path fill="#26222d" d="M 208 97 L 200 97 Q 196.6863 97 194.3431 99.3431 L 195.0503 100.0503 Q 197.1005 98 200 98 L 208 98 Z"/>
+  <path fill="#26222d" d="M 192 113 L 192 105 Q 192 101.6863 194.3431 99.3431 L 195.0503 100.0503 Q 193 102.1005 193 105 L 193 113 Z"/>
+  <path fill="#bfb2d2" d="M 208 98 L 200 98 Q 197.1005 98 195.0503 100.0503 L 195.7574 100.7574 Q 197.5147 99 200 99 L 208 99 Z"/>
+  <path fill="#bfb2d2" d="M 193 113 L 193 105 Q 193 102.1005 195.0503 100.0503 L 195.7574 100.7574 Q 194 102.5147 194 105 L 194 113 Z"/>
+  <path fill="#685a7c" d="M 208 99 L 200 99 Q 197.5147 99 195.7574 100.7574 L 196.4645 101.4645 Q 197.9289 100 200 100 L 208 100 Z"/>
+  <path fill="#685a7c" d="M 194 113 L 194 105 Q 194 102.5147 195.7574 100.7574 L 196.4645 101.4645 Q 195 102.9289 195 105 L 195 113 Z"/>
+  <path fill="#342b41" d="M 208 100 L 200 100 Q 197.9289 100 196.4645 101.4645 L 197.1716 102.1716 Q 198.3431 101 200 101 L 208 101 Z"/>
+  <path fill="#342b41" d="M 195 113 L 195 105 Q 195 102.9289 196.4645 101.4645 L 197.1716 102.1716 Q 196 103.3431 196 105 L 196 113 Z"/>
+  <path fill="#26222d" d="M 192 113 L 200 113 Q 203.3137 113 205.6569 115.3431 L 204.9497 116.0503 Q 202.8995 114 200 114 L 192 114 Z"/>
+  <path fill="#26222d" d="M 208 129 L 208 121 Q 208 117.6863 205.6569 115.3431 L 204.9497 116.0503 Q 207 118.1005 207 121 L 207 129 Z"/>
+  <path fill="#bfb2d2" d="M 192 114 L 200 114 Q 202.8995 114 204.9497 116.0503 L 204.2426 116.7574 Q 202.4853 115 200 115 L 192 115 Z"/>
+  <path fill="#80728f" d="M 207 129 L 207 121 Q 207 118.1005 204.9497 116.0503 L 204.2426 116.7574 Q 206 118.5147 206 121 L 206 129 Z"/>
+  <path fill="#685a7c" d="M 192 115 L 200 115 Q 202.4853 115 204.2426 116.7574 L 203.5355 117.4645 Q 202.0711 116 200 116 L 192 116 Z"/>
+  <path fill="#554966" d="M 206 129 L 206 121 Q 206 118.5147 204.2426 116.7574 L 203.5355 117.4645 Q 205 118.9289 205 121 L 205 129 Z"/>
+  <path fill="#342b41" d="M 192 116 L 200 116 Q 202.0711 116 203.5355 117.4645 L 202.8284 118.1716 Q 201.6569 117 200 117 L 192 117 Z"/>
+  <path fill="#342b41" d="M 205 129 L 205 121 Q 205 118.9289 203.5355 117.4645 L 202.8284 118.1716 Q 204 119.3431 204 121 L 204 129 Z"/>
+  <path fill="#26222d" d="M 208 145 L 200 145 Q 196.6863 145 194.3431 142.6569 L 195.0503 141.9497 Q 197.1005 144 200 144 L 208 144 Z"/>
+  <path fill="#26222d" d="M 192 129 L 192 137 Q 192 140.3137 194.3431 142.6569 L 195.0503 141.9497 Q 193 139.8995 193 137 L 193 129 Z"/>
+  <path fill="#80728f" d="M 208 144 L 200 144 Q 197.1005 144 195.0503 141.9497 L 195.7574 141.2426 Q 197.5147 143 200 143 L 208 143 Z"/>
+  <path fill="#bfb2d2" d="M 193 129 L 193 137 Q 193 139.8995 195.0503 141.9497 L 195.7574 141.2426 Q 194 139.4853 194 137 L 194 129 Z"/>
+  <path fill="#554966" d="M 208 143 L 200 143 Q 197.5147 143 195.7574 141.2426 L 196.4645 140.5355 Q 197.9289 142 200 142 L 208 142 Z"/>
+  <path fill="#685a7c" d="M 194 129 L 194 137 Q 194 139.4853 195.7574 141.2426 L 196.4645 140.5355 Q 195 139.0711 195 137 L 195 129 Z"/>
+  <path fill="#342b41" d="M 208 142 L 200 142 Q 197.9289 142 196.4645 140.5355 L 197.1716 139.8284 Q 198.3431 141 200 141 L 208 141 Z"/>
+  <path fill="#342b41" d="M 195 129 L 195 137 Q 195 139.0711 196.4645 140.5355 L 197.1716 139.8284 Q 196 138.6569 196 137 L 196 129 Z"/>
+  <path fill="#26222d" d="M 192 161 L 200 161 Q 203.3137 161 205.6569 158.6569 L 204.9497 157.9497 Q 202.8995 160 200 160 L 192 160 Z"/>
+  <path fill="#26222d" d="M 208 145 L 208 153 Q 208 156.3137 205.6569 158.6569 L 204.9497 157.9497 Q 207 155.8995 207 153 L 207 145 Z"/>
+  <path fill="#80728f" d="M 192 160 L 200 160 Q 202.8995 160 204.9497 157.9497 L 204.2426 157.2426 Q 202.4853 159 200 159 L 192 159 Z"/>
+  <path fill="#80728f" d="M 207 145 L 207 153 Q 207 155.8995 204.9497 157.9497 L 204.2426 157.2426 Q 206 155.4853 206 153 L 206 145 Z"/>
+  <path fill="#554966" d="M 192 159 L 200 159 Q 202.4853 159 204.2426 157.2426 L 203.5355 156.5355 Q 202.0711 158 200 158 L 192 158 Z"/>
+  <path fill="#554966" d="M 206 145 L 206 153 Q 206 155.4853 204.2426 157.2426 L 203.5355 156.5355 Q 205 155.0711 205 153 L 205 145 Z"/>
+  <path fill="#342b41" d="M 192 158 L 200 158 Q 202.0711 158 203.5355 156.5355 L 202.8284 155.8284 Q 201.6569 157 200 157 L 192 157 Z"/>
+  <path fill="#342b41" d="M 205 145 L 205 153 Q 205 155.0711 203.5355 156.5355 L 202.8284 155.8284 Q 204 154.6569 204 153 L 204 145 Z"/>
   <rect x="0" y="32" width="226" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="63" width="226" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="64" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="95" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="96" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="127" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="97" width="16" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="98" width="1" height="15" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="113" width="16" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="223" y="114" width="1" height="15" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="144" width="16" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="129" width="1" height="15" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="160" width="16" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="223" y="145" width="1" height="15" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="214" width="256" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="33" width="226" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="62" width="226" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
@@ -82,14 +74,6 @@
   <rect x="94" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="97" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="126" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="209" y="98" width="15" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="209" y="99" width="1" height="14" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="114" width="15" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="222" y="115" width="1" height="14" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="209" y="143" width="15" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="209" y="129" width="1" height="14" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="159" width="15" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="222" y="145" width="1" height="14" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="215" width="256" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="34" width="226" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="61" width="226" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
@@ -97,14 +81,6 @@
   <rect x="93" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="98" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="125" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="210" y="99" width="14" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="210" y="100" width="1" height="13" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="115" width="14" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="221" y="116" width="1" height="13" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="210" y="142" width="14" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="210" y="129" width="1" height="13" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="158" width="14" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="221" y="145" width="1" height="13" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="216" width="256" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="35" width="226" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="60" width="226" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
@@ -112,28 +88,52 @@
   <rect x="92" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="99" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="124" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="211" y="100" width="13" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="211" y="101" width="1" height="12" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="116" width="13" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="220" y="117" width="1" height="12" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="211" y="141" width="13" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="211" y="129" width="1" height="12" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="208" y="157" width="13" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
-  <rect x="220" y="145" width="1" height="12" fill="#d5c8ee" fill-opacity="0.302"/>
   <rect x="0" y="217" width="256" height="1" fill="#d5c8ee" fill-opacity="0.302"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 97 L 216 97 Q 212.6863 97 210.3431 99.3431 L 211.0503 100.0503 Q 213.1005 98 216 98 L 224 98 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 113 L 208 105 Q 208 101.6863 210.3431 99.3431 L 211.0503 100.0503 Q 209 102.1005 209 105 L 209 113 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 98 L 216 98 Q 213.1005 98 211.0503 100.0503 L 211.7574 100.7574 Q 213.5147 99 216 99 L 224 99 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 209 113 L 209 105 Q 209 102.1005 211.0503 100.0503 L 211.7574 100.7574 Q 210 102.5147 210 105 L 210 113 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 99 L 216 99 Q 213.5147 99 211.7574 100.7574 L 212.4645 101.4645 Q 213.9289 100 216 100 L 224 100 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 210 113 L 210 105 Q 210 102.5147 211.7574 100.7574 L 212.4645 101.4645 Q 211 102.9289 211 105 L 211 113 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 100 L 216 100 Q 213.9289 100 212.4645 101.4645 L 213.1716 102.1716 Q 214.3431 101 216 101 L 224 101 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 211 113 L 211 105 Q 211 102.9289 212.4645 101.4645 L 213.1716 102.1716 Q 212 103.3431 212 105 L 212 113 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 113 L 216 113 Q 219.3137 113 221.6569 115.3431 L 220.9497 116.0503 Q 218.8995 114 216 114 L 208 114 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 129 L 224 121 Q 224 117.6863 221.6569 115.3431 L 220.9497 116.0503 Q 223 118.1005 223 121 L 223 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 114 L 216 114 Q 218.8995 114 220.9497 116.0503 L 220.2426 116.7574 Q 218.4853 115 216 115 L 208 115 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 223 129 L 223 121 Q 223 118.1005 220.9497 116.0503 L 220.2426 116.7574 Q 222 118.5147 222 121 L 222 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 115 L 216 115 Q 218.4853 115 220.2426 116.7574 L 219.5355 117.4645 Q 218.0711 116 216 116 L 208 116 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 222 129 L 222 121 Q 222 118.5147 220.2426 116.7574 L 219.5355 117.4645 Q 221 118.9289 221 121 L 221 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 116 L 216 116 Q 218.0711 116 219.5355 117.4645 L 218.8284 118.1716 Q 217.6569 117 216 117 L 208 117 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 221 129 L 221 121 Q 221 118.9289 219.5355 117.4645 L 218.8284 118.1716 Q 220 119.3431 220 121 L 220 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 145 L 216 145 Q 212.6863 145 210.3431 142.6569 L 211.0503 141.9497 Q 213.1005 144 216 144 L 224 144 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 129 L 208 137 Q 208 140.3137 210.3431 142.6569 L 211.0503 141.9497 Q 209 139.8995 209 137 L 209 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 144 L 216 144 Q 213.1005 144 211.0503 141.9497 L 211.7574 141.2426 Q 213.5147 143 216 143 L 224 143 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 209 129 L 209 137 Q 209 139.8995 211.0503 141.9497 L 211.7574 141.2426 Q 210 139.4853 210 137 L 210 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 143 L 216 143 Q 213.5147 143 211.7574 141.2426 L 212.4645 140.5355 Q 213.9289 142 216 142 L 224 142 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 210 129 L 210 137 Q 210 139.4853 211.7574 141.2426 L 212.4645 140.5355 Q 211 139.0711 211 137 L 211 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 142 L 216 142 Q 213.9289 142 212.4645 140.5355 L 213.1716 139.8284 Q 214.3431 141 216 141 L 224 141 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 211 129 L 211 137 Q 211 139.0711 212.4645 140.5355 L 213.1716 139.8284 Q 212 138.6569 212 137 L 212 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 161 L 216 161 Q 219.3137 161 221.6569 158.6569 L 220.9497 157.9497 Q 218.8995 160 216 160 L 208 160 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 224 145 L 224 153 Q 224 156.3137 221.6569 158.6569 L 220.9497 157.9497 Q 223 155.8995 223 153 L 223 145 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 160 L 216 160 Q 218.8995 160 220.9497 157.9497 L 220.2426 157.2426 Q 218.4853 159 216 159 L 208 159 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 223 145 L 223 153 Q 223 155.8995 220.9497 157.9497 L 220.2426 157.2426 Q 222 155.4853 222 153 L 222 145 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 159 L 216 159 Q 218.4853 159 220.2426 157.2426 L 219.5355 156.5355 Q 218.0711 158 216 158 L 208 158 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 222 145 L 222 153 Q 222 155.4853 220.2426 157.2426 L 219.5355 156.5355 Q 221 155.0711 221 153 L 221 145 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 208 158 L 216 158 Q 218.0711 158 219.5355 156.5355 L 218.8284 155.8284 Q 217.6569 157 216 157 L 208 157 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.302" d="M 221 145 L 221 153 Q 221 155.0711 219.5355 156.5355 L 218.8284 155.8284 Q 220 154.6569 220 153 L 220 145 Z"/>
   <rect x="0" y="67" width="226" height="1" fill="#d5c8ee" fill-opacity="0.502"/>
   <rect x="0" y="92" width="226" height="1" fill="#d5c8ee" fill-opacity="0.502"/>
   <rect x="131" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.502"/>
   <rect x="156" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.502"/>
   <rect x="163" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.502"/>
   <rect x="188" y="97" width="1" height="113" fill="#d5c8ee" fill-opacity="0.502"/>
-  <rect x="227" y="100" width="13" height="1" fill="#d5c8ee" fill-opacity="0.502"/>
-  <rect x="227" y="101" width="1" height="12" fill="#d5c8ee" fill-opacity="0.502"/>
-  <rect x="224" y="116" width="13" height="1" fill="#d5c8ee" fill-opacity="0.502"/>
-  <rect x="236" y="117" width="1" height="12" fill="#d5c8ee" fill-opacity="0.502"/>
-  <rect x="227" y="141" width="13" height="1" fill="#d5c8ee" fill-opacity="0.502"/>
-  <rect x="227" y="129" width="1" height="12" fill="#d5c8ee" fill-opacity="0.502"/>
-  <rect x="224" y="157" width="13" height="1" fill="#d5c8ee" fill-opacity="0.502"/>
-  <rect x="236" y="145" width="1" height="12" fill="#d5c8ee" fill-opacity="0.502"/>
   <rect x="0" y="221" width="256" height="1" fill="#d5c8ee" fill-opacity="0.502"/>
+  <path fill="#d5c8ee" fill-opacity="0.502" d="M 240 100 L 230 100 Q 228.7574 100 227.8787 100.8787 L 228.5858 101.5858 Q 229.1716 101 230 101 L 240 101 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.502" d="M 227 113 L 227 103 Q 227 101.7574 227.8787 100.8787 L 228.5858 101.5858 Q 228 102.1716 228 103 L 228 113 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.502" d="M 224 116 L 234 116 Q 235.2426 116 236.1213 116.8787 L 235.4142 117.5858 Q 234.8284 117 234 117 L 224 117 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.502" d="M 237 129 L 237 119 Q 237 117.7574 236.1213 116.8787 L 235.4142 117.5858 Q 236 118.1716 236 119 L 236 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.502" d="M 240 142 L 230 142 Q 228.7574 142 227.8787 141.1213 L 228.5858 140.4142 Q 229.1716 141 230 141 L 240 141 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.502" d="M 227 129 L 227 139 Q 227 140.2426 227.8787 141.1213 L 228.5858 140.4142 Q 228 139.8284 228 139 L 228 129 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.502" d="M 224 158 L 234 158 Q 235.2426 158 236.1213 157.1213 L 235.4142 156.4142 Q 234.8284 157 234 157 L 224 157 Z"/>
+  <path fill="#d5c8ee" fill-opacity="0.502" d="M 237 145 L 237 155 Q 237 156.2426 236.1213 157.1213 L 235.4142 156.4142 Q 236 155.8284 236 155 L 236 145 Z"/>
 </svg>

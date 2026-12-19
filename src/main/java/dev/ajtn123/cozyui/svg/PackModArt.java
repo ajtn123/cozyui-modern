@@ -70,10 +70,8 @@ public final class PackModArt {
                 return true;
             }
             case "catalyst_tab_v2", "recipe_options_tab_v2" -> {
-                if (width < 28 || height < 28 || (width - 12) % 16 != 0 || (height - 12) % 16 != 0) return false;
-                // JEI draws these after the main panel and overlaps it by six units. End at the seam.
-                int visible = width - 6;
-                return InsetPanelArt.JEI_SIDE_TAB.drawSlice(graphics, x, y, visible + 5, height, x, visible, tint);
+                // Skip the side backplates; JEI draws the slots and buttons separately.
+                return true;
             }
         }
         var art = switch (sprite.getPath()) {

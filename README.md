@@ -12,7 +12,7 @@ The artwork covers selected vanilla menus, container panels, and HUD elements, i
 
 For bundled art, follow the [SVG authoring and regeneration workflow](docs/VANILLA_ART.md#authoring-and-regenerating-svg-art). The panel and slot previews run directly in a browser. The Node.js generators are optional authoring tools, not Gradle or runtime dependencies.
 
-[Pack-mod artwork](docs/PACK_MOD_ART.md) covers selected draw slots in the GTOCEuM builds of AppleSkin, Overflowing Bars, Jade, JEI, Xaero’s Minimap, and Xaero’s World Map. None of these mods is required.
+[Pack-mod artwork](docs/PACK_MOD_ART.md) covers selected draws in the GTOCEuM builds of AppleSkin, Overflowing Bars, Jade, and JEI, plus Xaero’s Minimap border. None of these mods is required.
 
 ### Authoring subset
 
