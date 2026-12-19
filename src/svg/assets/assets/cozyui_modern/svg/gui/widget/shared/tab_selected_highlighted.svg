@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/widgets.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 24">
+  <rect x="0" y="0" width="130" height="24" rx="3" fill="#1c1a22"/>
+  <rect x="0" y="5" width="130" height="19" fill="#1c1a22"/>
+  <rect x="0.75" y="0.75" width="128.5" height="23.25" rx="2.25" fill="#e0d8ff"/>
+  <rect x="0.75" y="5" width="128.5" height="19" fill="#e0d8ff"/>
+  <rect x="1.65" y="1.65" width="126.7" height="22.35" rx="1.35" fill="#4e465e"/>
+  <rect x="1.65" y="5" width="126.7" height="19" fill="#4e465e"/>
+</svg>

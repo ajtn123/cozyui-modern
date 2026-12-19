@@ -59,6 +59,9 @@ public final class TablerGlyph {
     static final TablerGlyph NUMBER_1 = new TablerGlyph("\uedf1", 293, 25, 775);
     static final TablerGlyph NUMBER_2 = new TablerGlyph("\uedf2", 416, 25, 775);
     static final TablerGlyph NUMBER_3 = new TablerGlyph("\uedf3", 416, 24, 775);
+    static final TablerGlyph LOCK_OPEN = new TablerGlyph("\ueae1", 844, -17, 865);
+    static final TablerGlyph ARROW_BACK_UP = new TablerGlyph("\ueb77", 893, 0, 695);
+    static final TablerGlyph ARROW_FORWARD_UP = new TablerGlyph("\ueb78", 845, 0, 693);
     static final TablerGlyph LOCK = new TablerGlyph("\ueae2", 668, -16, 817);
 
     static final TablerGlyph ALERT_CIRCLE = new TablerGlyph("\uea05", 927, -16, 827);

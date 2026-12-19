@@ -17,6 +17,13 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/merchant/scroller{,_disabled}.svg` | `0 0 6 27` | Scroll thumbs placed by the native trade list |
 | `gui/widget/list_action/{left,right}{,_highlighted}.svg` | `0 0 16 22` | Select, unselect, or join controls on pack and server icons |
 | `gui/widget/list_action/{up,down}{,_highlighted}.svg` | `0 0 12 13` | Reorder controls on pack and server icons |
+| `gui/widget/shared/{cross,cross_highlighted}.svg` | `0 0 14 14` | Realms close-button faces with a Tabler X |
+| `gui/widget/shared/lock{,_disabled,_highlighted}.svg` | `0 0 20 20` | Difficulty lock faces shared between open and closed lock glyphs |
+| `gui/widget/shared/{scroller,scroller_background}.svg` | `0 0 6 32` template | Scrollbar thumb and track at native positions and heights |
+| `gui/widget/shared/text_field{,_highlighted}.svg` | `0 0 200 20` template | Unfocused and focused text fields |
+| `gui/widget/shared/preedit.svg` | `0 0 200 19` template | Light composition panel behind Minecraft’s dark IME text |
+| `gui/widget/shared/tab{,_highlighted,_selected,_selected_highlighted}.svg` | `0 0 130 24` template | Native screen tabs, with only top and side strips drawn when selected |
+| `gui/widget/shared/slot_frame.svg` | `0 0 80 80` template | Realms world-slot border with a transparent thumbnail opening |
 | `gui/widget/slider/track{,_focused}.svg` | `0 0 64 20` template | Slider tracks with fixed corner radii |
 | `gui/widget/slider/handle{,_highlighted}.svg` | `0 0 8 20` template | Native moving slider handle |
 | `gui/screen/social/panel.svg` | `0 0 236 34` template | Resizable Social Interactions frame |
@@ -265,7 +272,17 @@ Run `node tools/advancement-widgets.cjs` to regenerate the six item frames, the 
 
 `node tools/buttons.cjs` generates the three `widget/button*` replacements and the highlight layers under `gui/widget/button/`. Normal is gray, disabled is charcoal, and highlighted is lavender, with fixed corner radii, insets, and ledges at the widget’s native dimensions. A shared reload clock synchronizes the 1.65-second fill loop in `focus_rim.svg` with the `animateTransform type="translate"` loop in `focus_pointer.svg`. One rounded triangle is mirrored at the other end; both paths are cached and move without retessellation. Triangles are limited to default centered labels with space on both sides, and are omitted on icon buttons or when text would overlap them. Partially transparent buttons use a single rounded face so stacked bevels do not compound Minecraft’s fade alpha.
 
-The `AbstractButton.extractDefaultSprite` hook uses Minecraft’s selected sprite, including focus and highlight overrides. It leaves labels, scrolling text, pressed actions, hitboxes, tooltips, narration, and separately drawn icons untouched. This does not replace other `sprites/widget/*` paths. The animated focus effect takes its cues from CozyUI+ by Fogg05 (零雾〇五); no reference texture is bundled.
+The `AbstractButton.extractDefaultSprite` hook uses Minecraft’s selected sprite, including focus and highlight overrides. It leaves labels, scrolling text, pressed actions, hitboxes, tooltips, narration, and separately drawn icons untouched. The animated focus effect takes its cues from CozyUI+ by Fogg05 (零雾〇五); no reference texture is bundled.
+
+### Shared widget sprites
+
+All 33 `sprites/widget/*` identifiers in Java Edition 26.1.2 are covered: three default button faces, four checkbox states, four slider states, and the 22 replacements below. `node tools/widgets.cjs` regenerates the SVGs under [`gui/widget/shared/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/shared/). Only exact vanilla identifiers on the whole-sprite GUI draw path are replaced; custom sprites and atlas slices are untouched.
+
+- Two Realms close states and six difficulty lock states use gray, violet, and charcoal faces, with shadowed Tabler `x`, `lock`, and `lock-open` glyphs. Four book-page states use Tabler `arrow-back-up` and `arrow-forward-up`, in brown or coral over the native page, with no backing.
+- The scrollbar thumb, track, and text fields keep their native dimensions and use fixed-radius SVG edges. A separate light IME composition panel leaves vanilla’s black text, focused-clause underline, and caret readable. Text, selection, placement, candidate-window positioning, scrolling, and input are still handled by Minecraft.
+- Four tabs keep their native labels and selected underline. Selected tabs leave the center open for Minecraft’s own background. The Realms slot frame draws only over the native border at 40, 60, or 80 units and retains Minecraft’s inactive tint and thumbnail shading. Neither frame paints over the native content opening.
+
+CozyUI+ by Fogg05 (零雾〇五) is the visual reference, not a bundled asset source. The four page-arrow sprites and IME panel have no counterpart in the reference’s split widget directory. Its `realms_button` and `realms_button_highlighted` have no matching identifier in the target game.
 
 ### List actions, sliders, and Social Interactions
 

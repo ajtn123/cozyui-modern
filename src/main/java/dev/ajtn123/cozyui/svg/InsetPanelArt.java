@@ -24,6 +24,16 @@ public enum InsetPanelArt {
     BUTTON_FOCUS_RIM("gui/widget/button/focus_rim"),
     BUTTON_SILHOUETTE("gui/widget/button/silhouette"),
     SOCIAL_PANEL("gui/screen/social/panel"),
+    WIDGET_SCROLLER("gui/widget/shared/scroller"),
+    WIDGET_SCROLLER_BACKGROUND("gui/widget/shared/scroller_background"),
+    WIDGET_TEXT_FIELD("gui/widget/shared/text_field"),
+    WIDGET_TEXT_FIELD_HIGHLIGHTED("gui/widget/shared/text_field_highlighted"),
+    WIDGET_PREEDIT("gui/widget/shared/preedit"),
+    WIDGET_TAB("gui/widget/shared/tab"),
+    WIDGET_TAB_HIGHLIGHTED("gui/widget/shared/tab_highlighted"),
+    WIDGET_TAB_SELECTED("gui/widget/shared/tab_selected"),
+    WIDGET_TAB_SELECTED_HIGHLIGHTED("gui/widget/shared/tab_selected_highlighted"),
+    WIDGET_SLOT_FRAME("gui/widget/shared/slot_frame"),
     SLIDER_TRACK("gui/widget/slider/track"),
     SLIDER_TRACK_FOCUSED("gui/widget/slider/track_focused"),
     SLIDER_HANDLE("gui/widget/slider/handle"),
@@ -92,6 +102,31 @@ public enum InsetPanelArt {
 
     boolean drawTinted(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int tint) {
         return drawSlice(graphics, x, y, width, height, x, width, tint);
+    }
+
+    /** Draw disjoint edge strips of a panel, without painting into the native content opening. */
+    void drawFrame(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int edge, boolean bottom, int tint) {
+        if (tint >>> 24 == 0) return;
+        update(width, height);
+        if (prepared == null) {
+            UiArt.drawDiagnostic(graphics, error, x + 2, y + 2);
+            return;
+        }
+        int right = x + width, lower = y + height;
+        int sideEnd = bottom ? lower - edge : lower;
+        drawFrameStrip(graphics, x, y, x, y, right, y + edge, tint);
+        drawFrameStrip(graphics, x, y, x, y + edge, x + edge, sideEnd, tint);
+        drawFrameStrip(graphics, x, y, right - edge, y + edge, right, sideEnd, tint);
+        if (bottom) drawFrameStrip(graphics, x, y, x, sideEnd, right, lower, tint);
+    }
+
+    private void drawFrameStrip(GuiGraphicsExtractor graphics, int x, int y, int left, int top, int right, int bottom, int tint) {
+        graphics.enableScissor(left, top, right, bottom);
+        try {
+            GuiSvg.draw(graphics, prepared, x, y, tint, lastWidth);
+        } finally {
+            graphics.disableScissor();
+        }
     }
 
     public void drawSlice(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int clipX, int clipWidth) {

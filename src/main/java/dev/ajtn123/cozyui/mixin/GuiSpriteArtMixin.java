@@ -5,6 +5,7 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.ajtn123.cozyui.svg.ToastArt;
 import dev.ajtn123.cozyui.svg.UiArt;
 import dev.ajtn123.cozyui.svg.VanillaIconArt;
+import dev.ajtn123.cozyui.svg.WidgetArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
@@ -28,10 +29,16 @@ abstract class GuiSpriteArtMixin {
         if (width == 18 && height == 18 && cozyui$slot.equals(sprite)) {
             UiArt.SHARED_SLOT.drawTinted(graphics, x, y, color);
             ci.cancel();
-        } else if (sprite.getPath().startsWith("toast/")
-                ? ToastArt.draw(graphics, sprite.getPath(), x, y, width, height, color)
-                : VanillaIconArt.draw(graphics, sprite, x, y, width, height, color)) {
+        } else if (cozyui$drawWholeSprite(graphics, sprite, x, y, width, height, color)) {
             ci.cancel();
         }
+    }
+
+    @Unique
+    private static boolean cozyui$drawWholeSprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int tint) {
+        String path = sprite.getPath();
+        if (path.startsWith("toast/")) return ToastArt.draw(graphics, path, x, y, width, height, tint);
+        if (path.startsWith("widget/")) return WidgetArt.draw(graphics, path, x, y, width, height, tint);
+        return VanillaIconArt.draw(graphics, sprite, x, y, width, height, tint);
     }
 }
