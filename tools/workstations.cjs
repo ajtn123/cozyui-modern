@@ -317,3 +317,15 @@ for (let columns = 1; columns <= 5; columns++) {
     const layout = slots.layout('custom', {width, height: 56, x: 2, y: 2, columns, rows: 3, pitch: 18});
     write(`horse/storage_${columns}`, width, layout.height, slots.generate(layout, storageStyle).group);
 }
+
+// Shulkers tint the grayscale source at runtime. Bake the neutral tint into chest art so chest overrides use their authored colors.
+for (const [name, rows] of [['shulker_box/workstation', 3], ['chest/three_rows', 3], ['chest/six_rows', 6]]) {
+    const shade = value => '#' + (name.startsWith('chest/') ? [0xc7, 0xc9, 0xcc] : [255, 255, 255])
+        .map(tint => Math.floor(value * tint / 255).toString(16).padStart(2, '0')).join('');
+    const layout = slots.layout('custom', {width: 176, height: 114 + rows * 18, x: 8, y: 18, columns: 9, rows, pitch: 18});
+    const pane = standardGridFace(layout, {header: 10, color: shade(0xe5), rimColor: shade(0xf5),
+        outline: shade(0x19), ledgeColor: shade(0x9a)});
+    const grid = slots.generate(layout, {rim: shade(0xee), fill: shade(0xb8), alternate: shade(0xa4),
+        divider: shade(0xc4), checkerboard: true});
+    write(name, layout.width, pane.bottom, pane.group, grid.group);
+}

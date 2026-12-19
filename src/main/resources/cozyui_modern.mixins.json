@@ -40,7 +40,11 @@
     "InventoryScreenMixin",
     "MountInventoryScreenMixin",
     "InventoryEffectsMixin",
-    "HudEffectsMixin"
+    "HudEffectsMixin",
+    "ShulkerBoxScreenMixin",
+    "ShulkerUseMixin",
+    "ShulkerOpenPacketMixin",
+    "ShulkerPredictionAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

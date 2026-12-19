@@ -3,6 +3,7 @@ package dev.ajtn123.cozyui.mixin;
 
 import com.mojang.logging.LogUtils;
 import dev.ajtn123.cozyui.ChestPanel;
+import dev.ajtn123.cozyui.svg.ContainerArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
@@ -28,6 +29,7 @@ abstract class ChestScreenMixin extends AbstractContainerScreen<ChestMenu> {
         var art = ChestPanel.art(this);
         if (art == null) return;
         super.extractBackground(graphics, mouseX, mouseY, delta);
+        ContainerArt.drawPlayerInventory(graphics, leftPos, topPos, menu.getSlot(menu.getRowCount() * 9));
         if (art.draw(graphics, leftPos, topPos) && !cozyui$reported) {
             cozyui$reported = true;
             LogUtils.getLogger().info("CozyUI Modern drew a {}-row chest", menu.getRowCount());

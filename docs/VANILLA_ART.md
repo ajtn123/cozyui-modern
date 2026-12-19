@@ -8,8 +8,9 @@ These slots already have a draw hook. Replace or override the listed file to pre
 
 | Path relative to `svg/` | ViewBox | Placement |
 | --- | --- | --- |
-| `gui/container/chest/three_rows.svg` | `0 0 176 168` | Three-row chest, barrel, or Ender chest panel beneath the labels and items |
-| `gui/container/chest/six_rows.svg` | `0 0 176 222` | Six-row chest panel beneath the labels and items |
+| `gui/container/chest/three_rows.svg` | `0 0 176 79` | Three-row upper panel for chests, barrels, and Ender Chests, above the shared player inventory |
+| `gui/container/shulker_box/workstation.svg` | `0 0 176 79` | Three-row Shulker Box panel; the grayscale art is tinted separately from the player inventory |
+| `gui/container/chest/six_rows.svg` | `0 0 176 133` | Six-row upper chest panel above the shared player inventory |
 | `gui/container/shared/player_inventory.svg` | `0 0 176 91` | Reusable three-row player storage grid and hotbar for workstation screens |
 | `gui/container/{crafter,crafting_table}/workstation.svg` | `0 0 176 76` | Separate 3 × 3 crafting faces and result wells over the shared player inventory |
 | `gui/container/crafter/disabled_slot.svg` | `0 0 18 18` | Dark face for each disabled Crafter input slot |
@@ -63,7 +64,7 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/screen/advancements/widget/{task,goal,challenge}_{obtained,unobtained}.svg` | `0 0 26 26` | Graph and hover-card item frames; Minecraft draws the items above them |
 | `gui/screen/advancements/widget/{card,bar_obtained,bar_unobtained}.svg` | `0 0 200 26` in the bundled SVGs | Dynamic hover-card and progress-bar templates; fixed insets and corner radii |
 
-Open [the panel generator](../tools/panel.html) from your checkout to preview a frame with adjacent borders and a bottom-only ledge, copy an SVG `<g>`, or download a complete SVG. The chest presets generate just the outer frame. Keep the slot artwork above it: the 18-unit cell grid starts at `(7, 17)` and the 16-unit item area starts at `(8, 18)`. For three/six rows, the inventory grid starts at `y=84/138` and the hotbar at `y=142/196`, each one unit above its vanilla item origin. Frame margins do not move the grids.
+Open [the panel generator](../tools/panel.html) from your checkout to preview a frame with adjacent borders and a bottom-only ledge, copy an SVG `<g>`, or download a complete SVG. The chest presets generate just the upper outer frame. Keep the slot artwork above it: the 18-unit cell grid starts at `(7, 17)` and the 16-unit item area starts at `(8, 18)`. The shared player inventory is anchored separately to the vanilla storage item, at `y=85` or `139` for three or six rows respectively. Frame margins do not move the grids.
 
 The [slot-grid generator](../tools/slots.html) exports the survival inventory and three- and six-row chest layouts, or a custom grid, using the six-row chest SVG as the style reference. It exports the slot wells alone, with no background frame. Its optional item guides mark Minecraft’s 16 × 16 item areas but are not exported. The Survival Inventory panel uses the same slot layout as the preset.
 
@@ -75,7 +76,7 @@ Run `node tools/boss-bars.cjs` to regenerate the boss-bar SVGs. The track uses a
 
 For new grid-backed workstation panels, use the generator’s three-GUI-unit default from the slot rims to the flat face edge. The borders and bottom ledge are added outside that margin; reserve title space separately.
 
-`node tools/workstations.cjs` generates the workstation panels and their shared player inventory panel. The shared artboard is 176 × 91: the first storage item is at `(8, 8)` and the first hotbar item is at `(8, 66)`, with normal 18-unit spacing. `ContainerArt.drawPlayerInventory` takes the menu’s first storage slot and aligns the artboard to it. The artboard lands at `(0, 76)` in 176 × 166 workstations and `(28, 129)` in the 230 × 219 beacon. It contains no “Inventory” text; the vanilla inventory label is suppressed in these screens, and the beacon already omits it. Chests still use their integrated panels.
+`node tools/workstations.cjs` generates the workstation panels and their shared player inventory panel. The shared artboard is 176 × 91: the first storage item is at `(8, 8)` and the first hotbar item is at `(8, 66)`, with normal 18-unit spacing. `ContainerArt.drawPlayerInventory` takes the menu’s first storage slot and aligns the artboard to it. The artboard lands at `(0, 76)` in 176 × 166 workstations and `(28, 129)` in the 230 × 219 beacon. It contains no “Inventory” text; the vanilla inventory label is suppressed in these screens, and the beacon already omits it. Three- and six-row chests also use this shared panel, anchored at `(0, 77)` or `(0, 131)`.
 
 The anvil’s hammer, plus, and arrow and the beacon’s pyramid marks use the Tabler font. The anvil keeps its title, edit box behavior, cost, and invalid-result logic; a standalone red Tabler X replaces the invalid-result sprite. The beacon workstation draws in front of the shared inventory frame. It uses four SVG button faces and Tabler check and X icons for confirm and cancel. It keeps its power/payment controls, effect icons, and accepted-item previews. No hook changes slots, input, or menu rules.
 
@@ -103,6 +104,14 @@ Use `TablerGlyph.drawCentered` and select a `TablerGlyph.Size` by role. These si
 ### Game Mode Switcher
 
 `node tools/gamemode-switcher.cjs` generates the translucent panel, inset divider below the title, and both slot states. The selected face replaces the normal face beneath the item icon. Minecraft still draws the mode names, key hint, and all four item icons, and handles keyboard cycling, mouse selection, and permission checks.
+
+### Chests and Shulker Boxes
+
+Three- and six-row chests use the same upper layout as Shulker Boxes, sized to fit their own grids, with an independent neutral player inventory below. Chest art bakes in the neutral palette, so resource-pack overrides use their authored colors. The vanilla chest title, items, and CozyUI Modern slot highlight are unchanged.
+
+`node tools/workstations.cjs` generates one grayscale upper panel for undyed boxes and all dye variants. The vanilla menu-open packet has no block position or dye. CozyUI Modern associates a normal, locally predicted box interaction with the immediately opened screen, discards unused predictions on acknowledgment, and uses neutral art for opens without a known color. The player inventory never takes the dye tint. Titles and all menu behavior are still Minecraft’s.
+
+CozyUI+ uses OptiFine-format Custom GUI rules under `assets/minecraft/optifine/gui/container/`, which its `INFO.txt` documents as supported by OptiGUI. The rules select PNGs for individual Shulker dyes, Ender Chests, Dispensers, and Droppers, plus a generic chest rule. CozyUI Modern’s Shulker hook does not load those rules or depend on OptiGUI.
 
 ### Survival and Horse Inventory
 

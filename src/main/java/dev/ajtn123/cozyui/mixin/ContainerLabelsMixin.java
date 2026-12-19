@@ -2,6 +2,7 @@
 package dev.ajtn123.cozyui.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import dev.ajtn123.cozyui.ChestPanel;
 import dev.ajtn123.cozyui.svg.InventoryArt;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -19,6 +20,7 @@ import net.minecraft.client.gui.screens.inventory.GrindstoneScreen;
 import net.minecraft.client.gui.screens.inventory.HopperScreen;
 import net.minecraft.client.gui.screens.inventory.HorseInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.LoomScreen;
+import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
 import net.minecraft.client.gui.screens.inventory.SmithingScreen;
 import net.minecraft.client.gui.screens.inventory.SmokerScreen;
 import net.minecraft.client.gui.screens.inventory.StonecutterScreen;
@@ -30,11 +32,16 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class ContainerLabelsMixin {
     @WrapWithCondition(method = "extractLabels", at = @At(value = "INVOKE", ordinal = 0, target =
             "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V"))
-    private boolean cozyui$hopperTitle(GuiGraphicsExtractor graphics, Font font, Component text,
-                                       int x, int y, int color, boolean shadow) {
+    private boolean cozyui$title(GuiGraphicsExtractor graphics, Font font, Component text,
+                                 int x, int y, int color, boolean shadow) {
         Object screen = this;
-        if (!(screen instanceof HopperScreen hopper) || hopper.getImageWidth() != 176 || hopper.getImageHeight() != 133) return true;
-        graphics.text(font, text, 88 - font.width(text) / 2, y, color, shadow);
+        if (screen instanceof HopperScreen hopper && hopper.getImageWidth() == 176 && hopper.getImageHeight() == 133) {
+            graphics.text(font, text, 88 - font.width(text) / 2, y, color, shadow);
+        } else if (screen instanceof ShulkerBoxScreen shulker && shulker.getImageWidth() == 176 && shulker.getImageHeight() == 167) {
+            graphics.text(font, text, x, y, 0xff111014, shadow);
+        } else {
+            return true;
+        }
         return false;
     }
 
@@ -49,7 +56,8 @@ abstract class ContainerLabelsMixin {
                 || screen instanceof CraftingScreen || screen instanceof CrafterScreen || screen instanceof CartographyTableScreen
                 || screen instanceof DispenserScreen || screen instanceof EnchantmentScreen
                 || screen instanceof GrindstoneScreen || screen instanceof HopperScreen || screen instanceof LoomScreen
-                || screen instanceof SmithingScreen || screen instanceof StonecutterScreen
-                || (screen instanceof HorseInventoryScreen horse && InventoryArt.supportsHorse(horse)));
+                || screen instanceof SmithingScreen || screen instanceof StonecutterScreen || screen instanceof ShulkerBoxScreen
+                || (screen instanceof HorseInventoryScreen horse && InventoryArt.supportsHorse(horse))
+                || ChestPanel.art(screen) != null);
     }
 }
