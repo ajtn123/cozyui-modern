@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package dev.ajtn123.cozyui.svg;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import java.awt.Color;
 import java.awt.RenderingHints;
 import java.awt.Shape;
@@ -9,7 +8,6 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
-import net.minecraft.util.ARGB;
 
 /** Rasterizes static vector art once for a renderer that requires a texture with fixed atlas UVs. */
 final class SvgAtlas {
@@ -17,12 +15,14 @@ final class SvgAtlas {
 
     private SvgAtlas() {}
 
-    static void write(Svg svg, NativeImage image, int rasterScale) {
-        int width = image.getWidth(), height = image.getHeight();
-        if (svg.x() != 0 || svg.y() != 0 || svg.width() * rasterScale != width || svg.height() * rasterScale != height
+    record Raster(int width, int height, int[] argb) {}
+
+    static Raster rasterize(Svg svg, int viewWidth, int viewHeight, int rasterScale) {
+        if (svg.x() != 0 || svg.y() != 0 || svg.width() != viewWidth || svg.height() != viewHeight
                 || svg.animation() != null || svg.translation() != null || svg.shapes().isEmpty()) {
             throw SvgParser.invalid("An atlas needs its exact viewBox and static shapes");
         }
+        int width = viewWidth * rasterScale, height = viewHeight * rasterScale;
         // Supersample the completed image, so adjacent bevel bands share edges without alpha seams.
         var buffer = new BufferedImage(width * SAMPLES, height * SAMPLES, BufferedImage.TYPE_INT_ARGB);
         var graphics = buffer.createGraphics();
@@ -42,11 +42,13 @@ final class SvgAtlas {
             graphics.dispose();
         }
         int[] pixels = ((DataBufferInt) buffer.getRaster().getDataBuffer()).getData();
+        int[] argb = new int[width * height];
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                image.setPixel(x, y, average(pixels, width * SAMPLES, x * SAMPLES, y * SAMPLES));
+                argb[y * width + x] = average(pixels, width * SAMPLES, x * SAMPLES, y * SAMPLES);
             }
         }
+        return new Raster(width, height, argb);
     }
 
     private static Shape geometry(Svg.Shape source) {
@@ -73,15 +75,16 @@ final class SvgAtlas {
         for (int j = 0; j < SAMPLES; j++) {
             for (int i = 0; i < SAMPLES; i++) {
                 int color = pixels[(y + j) * stride + x + i];
-                int a = ARGB.alpha(color);
+                int a = color >>> 24;
                 alpha += a;
-                red += ARGB.red(color) * a;
-                green += ARGB.green(color) * a;
-                blue += ARGB.blue(color) * a;
+                red += (color >>> 16 & 255) * a;
+                green += (color >>> 8 & 255) * a;
+                blue += (color & 255) * a;
             }
         }
         int count = SAMPLES * SAMPLES;
-        return alpha == 0 ? 0 : ARGB.color((alpha + count / 2) / count,
-                (red + alpha / 2) / alpha, (green + alpha / 2) / alpha, (blue + alpha / 2) / alpha);
+        if (alpha == 0) return 0;
+        return ((alpha + count / 2) / count) << 24 | ((red + alpha / 2) / alpha) << 16
+                | ((green + alpha / 2) / alpha) << 8 | (blue + alpha / 2) / alpha;
     }
 }

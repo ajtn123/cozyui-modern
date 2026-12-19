@@ -15,8 +15,9 @@ final class SvgTest {
         testFillAnimation();
         testTranslationAnimation();
         testMesh();
+        testAtlas();
         testRejectedInput();
-        System.out.println("SVG parser, preprocessing, animation and tessellation checks passed");
+        System.out.println("SVG parser, preprocessing, animation, tessellation and atlas checks passed");
     }
 
     private static void testPrimitives() throws Exception {
@@ -203,6 +204,23 @@ final class SvgTest {
         var curve = (Svg.Path) parse("<path d='M 0 8 Q 4 0 8 8 Z'/>", false).shapes().getFirst();
         int small = SvgMesh.build(curve, 0, 0, 1).opaqueVertices();
         need(SvgMesh.build(curve, 0, 0, 4).opaqueVertices() > small, "curve adapts to GUI scale");
+    }
+
+    private static void testAtlas() throws Exception {
+        var source = parse("""
+                <rect x="1.125" y="1" width="2" height="2" fill="#ff0000" fill-opacity="0.5"/>
+                <path fill="#0033cc" d="M 4 8 Q 6 4 8 8 Z"/>
+                """, false);
+        var frame = SvgAtlas.rasterize(source, 10, 10, 4);
+        need(frame.width() == 40 && frame.height() == 40, "atlas resolution is independent of the viewBox");
+        need(frame.argb()[6 * 40 + 3] == 0, "transparent margin");
+        need(frame.argb()[6 * 40 + 4] == 0x40ff0000, "AA scales alpha without darkening straight RGB");
+        need(frame.argb()[6 * 40 + 6] == 0x80ff0000, "rail keeps its authored alpha");
+        need(frame.argb()[30 * 40 + 24] == 0xff0033cc, "quadratic corner is filled");
+        need(frame.argb()[20 * 40 + 24] == 0, "quadratic corner stays hollow outside its path");
+        reject(() -> SvgAtlas.rasterize(source, 9, 10, 4), "atlas with a mismatched viewBox");
+        reject(() -> SvgAtlas.rasterize(parse("<rect x='9' width='2' height='2'/>", false), 10, 10, 4), "out-of-bounds atlas shape");
+        reject(() -> SvgAtlas.rasterize(parse("<circle cx='4' cy='4' r='2'/>", false), 10, 10, 4), "unsupported atlas primitive");
     }
 
     private static void testRejectedInput() throws Exception {

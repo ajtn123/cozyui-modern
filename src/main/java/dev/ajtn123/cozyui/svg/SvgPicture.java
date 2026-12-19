@@ -3,7 +3,6 @@ package dev.ajtn123.cozyui.svg;
 
 import static dev.ajtn123.cozyui.svg.Svg.*;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import icyllis.modernui.graphics.BlendMode;
 import icyllis.modernui.graphics.Canvas;
 import icyllis.modernui.graphics.Paint;
@@ -44,10 +43,6 @@ public final class SvgPicture {
             }
         }
         return new SvgPicture(svg, true, animationStart);
-    }
-
-    void writeAtlas(NativeImage image, int rasterScale) {
-        SvgAtlas.write(svg, image, rasterScale);
     }
 
     public synchronized Prepared prepare(int width, int height, int guiScale) {

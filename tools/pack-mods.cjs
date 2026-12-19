@@ -21,7 +21,7 @@ for (const [theme, face] of [['dark', '#2c2737'], ['waila', '#373840'], ['create
     write(`jade/${theme}`, svg(100, 100, `  <rect width="100" height="100" rx="4" fill="${face}"/>`));
 }
 
-// JEI keeps its native dark recipe titles; use a light face for recipe panels.
+// Light recipe panels contrast with the darker item-list surfaces.
 write('jei/recipe_panel', panel.generate({width: 64, height: 64, margin: 0, radius: 5, border: .85, ledge: 1.5,
     outline: '#3b3643', rimColor: '#f3edf6', ledgeColor: '#938b9e', color: '#d5cedb'}).svg);
 write('jei/list_panel', panel.generate({width: 64, height: 64, margin: 0, radius: 4, border: .75, ledge: 0,
@@ -49,7 +49,7 @@ write('jei/tab_unselected', topTab('#c6bbd0', '#aaa0b4'));
 // Xaero's dedicated frame atlas: four-texel rails and matching corners for the square map,
 // plus radial profiles for the round map. Xaero still builds/samples the actual frame mesh.
 const frame = [];
-const framePaint = ([color, opacity]) => `fill="${color}"${opacity < 1 ? ` fill-opacity="${opacity}"` : ''}`;
+const framePaint = ([color, opacity = 1]) => `fill="${color}"${opacity < 1 ? ` fill-opacity="${opacity}"` : ''}`;
 const frameRect = (x, y, w, h, paint) => {
     if (paint) frame.push(`  <rect x="${x}" y="${y}" width="${w}" height="${h}" ${framePaint(paint)}/>`);
 };
