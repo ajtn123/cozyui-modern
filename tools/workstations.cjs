@@ -61,3 +61,18 @@ for (const [state, color, outline, rimColor, ledgeColor] of [
     write(`beacon/button_${state}`, 22, 22, face(0, 0, {width: 22, height: 22, radius: 5.5,
         border: 0.9, ledge: 1.75, color, outline, rimColor, ledgeColor}));
 }
+
+// Generate an independent 1×1 grid at each of the vanilla item origins.
+const furnaceWells = [[56, 17], [56, 53], [116, 35]].map(([x, y]) =>
+    slots.layout('custom', {width: 176, height: 76, x, y, columns: 1, rows: 1, pitch: 18}));
+for (const [kind, color, rim, well, wellRim] of [
+    ['furnace', '#b2b4b7', '#d6d7d9', '#656970', '#d7d9db'],
+    ['blast_furnace', '#a8b3be', '#c9d4dc', '#424e5b', '#c7d0d9'],
+    ['smoker', '#b9ac93', '#d9cdb4', '#584b3d', '#d7c8a9'],
+]) {
+    const wells = furnaceWells.map(layout => slots.generate(layout, {
+        rim: wellRim, fill: well, alternate: well, divider: well, checkerboard: false, rimWidth: 1,
+    }).group);
+    write(`${kind}/workstation`, 176, 76,
+        face(1, 0, {width: 174, height: 76, radius: 7, color, rimColor: rim, outline: '#191a1c'}), ...wells);
+}

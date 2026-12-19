@@ -12,6 +12,9 @@ import net.minecraft.resources.Identifier;
 /** Fixed-layout slots with an active vanilla draw hook. Reserved paths do not belong here until wired. */
 public enum UiArt {
     PLAYER_INVENTORY("gui/container/shared/player_inventory", 176, 90),
+    FURNACE_WORKSTATION("gui/container/furnace/workstation", 176, 76),
+    BLAST_FURNACE_WORKSTATION("gui/container/blast_furnace/workstation", 176, 76),
+    SMOKER_WORKSTATION("gui/container/smoker/workstation", 176, 76),
     ANVIL_WORKSTATION("gui/container/anvil/workstation", 176, 76),
     ANVIL_NAME("gui/container/anvil/name", 110, 16), ANVIL_NAME_DISABLED("gui/container/anvil/name_disabled", 110, 16),
     BEACON_WORKSTATION("gui/container/beacon/workstation", 230, 132),
@@ -33,6 +36,8 @@ public enum UiArt {
     CHECKBOX_NORMAL("gui/widget/checkbox/normal", 17, 17),
     CHECKBOX_HIGHLIGHTED("gui/widget/checkbox/highlighted", 17, 17),
     CHECKBOX_SELECTED("gui/widget/checkbox/selected", 17, 17),
+    RECIPE_BOOK_BUTTON("gui/widget/recipe_book/normal", 20, 18),
+    RECIPE_BOOK_BUTTON_HIGHLIGHTED("gui/widget/recipe_book/highlighted", 20, 18),
     ACCESSIBILITY_NORMAL("gui/widget/accessibility/normal", 20, 20),
     ACCESSIBILITY_HIGHLIGHTED("gui/widget/accessibility/highlighted", 20, 20),
     ADVANCEMENTS_FRAME("gui/screen/advancements/frame", 252, 140),
@@ -152,8 +157,8 @@ public enum UiArt {
         return draw(graphics, x, y, clipWidth, -1);
     }
 
-    void drawTinted(GuiGraphicsExtractor graphics, int x, int y, int tint) {
-        draw(graphics, x, y, width, tint);
+    boolean drawTinted(GuiGraphicsExtractor graphics, int x, int y, int tint) {
+        return draw(graphics, x, y, width, tint);
     }
 
     private boolean draw(GuiGraphicsExtractor graphics, int x, int y, int clipWidth, int tint) {

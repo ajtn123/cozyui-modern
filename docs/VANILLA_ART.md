@@ -10,7 +10,8 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | --- | --- | --- |
 | `gui/container/chest/three_rows.svg` | `0 0 176 168` | Three-row chest, barrel, or Ender chest panel beneath the labels and items |
 | `gui/container/chest/six_rows.svg` | `0 0 176 222` | Six-row chest panel beneath the labels and items |
-| `gui/container/shared/player_inventory.svg` | `0 0 176 90` | Reusable three-row player storage grid and hotbar, used by the anvil and beacon |
+| `gui/container/shared/player_inventory.svg` | `0 0 176 90` | Reusable three-row player storage grid and hotbar, used by the anvil, beacon, and all three furnaces |
+| `gui/container/{furnace,blast_furnace,smoker}/workstation.svg` | `0 0 176 76` | Upper panels for all three vanilla cooking screens, above the shared player inventory |
 | `gui/container/anvil/workstation.svg` | `0 0 176 76` | Anvil panel above the shared player inventory |
 | `gui/container/anvil/{name,name_disabled}.svg` | `0 0 110 16` | Anvil rename field face; text and editing remain vanilla |
 | `gui/container/beacon/workstation.svg` | `0 0 230 132` | Beacon power panels and payment area above the shared player inventory |
@@ -24,6 +25,7 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `hud/boss_bar/notches_{6,10,12,20}.svg` | `0 0 182 5` | Dividers drawn once over the track and fill for the corresponding segmented styles |
 | `hud/chat/modified_tag.svg` | `0 0 9 9` | Badge behind the question mark for a modified chat message |
 | `gui/widget/checkbox/{normal,highlighted,selected}.svg` | `0 0 17 17` | Flat checkbox faces; focused states share the highlighted face |
+| `gui/widget/recipe_book/{normal,highlighted}.svg` | `0 0 20 18` | Shared recipe-book toggle face, highlighted on hover or focus |
 | `gui/widget/accessibility/{normal,highlighted}.svg` | `0 0 20 20` | Enabled icon-only accessibility button face, selected by hover or keyboard focus |
 | `gui/screen/advancements/frame.svg` | `0 0 252 140` | Solid window panel and bezel beneath the vanilla graph |
 | `gui/screen/advancements/tab_{above,below}[_selected].svg` | `0 0 28 32` | Top and bottom tab backgrounds |
@@ -41,9 +43,13 @@ Run `node tools/boss-bars.cjs` to regenerate the boss-bar SVGs. The track uses a
 
 ### Shared inventory, anvil, and beacon
 
-`node tools/workstations.cjs` generates both workstation panels and their shared player inventory panel. The shared artboard is 176 × 90: the first storage item is at `(8, 8)` and the first hotbar item is at `(8, 66)`, with normal 18-unit spacing. `ContainerArt.drawPlayerInventory` takes the menu’s first storage slot and aligns the artboard to it. The panel lands at `(0, 76)` in the 176 × 166 anvil and `(28, 129)` in the 230 × 219 beacon. It contains no “Inventory” text; the anvil’s vanilla inventory label is suppressed, and the beacon already omits it. Chests still use their integrated panels.
+`node tools/workstations.cjs` generates the workstation panels and their shared player inventory panel. The shared artboard is 176 × 90: the first storage item is at `(8, 8)` and the first hotbar item is at `(8, 66)`, with normal 18-unit spacing. `ContainerArt.drawPlayerInventory` takes the menu’s first storage slot and aligns the artboard to it. The panel lands at `(0, 76)` in the 176 × 166 anvil and furnaces and `(28, 129)` in the 230 × 219 beacon. It contains no “Inventory” text; the vanilla inventory label is suppressed in the anvil and furnaces, and the beacon already omits it. Chests still use their integrated panels.
 
 The anvil’s hammer, plus, and arrow and the beacon’s pyramid marks use the Tabler font. The anvil keeps its title, edit box behavior, cost, and invalid-result logic; a standalone red Tabler X replaces the invalid-result sprite. The beacon uses four SVG button faces and Tabler check and X icons for confirm and cancel. It keeps its power/payment controls, effect icons, and accepted-item previews. No hook changes slots, input, or menu rules.
+
+### Furnace, blast furnace, and smoker
+
+All three vanilla cooking screens share a layout and use separate neutral gray, blue-gray, and warm-toned SVG panels. Each has one outer frame and three individual 1 × 1 slot wells with a one-unit rim, no nested panels, and no connecting bar. The Tabler flame brightens from the bottom as fuel remains and the arrow brightens from the left as cooking progresses. The hook uses Minecraft’s existing sprite clip rectangles; neither glyph slides or scales during progress. The recipe-book toggle keeps its vanilla position and behavior; slot items and the screen title remain vanilla.
 
 ## Reserved space for the rest of vanilla
 
@@ -68,6 +74,10 @@ If an artwork needs an SVG feature that the README doesn't list, flag it for rev
 ### Chat report checkmark
 
 The report picker draws Tabler’s `check` (`U+EA5E`) in green with no background, centered in the native 9 × 8 slot. This replaces the `icon/checkmark` draw in the **Select Chat Messages** screen without changing which messages can be selected, how they are toggled, or how reports are built.
+
+### Recipe-book toggle
+
+`node tools/recipe-book-button.cjs` generates the two 20 × 18 faces. The active vanilla toggle draws a Tabler `book` (`U+EA39`) with a text shadow. The same art is used by furnaces, crafting tables, and the survival inventory. The hook matches only the recipe-book toggle sprites and size; it does not change the sidebar, screen layout, button hitbox, or recipe-book state.
 
 ### Checkbox
 

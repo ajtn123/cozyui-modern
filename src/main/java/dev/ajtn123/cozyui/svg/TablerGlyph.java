@@ -19,6 +19,8 @@ public final class TablerGlyph {
     static final TablerGlyph PLUS = new TablerGlyph("\ueb0b");
     static final TablerGlyph ARROW_RIGHT = new TablerGlyph("\uea1f");
     static final TablerGlyph PYRAMID = new TablerGlyph("\ueec5");
+    static final TablerGlyph FLAME = new TablerGlyph("\uec2c");
+    static final TablerGlyph BOOK = new TablerGlyph("\uea39");
 
     private final Component text;
 

@@ -57,6 +57,7 @@
     <legend>Style</legend>
     <div class="fields">
       <label>Well rim <input name="rim" type="color" value="#e1e2e4"></label>
+      <label>Rim width <input name="rimWidth" type="number" min="0" max="1" step="0.25" value="1" required></label>
       <label>Slot fill <input name="fill" type="color" value="#808185"></label>
       <label><input name="checkerboard" type="checkbox" checked> Alternate cells</label>
       <label>Alternate fill <input name="alternate" type="color" value="#919296"></label>
@@ -100,14 +101,14 @@
     fields.namedItem('alternate').disabled = !fields.namedItem('checkerboard').checked;
     hint.textContent = preset === 'inventory'
       ? 'Includes storage, hotbar, armor, offhand, and crafting slots. The survival inventory has no SVG draw hook yet.'
-      : preset === 'playerStorage' ? 'Shared 27-slot storage and 9-slot hotbar used in the anvil and beacon. Slot wells only.'
+      : preset === 'playerStorage' ? 'Shared 27-slot storage and 9-slot hotbar used in the anvil, beacon, and furnaces. Slot wells only.'
       : preset === 'custom' ? 'The first item coordinates refer to the top-left of the item area, not the cell border.'
         : 'Includes chest storage, player storage, and the player hotbar. The game still draws items and labels.';
     try {
       if (!controls.checkValidity()) throw new Error('Enter valid whole numbers for the layout.');
       const options = Object.fromEntries(new FormData(controls));
       const style = {rim: options.rim, fill: options.fill, alternate: fields.namedItem('alternate').value,
-        divider: options.divider, checkerboard: fields.namedItem('checkerboard').checked};
+        divider: options.divider, checkerboard: fields.namedItem('checkerboard').checked, rimWidth: Number(options.rimWidth)};
       if (preset === 'custom') {
         for (const key of ['width', 'height', 'x', 'y', 'columns', 'rows', 'pitch']) options[key] = Number(options[key]);
       }

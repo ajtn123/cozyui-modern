@@ -62,11 +62,12 @@ const SlotArt = (() => {
         return `<path d="${data.filter(Boolean).join(' ')}" fill="${fill}"/>`;
     }
 
-    function generate({width, height, wells, slots}, {rim, fill, alternate, divider, checkerboard}) {
+    function generate({width, height, wells, slots}, {rim, fill, alternate, divider, checkerboard, rimWidth = 1}) {
         if (!isInt(width, 1, 16384) || !isInt(height, 1, 16384)) {
             throw new Error('Use an artboard width and height between 1 and 16384 GUI units.');
         }
         if (![rim, fill, alternate, divider].every(isColor)) throw new Error('Use #RRGGBB colors.');
+        if (!Number.isFinite(rimWidth) || rimWidth < 0 || rimWidth > 1) throw new Error('Use a rim width from 0 to 1 GUI unit.');
         const inset = (CELL_SIZE - ITEM_SIZE) / 2;
         for (const {x, y} of slots) {
             if (x < inset || y < inset || x + ITEM_SIZE + inset > width || y + ITEM_SIZE + inset > height) {
@@ -100,7 +101,7 @@ const SlotArt = (() => {
 
         function color(row, col) { return checkerboard && (row + col) % 2 ? alternate : fill; }
         function drawRim(left, top, w, h, requested) {
-            const edge = Math.min(requested, left, top, width - left - w, height - top - h);
+            const edge = Math.min(rimWidth, requested, left, top, width - left - w, height - top - h);
             if (edge > 0) layers.push(rect(left - edge, top - edge, w + 2 * edge, h + 2 * edge, rim, 3 + edge));
         }
         const body = layers.map(layer => layer.split('\n').map(line => `  ${line}`).join('\n')).join('\n');
