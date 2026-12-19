@@ -14,13 +14,28 @@ import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.client.gui.screens.inventory.DispenserScreen;
 import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
 import net.minecraft.client.gui.screens.inventory.FurnaceScreen;
+import net.minecraft.client.gui.screens.inventory.GrindstoneScreen;
+import net.minecraft.client.gui.screens.inventory.HopperScreen;
+import net.minecraft.client.gui.screens.inventory.LoomScreen;
+import net.minecraft.client.gui.screens.inventory.SmithingScreen;
 import net.minecraft.client.gui.screens.inventory.SmokerScreen;
+import net.minecraft.client.gui.screens.inventory.StonecutterScreen;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(AbstractContainerScreen.class)
 abstract class ContainerLabelsMixin {
+    @WrapWithCondition(method = "extractLabels", at = @At(value = "INVOKE", ordinal = 0, target =
+            "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V"))
+    private boolean cozyui$hopperTitle(GuiGraphicsExtractor graphics, Font font, Component text,
+                                       int x, int y, int color, boolean shadow) {
+        Object screen = this;
+        if (!(screen instanceof HopperScreen hopper) || hopper.getImageWidth() != 176 || hopper.getImageHeight() != 133) return true;
+        graphics.text(font, text, 88 - font.width(text) / 2, y, color, shadow);
+        return false;
+    }
+
     @WrapWithCondition(method = "extractLabels", at = @At(value = "INVOKE", ordinal = 1, target =
             "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V"))
     private boolean cozyui$inventoryLabel(GuiGraphicsExtractor graphics, Font font, Component text,
@@ -30,6 +45,8 @@ abstract class ContainerLabelsMixin {
         return !(screen instanceof AnvilScreen || screen instanceof FurnaceScreen
                 || screen instanceof BlastFurnaceScreen || screen instanceof SmokerScreen || screen instanceof BrewingStandScreen
                 || screen instanceof CraftingScreen || screen instanceof CrafterScreen || screen instanceof CartographyTableScreen
-                || screen instanceof DispenserScreen || screen instanceof EnchantmentScreen);
+                || screen instanceof DispenserScreen || screen instanceof EnchantmentScreen
+                || screen instanceof GrindstoneScreen || screen instanceof HopperScreen || screen instanceof LoomScreen
+                || screen instanceof SmithingScreen || screen instanceof StonecutterScreen);
     }
 }

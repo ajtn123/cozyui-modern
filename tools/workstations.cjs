@@ -158,6 +158,91 @@ for (const [state, color, rimColor, ledgeColor] of [
             color, rimColor, ledgeColor, outline: '#201b24'}));
 }
 
+const hopperLayout = slots.layout('custom', {width: 176, height: 133, x: 44, y: 20, columns: 5, rows: 1, pitch: 18});
+const hopperFace = standardGridFace(hopperLayout, {header: 10, color: '#8d929d', rimColor: '#b8bec8',
+    outline: '#202129', ledgeColor: '#5e636e'});
+const hopperGrid = slots.generate(hopperLayout, {rim: '#c0c5cf', fill: '#3e424e', alternate: '#4d515c',
+    divider: '#5a5e69', checkerboard: true});
+write('hopper/workstation', hopperLayout.width, hopperFace.bottom, hopperFace.group, hopperGrid.group);
+
+const smallWell = (height, x, y, style) => slots.generate(slots.layout('custom', {
+    width: 176, height, x, y, columns: 1, rows: 1, pitch: 18,
+}), style).group;
+const grindstoneHeight = 76;
+const grindstoneStyle = {rim: '#c5d7d5', fill: '#637775', alternate: '#637775', divider: '#637775', checkerboard: false};
+write('grindstone/workstation', 176, grindstoneHeight,
+    face(1, 0, {width: 174, height: grindstoneHeight, radius: 7, color: '#a2b5b4', rimColor: '#c7d8d7',
+        outline: '#1b2728', ledgeColor: '#657776'}),
+    smallWell(grindstoneHeight, 49, 19, grindstoneStyle), smallWell(grindstoneHeight, 49, 40, grindstoneStyle),
+    rect(124, 29, 26, 26, 5, grindstoneStyle.rim), rect(125, 30, 24, 24, 4, '#546967'));
+
+const loomHeight = 81;
+const loomWood = '#ab9b83', loomRim = '#ddcdb3';
+const loomStyle = {rim: loomRim, fill: '#766753', alternate: '#766753', divider: loomRim, checkerboard: false, rimWidth: 1};
+const loomInputs = slots.generate(slots.layout('custom', {
+    width: 176, height: loomHeight, x: 13, y: 26, columns: 2, rows: 1, pitch: 20,
+}), {...loomStyle, joinSpacedSlots: true});
+write('loom/workstation', 176, loomHeight,
+    face(1, 0, {width: 174, height: loomHeight, radius: 7, color: loomWood, outline: '#261e17',
+        rimColor: loomRim, ledgeColor: '#74614d'}),
+    loomInputs.group, smallWell(loomHeight, 23, 45, loomStyle),
+    rect(57, 10, 77, 62, 5, loomRim), rect(58, 11, 75, 60, 4, '#40362b'),
+    rect(119, 13, 12, 56, 3, '#30271f'),
+    rect(138, 5, 26, 46, 4, loomRim), rect(139, 6, 24, 44, 3, '#544838'),
+    rect(141, 55, 20, 20, 4, loomRim), rect(142, 56, 18, 18, 3, loomStyle.fill));
+for (const [name, color, rimColor] of [
+    ['pattern', '#716451', '#91816b'],
+    ['pattern_highlighted', '#a48b69', '#dfc297'],
+    ['pattern_selected', '#ad792e', '#f2c773'],
+]) {
+    write(`loom/${name}`, 14, 14, face(0.5, 0.5, {width: 13, height: 13, radius: 2.5,
+        border: 0.5, ledge: 0, color, rimColor, outline: '#32291f'}));
+}
+for (const [name, color, rimColor] of [
+    ['scroller', '#9b876d', '#decaac'],
+    ['scroller_disabled', '#5b4e40', '#786653'],
+]) {
+    write(`loom/${name}`, 12, 15, face(0, 0, {width: 12, height: 15, radius: 3,
+        border: 0.75, ledge: 1.5, color, rimColor, outline: '#2a221b'}));
+}
+
+const smithingHeight = 82;
+const smithingRim = '#c9bedb';
+const smithingInputs = slots.generate(slots.layout('custom', {
+    width: 176, height: smithingHeight, x: 8, y: 48, columns: 3, rows: 1, pitch: 18,
+}), {rim: smithingRim, fill: '#605673', alternate: '#6b607e', divider: '#7d718f', checkerboard: true});
+write('smithing/workstation', 176, smithingHeight,
+    face(1, 0, {width: 174, height: smithingHeight, radius: 7, color: '#a69ab7', outline: '#241d2f',
+        rimColor: smithingRim, ledgeColor: '#716480'}),
+    smithingInputs.group, rect(94, 44, 24, 24, 5, smithingRim), rect(95, 45, 22, 22, 4, '#514664'),
+    rect(120, 12, 45, 65, 5, smithingRim), rect(121, 13, 43, 63, 4, '#393046'));
+
+const stonecutterHeight = 80;
+const stonecutterRim = '#c8d5dc';
+const stonecutterStyle = {rim: stonecutterRim, fill: '#586b76', alternate: '#586b76', divider: '#586b76', checkerboard: false};
+write('stonecutter/workstation', 176, stonecutterHeight,
+    face(1, 0, {width: 174, height: stonecutterHeight, radius: 7, color: '#93a7b3', outline: '#202930',
+        rimColor: stonecutterRim, ledgeColor: '#607581'}),
+    smallWell(stonecutterHeight, 20, 33, stonecutterStyle),
+    rect(138, 28, 26, 26, 5, stonecutterRim), rect(139, 29, 24, 24, 4, '#4a5c67'),
+    rect(49, 12, 85, 61, 5, stonecutterRim), rect(50, 13, 83, 59, 4, '#34424b'),
+    rect(119, 15, 12, 56, 3, '#28343c'));
+for (const [name, color, rimColor] of [
+    ['recipe', '#697e8b', '#8da3b0'],
+    ['recipe_highlighted', '#537f96', '#a2cddd'],
+    ['recipe_selected', '#306b86', '#84cbe3'],
+]) {
+    write(`stonecutter/${name}`, 16, 18, face(0.5, 0.5, {width: 15, height: 17, radius: 2.5,
+        border: 0.5, ledge: 0, color, rimColor, outline: '#28343c'}));
+}
+for (const [name, color, rimColor] of [
+    ['scroller', '#859ca9', '#c8d5dc'],
+    ['scroller_disabled', '#46565f', '#657985'],
+]) {
+    write(`stonecutter/${name}`, 12, 15, face(0, 0, {width: 12, height: 15, radius: 3,
+        border: 0.75, ledge: 1.5, color, rimColor, outline: '#25313a'}));
+}
+
 const cartographyStyle = {color: '#a4a9be', rimColor: '#cdd1df', outline: '#202331', ledgeColor: '#6c7287'};
 const cartographyWell = (cx, cy, size, fill) => [
     rect(cx - size / 2, cy - size / 2, size, size, 4, '#ced2e1'),

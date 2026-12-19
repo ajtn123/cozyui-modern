@@ -1,0 +1,18 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/workstations.cjs using the panel and slot-grid generators. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 45">
+  <g transform="translate(37 3)">
+  <rect x="0" y="0" width="102" height="42" rx="7" fill="#202129"/>
+  <rect x="1" y="1" width="100" height="40" rx="6" fill="#5e636e"/>
+  <rect x="1" y="1" width="100" height="38" rx="6" fill="#b8bec8"/>
+  <rect x="2" y="2" width="98" height="36" rx="5" fill="#8d929d"/>
+  </g>
+<g>
+  <rect x="42" y="18" width="92" height="20" rx="4" fill="#c0c5cf"/>
+  <path d="M 46 19 H 61 V 37 H 46 Q 43 37 43 34 V 22 Q 43 19 46 19 Z" fill="#3e424e"/>
+  <rect x="61" y="19" width="18" height="18" fill="#4d515c"/>
+  <rect x="79" y="19" width="18" height="18" fill="#3e424e"/>
+  <rect x="97" y="19" width="18" height="18" fill="#4d515c"/>
+  <path d="M 115 19 H 130 Q 133 19 133 22 V 34 Q 133 37 130 37 H 115 V 19 Z" fill="#3e424e"/>
+</g>
+</svg>

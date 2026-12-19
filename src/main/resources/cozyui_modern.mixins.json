@@ -32,7 +32,11 @@
     "DispenserScreenMixin",
     "EnchantmentScreenMixin",
     "GameModeSwitcherScreenMixin",
-    "GameModeSlotMixin"
+    "GameModeSlotMixin",
+    "GrindstoneScreenMixin",
+    "HopperScreenMixin",
+    "LoomScreenMixin",
+    "StonecutterScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

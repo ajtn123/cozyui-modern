@@ -15,6 +15,15 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/crafter/disabled_slot.svg` | `0 0 18 18` | Dark face for each disabled Crafter input slot |
 | `gui/container/cartography_table/workstation.svg` | `0 0 176 76` | Standard-size upper face with its own outline above the shared inventory |
 | `gui/container/dispenser/workstation.svg` | `0 0 176 78` | Centered 3 × 3 upper panel shared by the Dispenser and Dropper |
+| `gui/container/grindstone/workstation.svg` | `0 0 176 76` | Two input wells and a result well above the shared inventory |
+| `gui/container/hopper/workstation.svg` | `0 0 176 45` | Compact centered five-slot grid and title space |
+| `gui/container/loom/workstation.svg` | `0 0 176 81` | Input wells, pattern grid and track, banner preview, and result well |
+| `gui/container/loom/pattern{,_highlighted,_selected}.svg` | `0 0 14 14` | Pattern button faces beneath vanilla previews |
+| `gui/container/loom/scroller{,_disabled}.svg` | `0 0 12 15` | Scroll thumb in active and inactive states |
+| `gui/container/smithing/workstation.svg` | `0 0 176 82` | Template/base/addition row, result well, and armor-stand recess |
+| `gui/container/stonecutter/workstation.svg` | `0 0 176 80` | Input and output wells with a recessed recipe grid and scroll track |
+| `gui/container/stonecutter/recipe{,_highlighted,_selected}.svg` | `0 0 16 18` | Recipe button faces beneath vanilla item previews |
+| `gui/container/stonecutter/scroller{,_disabled}.svg` | `0 0 12 15` | Active and inactive thumbs at the vanilla scroll position |
 | `gui/container/enchanting_table/workstation.svg` | `0 0 176 78` | Flat upper face with joined input wells and separate choice buttons |
 | `gui/container/enchanting_table/choice_{normal,disabled,highlighted}.svg` | `0 0 108 19` | Enchantment choice faces; the native hitboxes and tier icons are unchanged |
 | `gui/container/gamemode_switcher/panel.svg` | `0 0 125 75` | Translucent debug game mode switcher frame with an inset divider |
@@ -76,6 +85,14 @@ Use `TablerGlyph.drawCentered` and select a `TablerGlyph.Size` by role. These si
 | `LARGE` | 12 | Accessibility, recipe book, Beacon buttons and tiers, furnace flame |
 | `PROGRESS` | 16 | Brewing and furnace progress arrows |
 | `DISPLAY` | 24 | Anvil hammer |
+
+### Grindstone, Hopper, and Loom
+
+`node tools/workstations.cjs` generates all three panels. The Grindstone uses the shared Tabler arrow and red X at the same center; the X appears only when vanilla signals an invalid result. The Hopper retains its menu title, centered over the compact five-slot grid with three units of flat face around the grid plus separate title space. The Loom joins the banner and dye wells, with a separate pattern-item well and one-unit rims on all three, and gives the pattern grid, scrollbar, and live banner preview their own recesses. It keeps all native item and banner previews, scroll and click targets, and tooltips. The layer-limit error uses the same Tabler X as the Grindstone. All three reuse the label-free shared player inventory without moving slots.
+
+### Smithing Table and Stonecutter
+
+`node tools/workstations.cjs` generates these panels. The Smithing Table joins the three input slots in one well and uses the shared Tabler hammer, arrow and error X. The animated empty-slot hints, armor-stand preview, and onboarding tooltips still use Minecraft’s positioning and state. The Stonecutter has a recessed picker with normal, highlighted and selected recipe faces and two scroll-thumb states. Minecraft still renders each recipe item, tracks hover and selection, and handles scrolling, crafting and transfers. Both use the label-free shared player inventory.
 
 ### Game Mode Switcher
 

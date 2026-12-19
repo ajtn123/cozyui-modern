@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/workstations.cjs using the panel and slot-grid generators. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
+  <g transform="translate(0.5 0.5)">
+  <rect x="0" y="0" width="13" height="13" rx="2.5" fill="#32291f"/>
+  <rect x="0.5" y="0.5" width="12" height="12" rx="2" fill="#dfc297"/>
+  <rect x="1" y="1" width="11" height="11" rx="1.5" fill="#a48b69"/>
+  </g>
+</svg>

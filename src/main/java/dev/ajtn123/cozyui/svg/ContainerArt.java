@@ -6,6 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.BeaconMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.SmithingMenu;
 
 public final class ContainerArt {
     private static final String[] BEACON_TIERS = {"1", "2", "3", "4"};
@@ -27,6 +28,14 @@ public final class ContainerArt {
             }
         }
         drawPlayerInventory(graphics, x, y, menu.getSlot(3));
+    }
+
+    public static void drawSmithing(GuiGraphicsExtractor graphics, int x, int y, SmithingMenu menu) {
+        drawPlayerInventory(graphics, x, y, menu.getSlot(4));
+        if (UiArt.SMITHING_WORKSTATION.draw(graphics, x, y)) {
+            TablerGlyph.HAMMER.drawCentered(graphics, x + 24, y + 23, TablerGlyph.Size.DISPLAY, 0xff382e47, false);
+            drawStatus(graphics, x + 79, y + 56, menu.hasRecipeError());
+        }
     }
 
     /** Align both status glyphs by their visible bounds, not by the font's text origin. */
