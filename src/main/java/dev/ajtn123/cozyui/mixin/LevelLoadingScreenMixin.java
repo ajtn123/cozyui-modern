@@ -60,11 +60,11 @@ abstract class LevelLoadingScreenMixin {
             "Lnet/minecraft/client/gui/screens/LevelLoadingScreen;drawProgressBar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIF)V"))
     private boolean cozyui$progress(LevelLoadingScreen screen, GuiGraphicsExtractor graphics, int left, int top,
                                     int width, int height, float progress) {
-        int xpHeight = 5;
-        int y = top + (height - xpHeight) / 2;
-        InsetPanelArt.EXPERIENCE_TRACK.draw(graphics, left, y, width, xpHeight);
+        int barHeight = 5;
+        int y = top + (height - barHeight) / 2;
+        InsetPanelArt.LOADING_TRACK.draw(graphics, left, y, width, barHeight);
         int filled = Math.min(width, Math.round(progress * width));
-        if (filled > 0) InsetPanelArt.EXPERIENCE_FILL.drawSlice(graphics, left, y, width, xpHeight, left, filled);
+        if (filled > 0) InsetPanelArt.LOADING_FILL.drawSlice(graphics, left, y, width, barHeight, left, filled);
         return false;
     }
 }
