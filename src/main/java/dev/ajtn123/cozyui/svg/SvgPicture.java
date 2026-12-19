@@ -17,14 +17,32 @@ import net.minecraft.util.ARGB;
 /** A reload-scoped picture. Prepare at layout/scale changes, draw the prepared picture repeatedly. */
 public final class SvgPicture {
     private final Svg svg;
+    private final boolean fixedInsets;
     private final long animationStart;
     private final LinkedHashMap<Size, Prepared> sizes = new LinkedHashMap<>(8, .75f, true);
     private Size lastSize;
     private Prepared last;
 
-    SvgPicture(Svg svg) {
+    SvgPicture(Svg svg) { this(svg, false); }
+
+    private SvgPicture(Svg svg, boolean fixedInsets) {
         this.svg = svg;
+        this.fixedInsets = fixedInsets;
         animationStart = svg.animation() == null ? 0 : System.nanoTime();
+    }
+
+    /** A resizable card template keeps each rounded rectangle's insets and radius, not its width and height. */
+    SvgPicture asInsetPanel() {
+        if (svg.animation() != null || svg.shapes().isEmpty() || svg.shapes().size() > 16) {
+            throw SvgParser.invalid("A card needs 1–16 static rectangles");
+        }
+        for (Shape shape : svg.shapes()) {
+            if (!(shape instanceof Rect r) || r.x() < svg.x() || r.y() < svg.y()
+                    || r.x() + r.width() > svg.x() + svg.width() || r.y() + r.height() > svg.y() + svg.height()) {
+                throw SvgParser.invalid("A card needs rectangles entirely inside its viewBox");
+            }
+        }
+        return new SvgPicture(svg, true);
     }
 
     public synchronized Prepared prepare(int width, int height, int guiScale) {
@@ -49,7 +67,15 @@ public final class SvgPicture {
             switch (shape) {
                 case Rect r -> {
                     float x = (float) (r.x() + dx), y = (float) (r.y() + dy);
-                    float w = (float) r.width(), h = (float) r.height(), rx = (float) r.radius();
+                    double dw = r.width(), dh = r.height();
+                    if (fixedInsets) {
+                        dw += size.width - svg.width();
+                        dh += size.height - svg.height();
+                        if (dw <= 0 || dh <= 0 || 2 * r.radius() > Math.min(dw, dh)) {
+                            throw SvgParser.invalid("Card rectangles do not fit the draw size");
+                        }
+                    }
+                    float w = (float) dw, h = (float) dh, rx = (float) r.radius();
                     // Animated rectangles keep their authored alpha but use white as a tint mask.
                     int color = svg.animation() == null ? r.color() : r.color() | 0xffffff;
                     canvas.add(new Box(x, y, w, h, rx, rx, false, color));

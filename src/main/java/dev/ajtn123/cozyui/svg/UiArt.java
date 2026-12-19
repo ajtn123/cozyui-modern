@@ -25,7 +25,13 @@ public enum UiArt {
     TAB_LEFT("gui/screen/advancements/tab_left", 32, 28),
     TAB_LEFT_SELECTED("gui/screen/advancements/tab_left_selected", 32, 28),
     TAB_RIGHT("gui/screen/advancements/tab_right", 32, 28),
-    TAB_RIGHT_SELECTED("gui/screen/advancements/tab_right_selected", 32, 28);
+    TAB_RIGHT_SELECTED("gui/screen/advancements/tab_right_selected", 32, 28),
+    TASK_OBTAINED("gui/screen/advancements/widget/task_obtained", 26, 26),
+    TASK_UNOBTAINED("gui/screen/advancements/widget/task_unobtained", 26, 26),
+    GOAL_OBTAINED("gui/screen/advancements/widget/goal_obtained", 26, 26),
+    GOAL_UNOBTAINED("gui/screen/advancements/widget/goal_unobtained", 26, 26),
+    CHALLENGE_OBTAINED("gui/screen/advancements/widget/challenge_obtained", 26, 26),
+    CHALLENGE_UNOBTAINED("gui/screen/advancements/widget/challenge_unobtained", 26, 26);
 
     private static final UiArt[] ALL = values();
     private static final Map<Identifier, UiArt> ADVANCEMENT_TABS = indexAdvancementTabs();
@@ -123,9 +129,13 @@ public enum UiArt {
             case XP_TRACK, XP_FILL -> y - 12 - (errorRow + 1) * line;
             default -> y + 2;
         };
-        int textX = x + 2;
-        graphics.fill(textX - 1, textY - 1, textX + font.width(error) + 1, textY + font.lineHeight + 1, 0xe6000000);
-        graphics.text(font, error, textX, textY, 0xffff8080);
+        drawDiagnostic(graphics, error, x + 2, textY);
         return false;
+    }
+
+    static void drawDiagnostic(GuiGraphicsExtractor graphics, Component error, int x, int y) {
+        var font = Minecraft.getInstance().font;
+        graphics.fill(x - 1, y - 1, x + font.width(error) + 1, y + font.lineHeight + 1, 0xe6000000);
+        graphics.text(font, error, x, y, 0xffff8080);
     }
 }
