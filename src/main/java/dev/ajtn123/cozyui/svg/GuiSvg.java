@@ -37,11 +37,16 @@ public final class GuiSvg {
 
     /** Uses the existing GUI pose and scissor. The optional visible width clips, never resizes, the artwork. */
     public static void draw(GuiGraphicsExtractor graphics, SvgPicture.Prepared picture, int x, int y, int tint, int visibleWidth) {
-        int width = Math.min(visibleWidth, picture.width);
+        draw(graphics, picture, x, y, tint, 0, visibleWidth);
+    }
+
+    static void draw(GuiGraphicsExtractor graphics, SvgPicture.Prepared picture, int x, int y, int tint, int from, int to) {
+        int start = Math.max(0, from);
+        int width = Math.min(to, picture.width) - start;
         if (width <= 0 || picture.gui.length == 0 || tint >>> 24 == 0) return;
         var api = MuiModApi.get();
         var pose = new Matrix3x2f(graphics.pose()).translate(x, y);
-        var viewport = new ScreenRectangle(0, 0, width, picture.height);
+        var viewport = new ScreenRectangle(start, 0, width, picture.height);
         var bounds = viewport.transformMaxBounds(pose);
         var clip = api.peekScissorStack(graphics);
         if (clip != null) bounds = bounds.intersection(clip);

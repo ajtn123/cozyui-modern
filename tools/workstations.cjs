@@ -329,3 +329,25 @@ for (const [name, rows] of [['shulker_box/workstation', 3], ['chest/three_rows',
         divider: shade(0xc4), checkerboard: true});
     write(name, layout.width, pane.bottom, pane.group, grid.group);
 }
+
+// The 276×166 merchant screen has a narrow offer list and a 176-unit right column.
+// Item origins are (136,37), (162,37), (220,37); the first player slot is (108,84).
+const merchantWell = {rim: '#dadcde', fill: '#777c83', alternate: '#777c83', divider: '#a0a4aa', checkerboard: false};
+const merchantCosts = slots.layout('custom', {width: 276, height: 166, x: 136, y: 37, columns: 2, rows: 1, pitch: 18, columnGaps: [8]});
+const merchantResult = slots.layout('custom', {width: 276, height: 166, x: 220, y: 37, columns: 1, rows: 1, pitch: 18});
+write('merchant/workstation', 276, 166,
+    face(101, 1, {width: 174, height: 78, radius: 7, color: '#b2b4b7', rimColor: '#d5d6d8', outline: '#151517'}),
+    slots.generate(merchantCosts, {...merchantWell, joinSpacedSlots: true}).group,
+    slots.generate(merchantResult, merchantWell).group,
+    face(1, 1, {width: 103, height: 165, radius: 7, color: '#b2b4b7', rimColor: '#d5d6d8', outline: '#151517'}),
+    rect(3, 17, 99, 142, 4, '#35383d'), rect(94, 18, 6, 140, 2, '#23262b'));
+for (const [state, color, rim] of [['offer', '#555a62', '#858a91'], ['offer_highlighted', '#636e7d', '#c2d5ef']]) {
+    write(`merchant/${state}`, 88, 20,
+        face(0, 0.5, {width: 88, height: 19, radius: 3, border: 0.75, ledge: 1,
+            color, rimColor: rim, outline: '#2a2e34', ledgeColor: '#3b4149'}));
+}
+for (const [state, color, rim] of [['scroller', '#a2a6ad', '#d5d8dd'], ['scroller_disabled', '#474b51', '#646870']]) {
+    write(`merchant/${state}`, 6, 27,
+        face(0, 0, {width: 6, height: 27, radius: 2, border: 0.75, ledge: 0,
+            color, rimColor: rim, outline: '#23262b'}));
+}

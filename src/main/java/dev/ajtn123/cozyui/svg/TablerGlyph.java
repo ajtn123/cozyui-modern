@@ -32,7 +32,8 @@ public final class TablerGlyph {
     public static final TablerGlyph QUESTION_MARK = new TablerGlyph("\uec9d", 421, 63, 733);
     static final TablerGlyph HAMMER = new TablerGlyph("\uef91", 824, -21, 805);
     static final TablerGlyph PLUS = new TablerGlyph("\ueb0b", 664, 68, 733);
-    static final TablerGlyph ARROW_RIGHT = new TablerGlyph("\uea1f", 667, 107, 692);
+    public static final TablerGlyph ARROW_RIGHT = new TablerGlyph("\uea1f", 667, 107, 692);
+    public static final TablerGlyph MINUS = new TablerGlyph("\ueaf2", 664, 358, 442);
     static final TablerGlyph ARROW_DOWN = new TablerGlyph("\uea16", 586, 65, 738);
     static final TablerGlyph PYRAMID = new TablerGlyph("\ueec5", 890, -64, 861);
     static final TablerGlyph FLAME = new TablerGlyph("\uec2c", 670, -21, 858);

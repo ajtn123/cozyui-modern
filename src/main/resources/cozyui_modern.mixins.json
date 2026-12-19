@@ -42,6 +42,8 @@
     "InventoryEffectsMixin",
     "HudEffectsMixin",
     "ShulkerBoxScreenMixin",
+    "MerchantScreenMixin",
+    "MerchantOfferButtonMixin",
     "ShulkerUseMixin",
     "ShulkerOpenPacketMixin",
     "ShulkerPredictionAccessor"

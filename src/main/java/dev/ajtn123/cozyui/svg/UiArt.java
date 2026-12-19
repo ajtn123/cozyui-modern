@@ -34,6 +34,14 @@ public enum UiArt {
     GRINDSTONE_WORKSTATION("gui/container/grindstone/workstation", 176, 76),
     HOPPER_WORKSTATION("gui/container/hopper/workstation", 176, 45),
     SHULKER_WORKSTATION("gui/container/shulker_box/workstation", 176, 79),
+    MERCHANT_WORKSTATION("gui/container/merchant/workstation", 276, 166),
+    MERCHANT_XP_TRACK("gui/container/merchant/experience/track", 102, 5),
+    MERCHANT_XP_FILL("gui/container/merchant/experience/fill", 102, 5, 1),
+    MERCHANT_XP_PREVIEW("gui/container/merchant/experience/preview", 102, 5, 2),
+    MERCHANT_OFFER("gui/container/merchant/offer", 88, 20),
+    MERCHANT_OFFER_HIGHLIGHTED("gui/container/merchant/offer_highlighted", 88, 20),
+    MERCHANT_SCROLLER("gui/container/merchant/scroller", 6, 27),
+    MERCHANT_SCROLLER_DISABLED("gui/container/merchant/scroller_disabled", 6, 27),
     SMITHING_WORKSTATION("gui/container/smithing/workstation", 176, 82),
     STONECUTTER_WORKSTATION("gui/container/stonecutter/workstation", 176, 80),
     STONECUTTER_SCROLLER("gui/container/stonecutter/scroller", 12, 15),
@@ -213,10 +221,19 @@ public enum UiArt {
         return draw(graphics, x, y, width, tint);
     }
 
+    /** Clips to a horizontal interval without moving the artwork's origin. */
+    public boolean drawSlice(GuiGraphicsExtractor graphics, int x, int y, int from, int to) {
+        return draw(graphics, x, y, from, to, -1);
+    }
+
     private boolean draw(GuiGraphicsExtractor graphics, int x, int y, int clipWidth, int tint) {
+        return draw(graphics, x, y, 0, clipWidth, tint);
+    }
+
+    private boolean draw(GuiGraphicsExtractor graphics, int x, int y, int from, int to, int tint) {
         update();
         if (prepared != null) {
-            GuiSvg.draw(graphics, prepared, x, y, tint, clipWidth);
+            GuiSvg.draw(graphics, prepared, x, y, tint, from, to);
             return true;
         }
         var font = Minecraft.getInstance().font;
@@ -225,6 +242,7 @@ public enum UiArt {
             case CHEST_3, CHEST_6 -> Math.max(0, y - line);
             // Leave room for the status icons above the XP bar and separate the track/fill errors.
             case XP_TRACK, XP_FILL -> y - 12 - (errorRow + 1) * line;
+            case MERCHANT_XP_TRACK, MERCHANT_XP_FILL, MERCHANT_XP_PREVIEW -> y + 8 + errorRow * line;
             default -> y + 2;
         };
         drawDiagnostic(graphics, error, x + 2, textY);
