@@ -16,7 +16,7 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill with a 40-second color cycle; Minecraft's current XP clips it from the right |
 | `gui/widget/accessibility/{normal,highlighted}.svg` | `0 0 20 20` | Enabled icon-only accessibility button face, selected by hover or keyboard focus |
 | `gui/widget/accessibility/hand_stop.svg` | `0 0 12 12` | On top of the accessibility button face, at `(4, 3)` relative to the button |
-| `gui/screen/advancements/frame.svg` | `0 0 252 140` | Window frame and title rail with a transparent 234 × 113 graph opening |
+| `gui/screen/advancements/frame.svg` | `0 0 252 140` | Solid window panel and bezel beneath the vanilla graph |
 | `gui/screen/advancements/tab_{above,below}[_selected].svg` | `0 0 28 32` | Top and bottom tab backgrounds |
 | `gui/screen/advancements/tab_{left,right}[_selected].svg` | `0 0 32 28` | Left and right tab backgrounds |
 
@@ -52,4 +52,4 @@ To regenerate it, run `npm ci --prefix tools/icons` and `npm --prefix tools/icon
 
 Run `node tools/advancement-tabs.cjs` from the mod directory to regenerate the eight backgrounds without extra dependencies. Each side shares one SVG per state regardless of slot position. Both states extend four GUI units under the frame; the selected tab reaches two units farther outward without changing its hitbox. The bottom and side tabs have a two-unit ledge along their physical bottom edge. Minecraft keeps its tab placement, item icons, click targets, and tooltips.
 
-Run `node tools/advancements-frame.cjs` to regenerate the 252 × 140 window frame. Keep the opening at `(9, 18)` through `(243, 131)` transparent. Minecraft draws and clips the graph and its background separately. The frame is drawn over the tab backgrounds on all four sides so the corners and window ledge stay continuous; titles and item icons remain at their vanilla positions.
+Run `node tools/advancements-frame.cjs` to regenerate the 252 × 140 solid window panel. It covers the tab backgrounds on all four sides, keeping the corners and bottom ledge continuous. Minecraft draws the graph once, on top of the panel, clipped to `(9, 18)` through `(243, 131)`. The panel needs no transparent cutout. Titles and item icons remain at their vanilla positions.

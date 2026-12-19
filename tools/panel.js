@@ -4,11 +4,14 @@
 const PanelArt = (() => {
     const round = n => Math.round(n * 1000) / 1000;
 
-    function generate({width, height, color, margin = 1, bottomMargin = 0, radius = 8, border = 1, ledge = 2, outline}) {
+    function generate({width, height, color, margin = 1, bottomMargin = 0, radius = 8, border = 1, ledge = 2,
+        outline, ledgeColor, rimColor}) {
         if (![width, height, margin, bottomMargin, radius, border, ledge].every(n => Number.isFinite(n) && n >= 0 && n <= 16384)) {
             throw new Error('Use numbers between 0 and 16384 GUI units.');
         }
-        if (![color, outline ?? color].every(value => /^#[\da-f]{6}$/i.test(value))) throw new Error('Use #RRGGBB colors.');
+        if (![color, outline ?? color, ledgeColor ?? color, rimColor ?? color].every(value => /^#[\da-f]{6}$/i.test(value))) {
+            throw new Error('Use #RRGGBB colors.');
+        }
         [width, height, margin, bottomMargin] = [width, height, margin, bottomMargin].map(round);
         const w = round(width - 2 * margin), h = round(height - margin - bottomMargin);
         if (Math.min(w, h) < 1) throw new Error('Leave at least 1 GUI unit inside the margins on each axis.');
@@ -30,8 +33,8 @@ const PanelArt = (() => {
         if (b > 0) layers.push(rect(0, 0, 0, 0, outline ?? shade(-0.86)));
         // One solid fill shows between the borders at the bottom only. The left,
         // top, and right edges of the ledge and inner border coincide.
-        if (depth > 0) layers.push(rect(b, b, b, b, shade(-0.32)));
-        if (b > 0) layers.push(rect(b, b, b, b + depth, shade(0.57)));
+        if (depth > 0) layers.push(rect(b, b, b, b, ledgeColor ?? shade(-0.32)));
+        if (b > 0) layers.push(rect(b, b, b, b + depth, rimColor ?? shade(0.57)));
         layers.push(rect(2 * b, 2 * b, 2 * b, 2 * b + depth, shade(0)));
         return {
             group: `<g>\n${layers.join('\n')}\n</g>`,

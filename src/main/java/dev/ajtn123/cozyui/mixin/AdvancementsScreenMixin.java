@@ -18,6 +18,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class AdvancementsScreenMixin {
     @Shadow @Final private static Identifier WINDOW_LOCATION;
 
+    @Shadow private void extractInside(GuiGraphicsExtractor graphics, int x, int y) { throw new AssertionError(); }
+
+    @WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/client/gui/screens/advancements/AdvancementsScreen;extractInside(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"))
+    private boolean cozyui$deferGraph(AdvancementsScreen screen, GuiGraphicsExtractor graphics, int x, int y) {
+        return false;
+    }
+
     @WrapWithCondition(method = "extractWindow", at = @At(value = "INVOKE", target =
             "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
     private boolean cozyui$windowFrame(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier texture,
@@ -32,5 +40,9 @@ abstract class AdvancementsScreenMixin {
         // the frame bounds, but the tab backgrounds extend under the frame at each corner.
         graphics.nextStratum();
         UiArt.ADVANCEMENTS_FRAME.draw(graphics, x, y);
+        // Draw the graph once, now on top of the solid panel. Vanilla keeps the graph clip
+        // away from the title and icons. Later tooltips and scrolling cursor are unchanged.
+        graphics.nextStratum();
+        this.extractInside(graphics, x, y);
     }
 }
