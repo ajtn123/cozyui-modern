@@ -85,7 +85,8 @@ public enum UiArt {
     BEACON_BUTTON_DISABLED("gui/container/beacon/button_disabled", 22, 22),
     BEACON_BUTTON_HIGHLIGHTED("gui/container/beacon/button_highlighted", 22, 22),
     CHEST_3("gui/container/chest/three_rows", 176, 79), CHEST_6("gui/container/chest/six_rows", 176, 133),
-    SLOT_HOVER("gui/container/chest/slot_hover", 20, 20), HOTBAR("hud/hotbar/background", 182, 22),
+    SHARED_SLOT("gui/container/shared/slot", 18, 18),
+    SLOT_HOVER("gui/container/shared/slot_hover", 20, 20), HOTBAR("hud/hotbar/background", 182, 22),
     JUMP_TRACK("hud/jump/track", 182, 5),
     JUMP_CHARGE("hud/jump/charge", 182, 5),
     JUMP_COOLDOWN("hud/jump/cooldown", 182, 5),
@@ -137,6 +138,9 @@ public enum UiArt {
     SOCIAL_BUTTON("gui/screen/social/button", 20, 20),
     SOCIAL_BUTTON_HIGHLIGHTED("gui/screen/social/button_highlighted", 20, 20),
     SOCIAL_REPORT_DISABLED("gui/screen/social/report_disabled", 20, 20),
+    DIALOG_WARNING("gui/screen/dialog/warning_button", 20, 20),
+    DIALOG_WARNING_HIGHLIGHTED("gui/screen/dialog/warning_button_highlighted", 20, 20),
+    DIALOG_WARNING_DISABLED("gui/screen/dialog/warning_button_disabled", 20, 20),
     RECIPE_SIDEBAR("gui/overlay/recipe_book/sidebar", 147, 166),
     RECIPE_SEARCH("gui/overlay/recipe_book/search", 98, 18),
     RECIPE_SEARCH_FOCUSED("gui/overlay/recipe_book/search_focused", 98, 18),
@@ -279,7 +283,7 @@ public enum UiArt {
         return draw(graphics, x, y, clipWidth, -1);
     }
 
-    boolean drawTinted(GuiGraphicsExtractor graphics, int x, int y, int tint) {
+    public boolean drawTinted(GuiGraphicsExtractor graphics, int x, int y, int tint) {
         return draw(graphics, x, y, width, tint);
     }
 

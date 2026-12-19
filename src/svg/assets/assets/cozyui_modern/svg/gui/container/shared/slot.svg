@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/menu-controls.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18">
+  <rect x="0" y="0" width="18" height="18" rx="3.5" fill="#26242a"/>
+  <rect x="0.8" y="0.8" width="16.4" height="16.4" rx="2.7" fill="#827e88"/>
+  <rect x="1.6" y="1.6" width="14.8" height="14.8" rx="1.9" fill="#53505a"/>
+</svg>

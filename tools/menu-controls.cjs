@@ -22,6 +22,11 @@ plate('screen/social/panel', 236, 34, {outline: '#16171a', rimColor: '#aaadb4', 
 plate('screen/social/button', 20, 20, gray);
 plate('screen/social/button_highlighted', 20, 20, purple);
 plate('screen/social/report_disabled', 20, 20, dark);
+plate('screen/dialog/warning_button', 20, 20, gray);
+plate('screen/dialog/warning_button_highlighted', 20, 20, purple);
+plate('screen/dialog/warning_button_disabled', 20, 20, dark);
+plate('container/shared/slot', 18, 18, {outline: '#26242a', rimColor: '#827e88', color: '#53505a'},
+    {radius: 3.5, border: .8, ledge: 0});
 plate('widget/slider/track', 64, 20, dark);
 plate('widget/slider/track_focused', 64, 20, {...dark, rimColor: '#aaa1e6'});
 plate('widget/slider/handle', 8, 20, gray, {radius: 3, border: .55, ledge: 1.25});

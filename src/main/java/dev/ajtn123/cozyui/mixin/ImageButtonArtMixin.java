@@ -21,7 +21,8 @@ abstract class ImageButtonArtMixin {
                                             int x, int y, int width, int height) {
         var button = (ImageButton) (Object) this;
         int tint = ARGB.white(button.getAlpha());
-        if (MenuControlArt.drawSocialButton(graphics, sprite, x, y, width, height, tint)) return false;
+        if (MenuControlArt.drawSocialButton(graphics, sprite, x, y, width, height, tint)
+                || MenuControlArt.drawDialogWarning(graphics, sprite, x, y, width, height, tint)) return false;
         if (!button.isActive()) return true;
         return !ButtonArt.drawRecipeBookToggle(graphics, sprite, x, y, width, height, tint)
                 && !RecipeBookArt.drawPage(graphics, sprite, x, y, width, height, tint);

@@ -21,6 +21,7 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/widget/slider/handle{,_highlighted}.svg` | `0 0 8 20` template | Native moving slider handle |
 | `gui/screen/social/panel.svg` | `0 0 236 34` template | Resizable Social Interactions frame |
 | `gui/screen/social/{button,button_highlighted,report_disabled}.svg` | `0 0 20 20` | Social Interactions report and show/hide chat button faces |
+| `gui/screen/dialog/warning_button{,_highlighted,_disabled}.svg` | `0 0 20 20` | Dialog warning button faces |
 | `gui/widget/list_separator/{solid,soft}.svg` | `0 0 32 1` template | One-unit, full-width header and footer lines before entering a world |
 | `gui/widget/list_separator/inworld.svg` | `0 0 32 2` template | Rounded in-world list separators with six-unit horizontal margins |
 | `gui/screen/inworld/menu_background.svg` | `0 0 32 32` template | Single full-screen translucent tint for vanilla in-world menu backgrounds |
@@ -64,7 +65,8 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/anvil/{name,name_disabled}.svg` | `0 0 110 16` | Anvil rename field face; text and editing remain vanilla |
 | `gui/container/beacon/workstation.svg` | `0 0 230 134` | Beacon power panels and payment area above the shared player inventory |
 | `gui/container/beacon/button_{normal,selected,disabled,highlighted}.svg` | `0 0 22 22` | Beacon button faces; the confirm and cancel marks use Tabler |
-| `gui/container/chest/slot_hover.svg` | `0 0 20 20` | Around the hovered slot in either chest layout, behind the item |
+| `gui/container/shared/slot.svg` | `0 0 18 18` | Shared slot well for Stats, flat-world setup, and mount inventory draws using the vanilla slot sprite |
+| `gui/container/shared/slot_hover.svg` | `0 0 20 20` | Shared hover art behind the item in container screens |
 | `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop; selection and offhand sprites are separate |
 | `hud/experience/track.svg` | `0 0 182 5` | Track when vanilla shows the experience bar |
 | `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill with a 40-second color cycle; Minecraft's current XP clips it from the right |
@@ -255,6 +257,14 @@ Run `node tools/advancement-widgets.cjs` to regenerate the six item frames, the 
 Run `node tools/menu-controls.cjs` to regenerate these faces. `resource_packs.png` and `server_selection.png` are legacy sheets; their current `transferable_list/*` and `server_list/*` arrow sprites share beveled SVG triangles. Horizontal controls use 16 × 22 faces and reorder controls use 12 × 13 faces, placed inside the native 32 × 32 icon overlays. Minecraft still draws the pack/server icon and chooses which commands to show or highlight. The existing connection indicators and their independent placement are unchanged.
 
 The `widget/slider*` sprites use resizable tracks and 8-unit handles with fixed-radius edges. Values, motion, keyboard focus, input, label alignment, and alpha are still vanilla. `social_interactions/background` uses a dark resizable panel with a two-unit ledge, and the screen-local search icon uses the existing Tabler magnifier. The 20 × 20 report and chat-visibility controls use SVG faces with shadowed Tabler glyphs, including the disabled report face. Player rows, skins, search input, moderation logic, status text, and the draft-report badge are unchanged. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; none of its PNGs are bundled.
+
+### Dialog warning button
+
+`node tools/menu-controls.cjs` regenerates all three `sprites/dialog/warning_button*` replacements. The 20 × 20 faces are gray, purple on hover or keyboard focus, and dark when disabled. They use a shadowed Tabler `alert-triangle` with a muted gold tint when disabled. Minecraft still owns the warning tooltip, narration, and the confirmation screen’s Back and Disconnect actions. The rest of the dialog is unchanged. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; its PNGs are not bundled.
+
+### Shared slot sprites
+
+`node tools/menu-controls.cjs` generates the 18 × 18 replacement for `container/slot`. It styles the wells behind Stats and flat-world setup icons and any mount equipment wells still drawn through the shared sprite (including Nautilus). The container hover uses one 20 × 20 face behind the item in place of `container/slot_highlight_back`; `container/slot_highlight_front` is skipped so the item itself is not tinted. Minecraft retains hover eligibility, item rendering, and input. The shared art does not touch the item silhouettes under `container/slot/*` or the separate bundle tooltip.
 
 ### Bundle tooltips and empty-slot hints
 

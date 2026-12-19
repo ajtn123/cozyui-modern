@@ -76,6 +76,22 @@ public final class MenuControlArt {
         return true;
     }
 
+    public static boolean drawDialogWarning(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int tint) {
+        if (!sprite.getNamespace().equals("minecraft") || width != 20 || height != 20) return false;
+        UiArt face = switch (sprite.getPath()) {
+            case "dialog/warning_button" -> UiArt.DIALOG_WARNING;
+            case "dialog/warning_button_highlighted" -> UiArt.DIALOG_WARNING_HIGHLIGHTED;
+            case "dialog/warning_button_disabled" -> UiArt.DIALOG_WARNING_DISABLED;
+            default -> null;
+        };
+        if (face == null) return false;
+        if (face.drawTinted(graphics, x, y, tint)) {
+            int color = ARGB.multiply(tint, face == UiArt.DIALOG_WARNING_DISABLED ? 0xffb4a582 : 0xffffdc7b);
+            TablerGlyph.ALERT_TRIANGLE.drawCentered(graphics, x + 10, y + 9, TablerGlyph.Size.LARGE, color, true);
+        }
+        return true;
+    }
+
     public static void drawSocialSearch(GuiGraphicsExtractor graphics, int x, int y) {
         TablerGlyph.SEARCH.drawCentered(graphics, x + 6, y + 6, TablerGlyph.Size.STANDARD, 0xffdadbe4, true);
     }
