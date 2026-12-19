@@ -16,7 +16,6 @@ public enum UiArt {
     XP_TRACK("hud/experience/track", 182, 5), XP_FILL("hud/experience/fill", 182, 5, 1),
     ACCESSIBILITY_NORMAL("gui/widget/accessibility/normal", 20, 20),
     ACCESSIBILITY_HIGHLIGHTED("gui/widget/accessibility/highlighted", 20, 20),
-    ACCESSIBILITY_ICON("gui/widget/accessibility/hand_stop", 12, 12),
     ADVANCEMENTS_FRAME("gui/screen/advancements/frame", 252, 140),
     TAB_ABOVE("gui/screen/advancements/tab_above", 28, 32),
     TAB_ABOVE_SELECTED("gui/screen/advancements/tab_above_selected", 28, 32),

@@ -15,7 +15,6 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `hud/experience/track.svg` | `0 0 182 5` | Track when vanilla shows the experience bar |
 | `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill with a 40-second color cycle; Minecraft's current XP clips it from the right |
 | `gui/widget/accessibility/{normal,highlighted}.svg` | `0 0 20 20` | Enabled icon-only accessibility button face, selected by hover or keyboard focus |
-| `gui/widget/accessibility/hand_stop.svg` | `0 0 12 12` | On top of the accessibility button face, at `(4, 3)` relative to the button |
 | `gui/screen/advancements/frame.svg` | `0 0 252 140` | Solid window panel and bezel beneath the vanilla graph |
 | `gui/screen/advancements/tab_{above,below}[_selected].svg` | `0 0 28 32` | Top and bottom tab backgrounds |
 | `gui/screen/advancements/tab_{left,right}[_selected].svg` | `0 0 32 28` | Left and right tab backgrounds |
@@ -46,9 +45,9 @@ If an artwork needs an SVG feature that the README doesn't list, flag it for rev
 
 ### Accessibility-button example
 
-[`gui/widget/accessibility/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/accessibility/) contains two separate 20 × 20 faces, `normal.svg` and `highlighted.svg`, plus a transparent 12 × 12 `hand_stop.svg`. Place the glyph at `(4, 3)` relative to either face: center it in the 20 × 18 area above the 2-unit bottom ledge. Other icon-only buttons with the same dimensions and style can share the faces and use the same centering rule for their glyphs. The enabled 20 × 20 icon-only accessibility button uses this artwork. Disabled and labeled variants keep their vanilla art. Minecraft still owns button placement, state, input, and narration.
+[`gui/widget/accessibility/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/accessibility/) contains two 20 × 20 SVG faces, `normal.svg` and `highlighted.svg`. The enabled icon-only button draws Tabler's `hand-stop` (`U+EC2E`) over the face with the `cozyui_modern:tabler_buttons` font. It uses a roughly 12-unit icon area centered above the 2-unit ledge, with a slight offset for optical centering and a text drop shadow like the CozyUI+ reference. The GUI pose sets the size because Modern UI doesn't use the TTF provider's size and shift settings. Disabled and labeled variants keep their vanilla art. Minecraft still owns button placement, state, input, and narration; the font character is used only for drawing.
 
-To regenerate it, run `npm ci --prefix tools/icons` and `npm --prefix tools/icons run generate:accessibility` from the mod directory. The optional authoring tool expands the vendored Tabler outline into filled contours and uses the panel generator for the faces. The normal Gradle build and the client do not need Node or the conversion libraries. Keep the [Tabler attribution and MIT license](../NOTICE.md) with the glyph.
+For the faces and the old SVG comparison icon, run `npm ci --prefix tools/icons` and `npm --prefix tools/icons run generate:accessibility` from the mod directory. To regenerate the checked-in TTF subset, download the pinned [`tabler-icons.ttf`](https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.33.0/dist/fonts/tabler-icons.ttf), install `fonttools==4.63.0`, and run `python tools/icons/subset-tabler.py path/to/tabler-icons.ttf`. Add glyphs to the subset only when a button uses them. The normal Gradle build doesn't need Node, Python, or the full font. Keep the [Tabler attribution and MIT license](../NOTICE.md) with the glyph.
 
 ### Advancements tabs
 

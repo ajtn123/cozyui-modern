@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Subset the pinned Tabler Icons Webfont TTF (requires fonttools==4.63.0)."""
+
+import argparse
+import hashlib
+from pathlib import Path
+
+from fontTools import subset
+from fontTools.ttLib import TTFont
+
+
+SOURCE_SHA256 = 'a9e331c852e59df002de9274d0931772dae78065d7382de0a844b4cd8b4cf81e'
+GLYPHS = {0xEC2E}  # hand-stop, per dist/tabler-icons-outline.css
+OUTPUT = Path(__file__).resolve().parents[2] / 'src/main/resources/assets/cozyui_modern/font/tabler-buttons.ttf'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('font', type=Path, help='dist/fonts/tabler-icons.ttf from @tabler/icons-webfont 3.33.0')
+    source = parser.parse_args().font
+    if hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE_SHA256:
+        parser.error('font does not match the pinned Tabler Icons Webfont 3.33.0 file')
+
+    options = subset.Options()
+    # Retain attribution and other metadata from the original font.
+    options.name_IDs = ['*']
+    options.name_languages = ['*']
+    options.name_legacy = True
+    with TTFont(source, recalcTimestamp=False) as font:
+        sub = subset.Subsetter(options=options)
+        sub.populate(unicodes=GLYPHS)
+        sub.subset(font)
+        if set(font.getBestCmap()) != GLYPHS:
+            raise RuntimeError('unexpected character map after subsetting')
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        font.save(OUTPUT)
+
+
+if __name__ == '__main__':
+    main()
