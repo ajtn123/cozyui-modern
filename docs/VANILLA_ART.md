@@ -67,7 +67,13 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/beacon/button_{normal,selected,disabled,highlighted}.svg` | `0 0 22 22` | Beacon button faces; the confirm and cancel marks use Tabler |
 | `gui/container/shared/slot.svg` | `0 0 18 18` | Shared slot well for Stats, flat-world setup, and mount inventory draws using the vanilla slot sprite |
 | `gui/container/shared/slot_hover.svg` | `0 0 20 20` | Shared hover art behind the item in container screens |
-| `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop; selection and offhand sprites are separate |
+| `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop |
+| `hud/hotbar/selection.svg` | `0 0 24 23` | Animated-color outline around the selected hotbar item |
+| `hud/hotbar/selection_color.svg` | `0 0 1 1` | Opaque color swatch with the selection outline’s 40-second loop |
+| `hud/hotbar/offhand_{left,right}.svg` | `0 0 29 24` | Mirrored offhand trays at the vanilla item anchors |
+| `hud/locator/track.svg` | `0 0 182 5` | Locator bar track |
+| `hud/locator/arrow_{up,down}.svg` | `0 0 7 5` | Locator elevation markers |
+| `hud/locator/{dot_0,dot_1,dot_2,dot_3,bowtie}.svg` | `0 0 9 9` | Built-in waypoint markers, tinted by vanilla |
 | `hud/experience/track.svg` | `0 0 182 5` | Track when vanilla shows the experience bar |
 | `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill with a 40-second color cycle; Minecraft's current XP clips it from the right |
 | `hud/jump/{track,charge,cooldown}.svg` | `0 0 182 5` | Mounted jump bar, clipped and switched by Minecraft |
@@ -216,6 +222,10 @@ Reserved paths are for contributions, not active mappings. **Dropping in a file 
 
 If an artwork needs an SVG feature that the README doesn't list, flag it for review. Don't assume the SVG renderer accepts arbitrary exports from a drawing tool.
 
+### Hotbar selection, offhand, and locator bar
+
+`node tools/hud-slots.cjs` generates the hotbar’s transparent-center selection rim and both translucent offhand trays. All three visible frames are 20 × 20, matching one hotbar slot’s pitch and the main tray’s visible height. Their top and bottom edges align with the tray while retaining the native sprite canvases and item anchors. The selection rim has one uniform color at a time, sampled from a 40-second loop in `selection_color.svg`; a static opaque swatch also works. Item placement, handedness, and attack-indicator behavior are unchanged. It also generates the locator track, both elevation arrows, the four distance markers, and the bowtie. Minecraft still controls the active contextual bar, waypoint tint and style, distance switching, placement, and elevation; custom waypoint sprites are not intercepted.
+
 ### Modified chat message badge
 
 `chat_tags.png` was the old atlas for what is now `minecraft:icon/chat_modified`. CozyUI Modern draws a 9 × 9 SVG badge and Tabler’s `question-mark` (`U+EC9D`) at that sprite’s vanilla position. The chat scale, tag indicator strip, hitbox, tooltip, and hover-only visibility still come from Minecraft. Other tags are unchanged.
@@ -261,6 +271,10 @@ The `widget/slider*` sprites use resizable tracks and 8-unit handles with fixed-
 ### Dialog warning button
 
 `node tools/menu-controls.cjs` regenerates all three `sprites/dialog/warning_button*` replacements. The 20 × 20 faces are gray, purple on hover or keyboard focus, and dark when disabled. They use a shadowed Tabler `alert-triangle` with a muted gold tint when disabled. Minecraft still owns the warning tooltip, narration, and the confirmation screen’s Back and Disconnect actions. The rest of the dialog is unchanged. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; its PNGs are not bundled.
+
+### Friends List (not in 26.1.2)
+
+The CozyUI+ reference includes 16 `sprites/friends/*` PNGs, but Minecraft 26.1.2 has neither these sprites nor the Friends List UI. Java Edition introduced the [Friends List in 26.2](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-2); its [visibility controls arrived in 26.4](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4). Leave this group reference-only until the pack targets a version that draws it. These are not the 26.1.2 Social Interactions sprites, which are covered separately.
 
 ### Shared slot sprites
 

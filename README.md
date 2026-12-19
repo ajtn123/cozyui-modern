@@ -8,7 +8,7 @@ CozyUI Modern keeps its SVG artwork under `assets/cozyui_modern/svg/`. Their pat
 
 Resource packs can replace the demo files at the same paths; F3+T reloads them. The top-priority file is authoritative. If an active slot's SVG is missing, invalid, or cannot be prepared, CozyUI Modern draws diagnostic text instead of that element. It doesn't try a lower-priority SVG or restore the replaced texture. The log includes the resource path and parse or preparation error.
 
-The demos style vanilla three- and six-row chest panels, their slot highlight, the in-game player hotbar background, and the XP bar. Ender chests and barrels use the vanilla three-row layout. Other layouts are untouched. Minecraft still draws items, labels, tooltips, hotbar selection and offhand sprites, status icons, and icons baked into existing textures.
+The artwork covers selected vanilla menus, container panels, and HUD elements, including the hotbar, offhand trays, XP and locator bars, and status meters. Ender chests and barrels use the styled three-row chest layout. Minecraft still controls layout, state, input, and tooltips, and draws item and status-effect icons.
 
 ### Authoring subset
 

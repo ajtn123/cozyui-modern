@@ -7,28 +7,28 @@ import dev.ajtn123.cozyui.svg.UiArt;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(Gui.class)
 abstract class HotbarMixin {
-    @Shadow @Final private static Identifier HOTBAR_SPRITE;
-
-    @Redirect(method = "extractItemHotbar", at = @At(value = "INVOKE", target =
+    @WrapWithCondition(method = "extractItemHotbar", at = @At(value = "INVOKE", target =
             "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
-    private void cozyui$hotbar(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite,
-                               int x, int y, int width, int height) {
-        if (HOTBAR_SPRITE.equals(sprite)) {
-            UiArt.HOTBAR.draw(graphics, x, y);
-        } else if (sprite.getNamespace().equals("minecraft") && sprite.getPath().equals("hud/hotbar_attack_indicator_background")
-                && UiArt.HOTBAR_ATTACK_TRACK.matchesSize(width, height)) {
-            UiArt.HOTBAR_ATTACK_TRACK.draw(graphics, x, y);
-        } else {
-            graphics.blitSprite(pipeline, sprite, x, y, width, height);
-        }
+    private boolean cozyui$hotbar(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite,
+                                  int x, int y, int width, int height) {
+        if (!sprite.getNamespace().equals("minecraft")) return true;
+        UiArt art = switch (sprite.getPath()) {
+            case "hud/hotbar" -> UiArt.HOTBAR;
+            case "hud/hotbar_selection" -> UiArt.HOTBAR_SELECTION;
+            case "hud/hotbar_offhand_left" -> UiArt.HOTBAR_OFFHAND_LEFT;
+            case "hud/hotbar_offhand_right" -> UiArt.HOTBAR_OFFHAND_RIGHT;
+            case "hud/hotbar_attack_indicator_background" -> UiArt.HOTBAR_ATTACK_TRACK;
+            default -> null;
+        };
+        if (art == null || !art.matchesSize(width, height)) return true;
+        if (art == UiArt.HOTBAR_SELECTION) UiArt.drawHotbarSelection(graphics, x, y);
+        else art.draw(graphics, x, y);
+        return false;
     }
 
     @WrapWithCondition(method = "extractItemHotbar", at = @At(value = "INVOKE", target =

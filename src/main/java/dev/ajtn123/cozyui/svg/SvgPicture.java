@@ -45,6 +45,16 @@ public final class SvgPicture {
         return new SvgPicture(svg, true);
     }
 
+    /** A palette resource is a single opaque color sample, not a picture drawn on the HUD. */
+    int colorSwatchTint() {
+        if (svg.width() != 1 || svg.height() != 1 || svg.shapes().size() != 1
+                || !(svg.shapes().getFirst() instanceof Rect rect) || rect.x() != svg.x() || rect.y() != svg.y()
+                || rect.width() != 1 || rect.height() != 1 || rect.radius() != 0 || rect.color() >>> 24 != 255) {
+            throw SvgParser.invalid("A color swatch needs one opaque rectangle filling a 1 by 1 viewBox");
+        }
+        return svg.animation() == null ? rect.color() : -1;
+    }
+
     public synchronized Prepared prepare(int width, int height, int guiScale) {
         return prepare(new Size(width, height, guiScale, false));
     }

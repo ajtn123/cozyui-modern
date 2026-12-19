@@ -1,0 +1,6 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/hud-slots.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9">
+  <rect x="1" y="1" width="7" height="7" rx="3.5" fill="#000000" fill-opacity="1"/>
+  <rect x="2" y="2" width="5" height="5" rx="2.5" fill="#ffffff" fill-opacity="1"/>
+</svg>

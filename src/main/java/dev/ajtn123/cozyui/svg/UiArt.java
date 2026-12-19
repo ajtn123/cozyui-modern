@@ -86,7 +86,20 @@ public enum UiArt {
     BEACON_BUTTON_HIGHLIGHTED("gui/container/beacon/button_highlighted", 22, 22),
     CHEST_3("gui/container/chest/three_rows", 176, 79), CHEST_6("gui/container/chest/six_rows", 176, 133),
     SHARED_SLOT("gui/container/shared/slot", 18, 18),
-    SLOT_HOVER("gui/container/shared/slot_hover", 20, 20), HOTBAR("hud/hotbar/background", 182, 22),
+    SLOT_HOVER("gui/container/shared/slot_hover", 20, 20),
+    HOTBAR("hud/hotbar/background", 182, 22),
+    HOTBAR_SELECTION("hud/hotbar/selection", 24, 23),
+    HOTBAR_SELECTION_COLOR("hud/hotbar/selection_color", 1, 1),
+    HOTBAR_OFFHAND_LEFT("hud/hotbar/offhand_left", 29, 24),
+    HOTBAR_OFFHAND_RIGHT("hud/hotbar/offhand_right", 29, 24),
+    LOCATOR_TRACK("hud/locator/track", 182, 5),
+    LOCATOR_UP("hud/locator/arrow_up", 7, 5),
+    LOCATOR_DOWN("hud/locator/arrow_down", 7, 5),
+    LOCATOR_DOT_0("hud/locator/dot_0", 9, 9),
+    LOCATOR_DOT_1("hud/locator/dot_1", 9, 9),
+    LOCATOR_DOT_2("hud/locator/dot_2", 9, 9),
+    LOCATOR_DOT_3("hud/locator/dot_3", 9, 9),
+    LOCATOR_BOWTIE("hud/locator/bowtie", 9, 9),
     JUMP_TRACK("hud/jump/track", 182, 5),
     JUMP_CHARGE("hud/jump/charge", 182, 5),
     JUMP_COOLDOWN("hud/jump/cooldown", 182, 5),
@@ -187,6 +200,7 @@ public enum UiArt {
     private SvgResources.Entry lastEntry;
     private int lastScale;
     private SvgPicture.Prepared prepared;
+    private int swatchTint;
     private Component error;
 
     UiArt(String name, int width, int height) { this(name, width, height, 0); }
@@ -261,6 +275,7 @@ public enum UiArt {
         switch (entry) {
             case SvgResources.Ready asset -> {
                 try {
+                    if (this == HOTBAR_SELECTION_COLOR) swatchTint = asset.picture().colorSwatchTint();
                     prepared = this == BOSS_TRACK ? asset.picture().prepareBossTrack(scale) : asset.picture().prepare(width, height, scale);
                 } catch (IllegalArgumentException ex) {
                     error = SvgResources.Problem.UNPREPARABLE.label(id);
@@ -277,6 +292,17 @@ public enum UiArt {
     int height() { return height; }
 
     public boolean draw(GuiGraphicsExtractor graphics, int x, int y) { return draw(graphics, x, y, width); }
+
+    public static void drawHotbarSelection(GuiGraphicsExtractor graphics, int x, int y) {
+        var swatch = HOTBAR_SELECTION_COLOR;
+        swatch.update();
+        if (swatch.prepared == null) {
+            var font = Minecraft.getInstance().font;
+            drawDiagnostic(graphics, swatch.error, x + 2, y - font.lineHeight - 3);
+        } else {
+            HOTBAR_SELECTION.drawTinted(graphics, x, y, swatch.prepared.animatedTint(swatch.swatchTint));
+        }
+    }
 
     /** Returns true only if the picture, rather than its diagnostic, was submitted. */
     public boolean draw(GuiGraphicsExtractor graphics, int x, int y, int clipWidth) {

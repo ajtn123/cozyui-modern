@@ -1,0 +1,8 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/hud-slots.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">
+  <rect width="1" height="1" fill="#ffc68a">
+    <animate attributeName="fill" dur="40s" calcMode="linear" repeatCount="indefinite"
+      values="#ffc68a;#f2dc8f;#bbe68f;#8fe3bd;#93d8f8;#a5b6ff;#d4a7f1;#f5a8c5;#ffc68a"/>
+  </rect>
+</svg>
