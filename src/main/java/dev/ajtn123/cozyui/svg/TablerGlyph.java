@@ -13,7 +13,12 @@ public final class TablerGlyph {
             Identifier.fromNamespaceAndPath("cozyui_modern", "tabler_icons"));
     static final TablerGlyph HAND_STOP = new TablerGlyph("\uec2e");
     public static final TablerGlyph CHECK = new TablerGlyph("\uea5e");
+    public static final TablerGlyph X = new TablerGlyph("\ueb55");
     public static final TablerGlyph QUESTION_MARK = new TablerGlyph("\uec9d");
+    static final TablerGlyph HAMMER = new TablerGlyph("\uef91");
+    static final TablerGlyph PLUS = new TablerGlyph("\ueb0b");
+    static final TablerGlyph ARROW_RIGHT = new TablerGlyph("\uea1f");
+    static final TablerGlyph PYRAMID = new TablerGlyph("\ueec5");
 
     private final Component text;
 

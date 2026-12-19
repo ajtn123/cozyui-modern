@@ -11,7 +11,7 @@ from fontTools.ttLib import TTFont
 
 
 SOURCE_SHA256 = 'a9e331c852e59df002de9274d0931772dae78065d7382de0a844b4cd8b4cf81e'
-GLYPHS = {0xEA5E, 0xEC2E, 0xEC9D}  # check, hand-stop, question-mark, per dist/tabler-icons-outline.css
+GLYPHS = {0xEA1F, 0xEA5E, 0xEB0B, 0xEB55, 0xEC2E, 0xEC9D, 0xEEC5, 0xEF91}  # arrow-right, check, plus, x, hand-stop, question-mark, pyramid, hammer
 OUTPUT = Path(__file__).resolve().parents[2] / 'src/main/resources/assets/cozyui_modern/font/tabler-icons.ttf'
 
 

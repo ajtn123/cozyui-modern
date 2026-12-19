@@ -11,6 +11,14 @@ import net.minecraft.resources.Identifier;
 
 /** Fixed-layout slots with an active vanilla draw hook. Reserved paths do not belong here until wired. */
 public enum UiArt {
+    PLAYER_INVENTORY("gui/container/shared/player_inventory", 176, 90),
+    ANVIL_WORKSTATION("gui/container/anvil/workstation", 176, 76),
+    ANVIL_NAME("gui/container/anvil/name", 110, 16), ANVIL_NAME_DISABLED("gui/container/anvil/name_disabled", 110, 16),
+    BEACON_WORKSTATION("gui/container/beacon/workstation", 230, 132),
+    BEACON_BUTTON_NORMAL("gui/container/beacon/button_normal", 22, 22),
+    BEACON_BUTTON_SELECTED("gui/container/beacon/button_selected", 22, 22),
+    BEACON_BUTTON_DISABLED("gui/container/beacon/button_disabled", 22, 22),
+    BEACON_BUTTON_HIGHLIGHTED("gui/container/beacon/button_highlighted", 22, 22),
     CHEST_3("gui/container/chest/three_rows", 176, 168), CHEST_6("gui/container/chest/six_rows", 176, 222),
     SLOT_HOVER("gui/container/chest/slot_hover", 20, 20), HOTBAR("hud/hotbar/background", 182, 22),
     XP_TRACK("hud/experience/track", 182, 5), XP_FILL("hud/experience/fill", 182, 5, 1),

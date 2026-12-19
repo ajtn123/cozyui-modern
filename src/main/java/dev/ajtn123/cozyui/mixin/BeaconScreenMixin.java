@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package dev.ajtn123.cozyui.mixin;
+
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import dev.ajtn123.cozyui.svg.ContainerArt;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.BeaconScreen;
+import net.minecraft.resources.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(BeaconScreen.class)
+abstract class BeaconScreenMixin {
+    @Unique private static final Identifier cozyui$beacon = Identifier.withDefaultNamespace("textures/gui/container/beacon.png");
+
+    @WrapWithCondition(method = "extractBackground", at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
+    private boolean cozyui$beaconPanel(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier texture,
+                                       int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
+        if (!cozyui$beacon.equals(texture) || width != 230 || height != 219) return true;
+        ContainerArt.drawBeacon(graphics, x, y, ((BeaconScreen) (Object) this).getMenu());
+        return false;
+    }
+}

@@ -23,7 +23,10 @@ const SlotArt = (() => {
 
     function layout(preset, custom) {
         let width = 176, height, wells;
-        if (preset === 'inventory') {
+        if (preset === 'playerStorage') {
+            height = 90;
+            wells = playerStorage(8);
+        } else if (preset === 'inventory') {
             height = 166;
             wells = [...playerStorage(84), well(8, 8, 1, 4), well(77, 62, 1, 1),
                 well(98, 18, 2, 2), well(154, 28, 1, 1)];

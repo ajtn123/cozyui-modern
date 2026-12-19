@@ -35,6 +35,7 @@
   <label>Layout
     <select name="preset">
       <option value="inventory">Survival inventory · 176 × 166</option>
+      <option value="playerStorage">Shared player storage + hotbar · 176 × 90</option>
       <option value="chest3">Three-row chest + inventory · 176 × 168</option>
       <option value="chest6">Six-row chest + inventory · 176 × 222</option>
       <option value="custom">Custom grid</option>
@@ -99,6 +100,7 @@
     fields.namedItem('alternate').disabled = !fields.namedItem('checkerboard').checked;
     hint.textContent = preset === 'inventory'
       ? 'Includes storage, hotbar, armor, offhand, and crafting slots. The survival inventory has no SVG draw hook yet.'
+      : preset === 'playerStorage' ? 'Shared 27-slot storage and 9-slot hotbar used in the anvil and beacon. Slot wells only.'
       : preset === 'custom' ? 'The first item coordinates refer to the top-left of the item area, not the cell border.'
         : 'Includes chest storage, player storage, and the player hotbar. The game still draws items and labels.';
     try {

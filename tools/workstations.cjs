@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: GPL-3.0-only
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const panel = require('./panel.js');
+const slots = require('./slots.js');
+
+const out = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg/gui/container');
+const rect = (x, y, width, height, rx, fill) => `  <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="${fill}"/>`;
+function face(x, y, options) {
+    const {group} = panel.generate({margin: 0, bottomMargin: 0, ...options});
+    return group.replace('<g>', `  <g transform="translate(${x} ${y})">`).replace('\n</g>', '\n  </g>');
+}
+function write(name, width, height, ...layers) {
+    const file = path.join(out, name + '.svg');
+    fs.mkdirSync(path.dirname(file), {recursive: true});
+    fs.writeFileSync(file, [
+        '<!-- SPDX-License-Identifier: GPL-3.0-only -->',
+        '<!-- Generated with tools/workstations.cjs using the panel and slot-grid generators. -->',
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">`,
+        ...layers, '</svg>', '',
+    ].join('\n'));
+}
+
+// Both windows position this panel from the first main-inventory item slot at (8, 8).
+const inventory = slots.generate(slots.layout('playerStorage'), {
+    rim: '#d7d9db', fill: '#939699', alternate: '#838689', divider: '#a7aaad', checkerboard: true,
+});
+write('shared/player_inventory', 176, 90,
+    face(1, 0, {width: 174, height: 90, radius: 7, margin: 0, color: '#b2b4b7', outline: '#151517', rimColor: '#d5d6d8'}),
+    inventory.group);
+
+const anvilWell = (x, result = false) => face(x, 44, {
+    width: 22, height: 22, radius: 5, border: 0.85, ledge: 1.5,
+    color: result ? '#404956' : '#444c57', outline: '#171b23', rimColor: '#a5adb8', ledgeColor: '#343d4c',
+});
+write('anvil/workstation', 176, 76,
+    face(1, 0, {width: 174, height: 76, margin: 0, radius: 7, ledge: 1.5,
+        color: '#a6b0bd', outline: '#171b23', rimColor: '#c0c7d0', ledgeColor: '#616c7b'}),
+    rect(35, 48, 107, 14, 2, '#616c7b'), anvilWell(24), anvilWell(73), anvilWell(131, true));
+for (const [state, color, rimColor] of [['name', '#21262e', '#a9b3c1'], ['name_disabled', '#383f49', '#8994a2']]) {
+    write(`anvil/${state}`, 110, 16, face(0, 0, {width: 110, height: 16, radius: 4,
+        border: 0.75, ledge: 0, color, rimColor, outline: '#242932'}));
+}
+
+write('beacon/workstation', 230, 132,
+    face(7, 98, {width: 216, height: 34, radius: 7, color: '#bbb396', outline: '#222019', rimColor: '#ddd4b7'}),
+    face(3, 0, {width: 224, height: 106, radius: 8, color: '#8abbb6', outline: '#172524', rimColor: '#c4e4e1'}),
+    // An even margin gives two equal integer-width wells and the same gap between them.
+    rect(9, 6, 103, 94, 4, '#d2e9e6'), rect(118, 6, 103, 94, 4, '#d2e9e6'),
+    rect(10, 7, 101, 92, 3, '#263232'), rect(119, 7, 101, 92, 3, '#263232'),
+    rect(134, 108, 20, 20, 4, '#e3dcc5'), rect(135, 109, 18, 18, 3, '#817b62'));
+
+for (const [state, color, outline, rimColor, ledgeColor] of [
+    ['normal', '#847b5d', '#181711', '#bcb392', '#554e39'],
+    ['selected', '#c6a12a', '#fff7d5', '#ffe569', '#896a1b'],
+    ['disabled', '#2f2a20', '#15130f', '#4d4634', '#242017'],
+    ['highlighted', '#38ad90', '#132d27', '#99f6dc', '#1f775f'],
+]) {
+    write(`beacon/button_${state}`, 22, 22, face(0, 0, {width: 22, height: 22, radius: 5.5,
+        border: 0.9, ledge: 1.75, color, outline, rimColor, ledgeColor}));
+}

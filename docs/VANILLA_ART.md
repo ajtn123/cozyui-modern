@@ -10,6 +10,11 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | --- | --- | --- |
 | `gui/container/chest/three_rows.svg` | `0 0 176 168` | Three-row chest, barrel, or Ender chest panel beneath the labels and items |
 | `gui/container/chest/six_rows.svg` | `0 0 176 222` | Six-row chest panel beneath the labels and items |
+| `gui/container/shared/player_inventory.svg` | `0 0 176 90` | Reusable three-row player storage grid and hotbar, used by the anvil and beacon |
+| `gui/container/anvil/workstation.svg` | `0 0 176 76` | Anvil panel above the shared player inventory |
+| `gui/container/anvil/{name,name_disabled}.svg` | `0 0 110 16` | Anvil rename field face; text and editing remain vanilla |
+| `gui/container/beacon/workstation.svg` | `0 0 230 132` | Beacon power panels and payment area above the shared player inventory |
+| `gui/container/beacon/button_{normal,selected,disabled,highlighted}.svg` | `0 0 22 22` | Beacon button faces; the confirm and cancel marks use Tabler |
 | `gui/container/chest/slot_hover.svg` | `0 0 20 20` | Around the hovered slot in either chest layout, behind the item |
 | `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop; selection and offhand sprites are separate |
 | `hud/experience/track.svg` | `0 0 182 5` | Track when vanilla shows the experience bar |
@@ -33,6 +38,12 @@ The [slot-grid generator](../tools/slots.html) exports the survival inventory an
 Active slots report missing or bad SVGs in place rather than falling back. Vanilla elements without a CozyUI Modern draw hook are not considered missing.
 
 Run `node tools/boss-bars.cjs` to regenerate the boss-bar SVGs. The track uses a slot-specific two-rectangle template: a 182 × 5 outer rectangle and a centered 180 × 3 inner rectangle. The shader uses the rectangles' colors, radii and `fill-opacity` independently, as disjoint regions of a single draw. A browser reading the source as ordinary SVG will blend the center over the rim instead. Minecraft still selects the color and segment style, interpolates progress, and controls the label and bar stacking. NeoForge's boss-overlay customization event still runs before the bar is drawn.
+
+### Shared inventory, anvil, and beacon
+
+`node tools/workstations.cjs` generates both workstation panels and their shared player inventory panel. The shared artboard is 176 × 90: the first storage item is at `(8, 8)` and the first hotbar item is at `(8, 66)`, with normal 18-unit spacing. `ContainerArt.drawPlayerInventory` takes the menu’s first storage slot and aligns the artboard to it. The panel lands at `(0, 76)` in the 176 × 166 anvil and `(28, 129)` in the 230 × 219 beacon. It contains no “Inventory” text; the anvil’s vanilla inventory label is suppressed, and the beacon already omits it. Chests still use their integrated panels.
+
+The anvil’s hammer, plus, and arrow and the beacon’s pyramid marks use the Tabler font. The anvil keeps its title, edit box behavior, cost, and invalid-result logic; a standalone red Tabler X replaces the invalid-result sprite. The beacon uses four SVG button faces and Tabler check and X icons for confirm and cancel. It keeps its power/payment controls, effect icons, and accepted-item previews. No hook changes slots, input, or menu rules.
 
 ## Reserved space for the rest of vanilla
 
