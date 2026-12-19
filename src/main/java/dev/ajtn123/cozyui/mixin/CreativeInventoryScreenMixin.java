@@ -2,10 +2,14 @@
 package dev.ajtn123.cozyui.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import dev.ajtn123.cozyui.CreativePageButton;
 import dev.ajtn123.cozyui.svg.CreativeInventoryArt;
 import dev.ajtn123.cozyui.svg.UiArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
@@ -29,6 +33,12 @@ abstract class CreativeInventoryScreenMixin {
     @Shadow private CreativeTabsScreenPage currentPage;
     @Shadow protected abstract void extractTabButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CreativeModeTab tab);
     @Shadow private boolean canScroll() { throw new AssertionError(); }
+
+    @WrapOperation(method = "init", at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/client/gui/components/Button$Builder;build()Lnet/minecraft/client/gui/components/Button;"), require = 2, allow = 2)
+    private Button cozyui$pageButton(Button.Builder builder, Operation<Button> original) {
+        return builder.build(CreativePageButton::new);
+    }
 
     @Unique
     private @Nullable UiArt cozyui$panel() {

@@ -49,8 +49,8 @@ public final class TablerGlyph {
     static final TablerGlyph CROWN = new TablerGlyph("\ued12", 927, 0, 693);
     static final TablerGlyph SEARCH = new TablerGlyph("\ueb1c", 834, -17, 816);
     static final TablerGlyph BOX = new TablerGlyph("\uea45", 750, -17, 817);
-    static final TablerGlyph CHEVRON_LEFT = new TablerGlyph("\uea60", 333, 108, 692);
-    static final TablerGlyph CHEVRON_RIGHT = new TablerGlyph("\uea61", 333, 109, 692);
+    public static final TablerGlyph CHEVRON_LEFT = new TablerGlyph("\uea60", 333, 108, 692);
+    public static final TablerGlyph CHEVRON_RIGHT = new TablerGlyph("\uea61", 333, 109, 692);
 
     static final TablerGlyph ALERT_TRIANGLE = new TablerGlyph("\uea06", 916, 26, 830);
     static final TablerGlyph MESSAGE_CIRCLE = new TablerGlyph("\ueaed", 835, 25, 775);
