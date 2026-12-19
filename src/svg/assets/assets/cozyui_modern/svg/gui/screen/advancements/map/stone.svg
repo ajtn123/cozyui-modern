@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Story: staggered slate strata, with quiet chips in the stone. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" fill="#343c48"/>
+  <path fill="#3c4552" d="M 2 11 L 11 4 H 23 L 27 8 H 38 L 45 13 H 33 L 30 16 H 19 L 16 13 H 5 Z"/>
+  <path fill="#2e3641" d="M 3 25 H 15 L 20 21 H 30 L 34 24 H 44 L 40 29 H 27 L 23 27 H 11 L 7 30 Z"/>
+  <path fill="#3b434f" d="M 3 40 L 9 36 H 19 L 23 40 H 32 L 38 35 H 44 L 39 42 H 35 L 31 45 H 18 L 13 41 H 7 Z"/>
+  <path fill="#495461" d="M 10 9 L 13 6 H 19 L 17 9 Z"/>
+  <path fill="#46515e" d="M 30 32 H 36 L 34 34 H 28 Z"/>
+</svg>

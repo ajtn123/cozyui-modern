@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Adventure: overlapping terrain contours, like lines on a field map. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" fill="#2f3c40"/>
+  <path fill="#3a4b4c" d="M 3 28 Q 3 21 11 19 Q 17 17 16 11 Q 15 5 23 3 Q 32 2 36 7 Q 40 12 36 17 Q 33 22 28 22 Q 21 22 19 29 Q 15 37 8 34 Q 3 33 3 28 Z"/>
+  <path fill="#435552" d="M 6 28 Q 6 24 13 22 Q 21 20 20 12 Q 19 7 25 6 Q 31 5 34 9 Q 37 14 32 17 Q 30 19 27 19 Q 19 19 16 28 Q 14 33 9 31 Q 6 31 6 28 Z"/>
+  <path fill="#3a4b4c" d="M 24 38 Q 25 32 32 31 Q 36 31 39 28 Q 44 24 46 29 Q 47 34 42 37 Q 40 39 38 43 Q 36 47 30 45 Q 23 45 24 38 Z"/>
+  <path fill="#435552" d="M 28 39 Q 29 35 34 35 Q 38 35 41 31 Q 43 29 43 32 Q 43 34 39 36 Q 36 39 35 41 Q 34 43 30 42 Q 28 42 28 39 Z"/>
+</svg>

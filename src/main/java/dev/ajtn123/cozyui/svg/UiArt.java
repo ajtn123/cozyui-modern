@@ -216,6 +216,11 @@ public enum UiArt {
     ACCESSIBILITY_NORMAL("gui/widget/accessibility/normal", 20, 20),
     ACCESSIBILITY_HIGHLIGHTED("gui/widget/accessibility/highlighted", 20, 20),
     ADVANCEMENTS_FRAME("gui/screen/advancements/frame", 252, 140),
+    ADVANCEMENT_STONE("gui/screen/advancements/map/stone", 48, 48),
+    ADVANCEMENT_NETHER("gui/screen/advancements/map/nether", 48, 48),
+    ADVANCEMENT_END("gui/screen/advancements/map/end", 48, 48),
+    ADVANCEMENT_ADVENTURE("gui/screen/advancements/map/adventure", 48, 48),
+    ADVANCEMENT_HUSBANDRY("gui/screen/advancements/map/husbandry", 48, 48),
     TAB_ABOVE("gui/screen/advancements/tab_above", 28, 32),
     TAB_ABOVE_SELECTED("gui/screen/advancements/tab_above_selected", 28, 32),
     TAB_BELOW("gui/screen/advancements/tab_below", 28, 32),
@@ -271,6 +276,35 @@ public enum UiArt {
         var art = ADVANCEMENT_TABS.get(sprite);
         if (art == null || width != art.width || height != art.height) return false;
         art.draw(graphics, x, y);
+        return true;
+    }
+
+    public static boolean drawAdvancementMap(GuiGraphicsExtractor graphics, Identifier texture, int scrollX, int scrollY) {
+        if (!texture.getNamespace().equals("minecraft")) return false;
+        UiArt art = switch (texture.getPath()) {
+            case "textures/gui/advancements/backgrounds/stone.png" -> ADVANCEMENT_STONE;
+            case "textures/gui/advancements/backgrounds/nether.png" -> ADVANCEMENT_NETHER;
+            case "textures/gui/advancements/backgrounds/end.png" -> ADVANCEMENT_END;
+            case "textures/gui/advancements/backgrounds/adventure.png" -> ADVANCEMENT_ADVENTURE;
+            case "textures/gui/advancements/backgrounds/husbandry.png" -> ADVANCEMENT_HUSBANDRY;
+            default -> null;
+        };
+        if (art == null) return false;
+        int mapWidth = 234, mapHeight = 113;
+        art.update();
+        if (art.prepared == null) {
+            // A single diagnostic on the panel, not hundreds of error labels in a tile grid.
+            graphics.fill(0, 0, mapWidth, mapHeight, 0xff343a43);
+            drawDiagnostic(graphics, art.error, 2, 2);
+            return true;
+        }
+        int left = Math.floorMod(scrollX, art.width) - art.width;
+        int top = Math.floorMod(scrollY, art.height) - art.height;
+        for (int y = top; y < mapHeight; y += art.height) {
+            for (int x = left; x < mapWidth; x += art.width) {
+                GuiSvg.draw(graphics, art.prepared, x, y, -1, art.width);
+            }
+        }
         return true;
     }
 

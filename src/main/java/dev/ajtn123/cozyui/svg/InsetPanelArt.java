@@ -53,6 +53,12 @@ public enum InsetPanelArt {
     LIST_SEPARATOR_SOLID("gui/widget/list_separator/solid"),
     LIST_SEPARATOR_SOFT("gui/widget/list_separator/soft"),
     INWORLD_LIST_SEPARATOR("gui/widget/list_separator/inworld"),
+    LOADING_GRID("gui/screen/world_loading/grid"),
+    // Resizable views of the same artwork used by the HUD experience bar.
+    EXPERIENCE_TRACK("hud/experience/track"),
+    EXPERIENCE_FILL("hud/experience/fill"),
+    LOADING_MESSAGE("gui/screen/world_loading/message"),
+    LOADING_MESSAGE_FOCUSED("gui/screen/world_loading/message_focused"),
     MENU_BACKGROUND("gui/screen/menu/background"),
     MENU_LIST_BACKGROUND("gui/screen/menu/list_background"),
     MENU_TAB_HEADER("gui/screen/menu/tab_header"),
