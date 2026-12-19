@@ -7,8 +7,16 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-/** Resource-backed rectangular panels with fixed radii and insets at Minecraft's layout size. */
+/** Resource-backed rectangular panels with fixed radii and insets at the caller's layout size. */
 public enum InsetPanelArt {
+    JADE_DARK("compat/jade/dark"),
+    JADE_WAILA("compat/jade/waila"),
+    JADE_CREATE("compat/jade/create"),
+    JEI_RECIPE_PANEL("compat/jei/recipe_panel"),
+    JEI_LIST_PANEL("compat/jei/list_panel"),
+    JEI_SLOT("compat/jei/slot"),
+    JEI_PRESSED("compat/jei/pressed"),
+    JEI_PRESSED_HIGHLIGHTED("compat/jei/pressed_highlighted"),
     CHAT_LINE("hud/chat/line"),
     CHAT_INPUT("hud/chat/input"),
     SCOREBOARD_HEADER("hud/scoreboard/header"),

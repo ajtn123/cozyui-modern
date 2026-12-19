@@ -12,6 +12,8 @@ The artwork covers selected vanilla menus, container panels, and HUD elements, i
 
 For bundled art, follow the [SVG authoring and regeneration workflow](docs/VANILLA_ART.md#authoring-and-regenerating-svg-art). The panel and slot previews run directly in a browser. The Node.js generators are optional authoring tools, not Gradle or runtime dependencies.
 
+[Pack-mod artwork](docs/PACK_MOD_ART.md) covers selected draw slots in the GTOCEuM builds of AppleSkin, Overflowing Bars, Jade, JEI, Xaero’s Minimap, and Xaero’s World Map. None of these mods is required.
+
 ### Authoring subset
 
 - One `<svg xmlns="http://www.w3.org/2000/svg" viewBox="minX minY width height">` root. The `viewBox` origin maps to the destination's top-left at one SVG unit per GUI unit. Its width and height define the artboard in editors; the in-game destination determines clipping and never scales or centers the art. Nested `<g>` elements support inherited presentation attributes and `transform="translate(x [y])"` on groups and shapes.

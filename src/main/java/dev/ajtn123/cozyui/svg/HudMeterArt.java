@@ -60,11 +60,15 @@ public final class HudMeterArt {
     }
 
     public static boolean pip(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height) {
+        return pip(graphics, sprite, x, y, width, height, -1);
+    }
+
+    public static boolean pip(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int tint) {
         if (width != 9 || height != 9 || !sprite.getNamespace().equals("minecraft")) return false;
         Pip pip = PIPS.get(sprite.getPath());
         if (pip == null) return false;
-        if (pip.art.drawTintedSlice(graphics, x, y, pip.from, pip.to, pip.color) && pip.emptyArmorHalf) {
-            pip.art.drawTintedSlice(graphics, x, y, pip.to, 9, EMPTY);
+        if (pip.art.drawTintedSlice(graphics, x, y, pip.from, pip.to, ARGB.multiply(pip.color, tint)) && pip.emptyArmorHalf) {
+            pip.art.drawTintedSlice(graphics, x, y, pip.to, 9, ARGB.multiply(EMPTY, tint));
         }
         return true;
     }
