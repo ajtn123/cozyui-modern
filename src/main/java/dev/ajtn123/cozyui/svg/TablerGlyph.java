@@ -34,10 +34,10 @@ public final class TablerGlyph {
     static final TablerGlyph PLUS = new TablerGlyph("\ueb0b", 664, 68, 733);
     public static final TablerGlyph ARROW_RIGHT = new TablerGlyph("\uea1f", 667, 107, 692);
     public static final TablerGlyph MINUS = new TablerGlyph("\ueaf2", 664, 358, 442);
+    public static final TablerGlyph INFO_CIRCLE = new TablerGlyph("\ueac5", 842, -16, 827);
     static final TablerGlyph ARROW_DOWN = new TablerGlyph("\uea16", 586, 65, 738);
     static final TablerGlyph PYRAMID = new TablerGlyph("\ueec5", 890, -64, 861);
     static final TablerGlyph FLAME = new TablerGlyph("\uec2c", 670, -21, 858);
-    static final TablerGlyph BOOK = new TablerGlyph("\uea39", 833, 62, 745);
     public static final TablerGlyph TRASH_X = new TablerGlyph("\uef88", 756, -17, 817);
 
     private final Component text;

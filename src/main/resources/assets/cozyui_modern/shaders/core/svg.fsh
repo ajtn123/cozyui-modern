@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: GPL-3.0-only
 #version 330
+// SPDX-License-Identifier: GPL-3.0-only
 
 in vec4 vertexColor;
 in vec2 point;
@@ -24,5 +24,12 @@ void main() {
         }
         coverage = clamp(0.5 - distancePx, 0.0, 1.0);
     }
-    fragColor = vec4(vertexColor.rgb, vertexColor.a * coverage);
+    float alpha = vertexColor.a * coverage;
+#ifdef COZYUI_INVERT
+    // In the crosshair blend, RGB (not alpha) interpolates between no change and full inversion.
+    if (alpha <= 0.0) discard;
+    fragColor = vec4(vertexColor.rgb * alpha, alpha);
+#else
+    fragColor = vec4(vertexColor.rgb, alpha);
+#endif
 }

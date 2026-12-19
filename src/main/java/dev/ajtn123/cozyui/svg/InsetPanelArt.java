@@ -13,7 +13,11 @@ public enum InsetPanelArt {
     OBTAINED("gui/screen/advancements/widget/bar_obtained"),
     UNOBTAINED("gui/screen/advancements/widget/bar_unobtained"),
     INVENTORY_EFFECT("gui/container/inventory/effect_background"),
-    INVENTORY_EFFECT_AMBIENT("gui/container/inventory/effect_background_ambient");
+    INVENTORY_EFFECT_AMBIENT("gui/container/inventory/effect_background_ambient"),
+    LIST_SEPARATOR_SOLID("gui/widget/list_separator/solid"),
+    LIST_SEPARATOR_SOFT("gui/widget/list_separator/soft"),
+    INWORLD_LIST_SEPARATOR("gui/widget/list_separator/inworld"),
+    INWORLD_MENU_BACKGROUND("gui/screen/inworld/menu_background");
 
     private final Identifier id;
     private SvgResources.Entry lastEntry;

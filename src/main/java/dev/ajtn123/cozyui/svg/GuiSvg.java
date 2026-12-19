@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package dev.ajtn123.cozyui.svg;
 
+import com.mojang.blaze3d.pipeline.BlendFunction;
+import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -25,6 +27,12 @@ public final class GuiSvg {
             .withVertexShader(SHADER).withFragmentShader(SHADER).withCull(false)
             .withVertexFormat(DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP, VertexFormat.Mode.QUADS)
             .build();
+    private static final RenderPipeline INVERT_PIPELINE = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
+            .withLocation(Identifier.fromNamespaceAndPath("cozyui_modern", "pipeline/svg_invert"))
+            .withVertexShader(SHADER).withFragmentShader(SHADER).withShaderDefine("COZYUI_INVERT").withCull(false)
+            .withColorTargetState(new ColorTargetState(BlendFunction.INVERT))
+            .withVertexFormat(DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP, VertexFormat.Mode.QUADS)
+            .build();
     private static final Identifier INSET_SHADER = Identifier.fromNamespaceAndPath("cozyui_modern", "core/svg_inset_track");
     private static final RenderPipeline INSET_PIPELINE = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
             .withLocation(Identifier.fromNamespaceAndPath("cozyui_modern", "pipeline/svg_inset_track"))
@@ -41,22 +49,30 @@ public final class GuiSvg {
     }
 
     static void draw(GuiGraphicsExtractor graphics, SvgPicture.Prepared picture, int x, int y, int tint, int from, int to) {
-        int start = Math.max(0, from);
-        int width = Math.min(to, picture.width) - start;
-        if (width <= 0 || picture.gui.length == 0 || tint >>> 24 == 0) return;
+        drawRegion(graphics, picture, x, y, tint, from, to, 0, false);
+    }
+
+    static void drawRegion(GuiGraphicsExtractor graphics, SvgPicture.Prepared picture, int x, int y, int tint,
+                           int from, int to, int fromY, boolean invert) {
+        int start = Math.max(0, from), top = Math.max(0, fromY);
+        int width = Math.min(to, picture.width) - start, height = picture.height - top;
+        if (width <= 0 || height <= 0 || picture.gui.length == 0 || tint >>> 24 == 0) return;
         var api = MuiModApi.get();
         var pose = new Matrix3x2f(graphics.pose()).translate(x, y);
-        var viewport = new ScreenRectangle(start, 0, width, picture.height);
+        var viewport = new ScreenRectangle(start, top, width, height);
         var bounds = viewport.transformMaxBounds(pose);
         var clip = api.peekScissorStack(graphics);
         if (clip != null) bounds = bounds.intersection(clip);
-        if (bounds != null) api.submitGuiElementRenderState(graphics, new State(picture, pose, picture.animatedTint(tint),
-                width == picture.width && picture.insideViewport ? clip : bounds, bounds));
+        if (bounds != null) {
+            boolean wholePicture = width == picture.width && height == picture.height && picture.insideViewport;
+            RenderPipeline pipeline = invert ? INVERT_PIPELINE : picture.insetTrack == null ? PIPELINE : INSET_PIPELINE;
+            api.submitGuiElementRenderState(graphics, new State(picture, pose, picture.animatedTint(tint), pipeline,
+                    wholePicture ? clip : bounds, bounds));
+        }
     }
 
-    private record State(SvgPicture.Prepared picture, Matrix3x2fc pose, int tint, ScreenRectangle scissorArea,
-                         ScreenRectangle bounds) implements GuiElementRenderState {
-        @Override public RenderPipeline pipeline() { return picture.insetTrack == null ? PIPELINE : INSET_PIPELINE; }
+    private record State(SvgPicture.Prepared picture, Matrix3x2fc pose, int tint, RenderPipeline pipeline,
+                         ScreenRectangle scissorArea, ScreenRectangle bounds) implements GuiElementRenderState {
         @Override public TextureSetup textureSetup() { return TextureSetup.noTexture(); }
         @Override public void buildVertices(VertexConsumer out) {
             var inset = picture.insetTrack;

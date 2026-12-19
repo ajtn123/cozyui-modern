@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 <!-- Generated with tools/recipe-book-button.cjs using the panel generator. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 18">
-  <rect x="0" y="0" width="20" height="18" rx="4.5" fill="#192820"/>
-  <rect x="0.8" y="0.8" width="18.4" height="16.4" rx="3.7" fill="#334c3c"/>
-  <rect x="0.8" y="0.8" width="18.4" height="14.9" rx="3.7" fill="#93ad9b"/>
-  <rect x="1.6" y="1.6" width="16.8" height="13.3" rx="2.9" fill="#547360"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 19">
+  <rect x="0" y="0" width="20" height="19" rx="4.5" fill="#192820"/>
+  <rect x="0.8" y="0.8" width="18.4" height="17.4" rx="3.7" fill="#334c3c"/>
+  <rect x="0.8" y="0.8" width="18.4" height="15.9" rx="3.7" fill="#93ad9b"/>
+  <rect x="1.6" y="1.6" width="16.8" height="14.3" rx="2.9" fill="#547360"/>
 </svg>

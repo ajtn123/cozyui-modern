@@ -1,0 +1,8 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/hud-meters.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9">
+  <circle cx="4.5" cy="4.8" r="3.8" fill="#163445"/>
+  <circle cx="4.5" cy="4.3" r="3.65" fill="#a6e6fd"/>
+  <circle cx="4.5" cy="4.3" r="2.55" fill="#4798c2"/>
+  <circle cx="3.45" cy="3.1" r="0.85" fill="#f0faff"/>
+</svg>

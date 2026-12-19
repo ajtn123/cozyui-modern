@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/hud-meters.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 4">
+  <rect x="0" y="1" width="16" height="2" rx="1" fill="#ffffff" fill-opacity="0.32"/>
+</svg>

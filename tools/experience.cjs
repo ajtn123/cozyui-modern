@@ -27,3 +27,6 @@ for (const [base, width] of [['hud/experience', 182], ['gui/container/merchant/e
     writeBar(`${base}/fill`, width, '#8ce58b', true);
 }
 writeBar('gui/container/merchant/experience/preview', 102, '#f1f0f3');
+writeBar('hud/jump/track', 182, '#565354');
+writeBar('hud/jump/charge', 182, '#9bcfff');
+writeBar('hud/jump/cooldown', 182, '#8d7aaf');

@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/hud-meters.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <rect x="0" y="1" width="4.95" height="2" rx="1" fill="#ffffff"/>
+  <rect x="11.05" y="1" width="4.95" height="2" rx="1" fill="#ffffff"/>
+  <path d="M 7.35 0.9 Q 8 0 8.65 0.9 L 11 5.6 Q 11.4 6.4 10.5 6.4 H 5.5 Q 4.6 6.4 5 5.6 Z" fill="#ffffff"/>
+</svg>

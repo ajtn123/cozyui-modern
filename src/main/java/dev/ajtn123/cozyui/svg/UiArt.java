@@ -80,6 +80,32 @@ public enum UiArt {
     BEACON_BUTTON_HIGHLIGHTED("gui/container/beacon/button_highlighted", 22, 22),
     CHEST_3("gui/container/chest/three_rows", 176, 79), CHEST_6("gui/container/chest/six_rows", 176, 133),
     SLOT_HOVER("gui/container/chest/slot_hover", 20, 20), HOTBAR("hud/hotbar/background", 182, 22),
+    JUMP_TRACK("hud/jump/track", 182, 5),
+    JUMP_CHARGE("hud/jump/charge", 182, 5),
+    JUMP_COOLDOWN("hud/jump/cooldown", 182, 5),
+    PIP_HEART("hud/vitals/heart", 9, 9),
+    PIP_HEART_HARDCORE("hud/vitals/heart_hardcore", 9, 9),
+    PIP_ARMOR("hud/vitals/armor", 9, 9),
+    PIP_FOOD("hud/vitals/food", 9, 9),
+    PIP_AIR("hud/vitals/air", 9, 9),
+    PIP_AIR_EMPTY("hud/vitals/air_empty", 9, 9),
+    PIP_AIR_BURST("hud/vitals/air_burst", 9, 9),
+    PING_LEVEL_1("gui/widget/connection/level_1", 10, 8),
+    PING_LEVEL_2("gui/widget/connection/level_2", 10, 8),
+    PING_LEVEL_3("gui/widget/connection/level_3", 10, 8),
+    PING_LEVEL_4("gui/widget/connection/level_4", 10, 8),
+    PING_LEVEL_5("gui/widget/connection/level_5", 10, 8),
+    PING_PENDING_1("gui/widget/connection/pending_1", 10, 8),
+    PING_PENDING_2("gui/widget/connection/pending_2", 10, 8),
+    PING_PENDING_3("gui/widget/connection/pending_3", 10, 8),
+    PING_PENDING_4("gui/widget/connection/pending_4", 10, 8),
+    PING_PENDING_5("gui/widget/connection/pending_5", 10, 8),
+    CROSSHAIR("hud/crosshair/reticle", 15, 15),
+    CROSSHAIR_ATTACK_TRACK("hud/crosshair/attack_track", 16, 4),
+    CROSSHAIR_ATTACK_FILL("hud/crosshair/attack_fill", 16, 4),
+    CROSSHAIR_ATTACK_READY("hud/crosshair/attack_ready", 16, 16),
+    HOTBAR_ATTACK_TRACK("hud/attack_indicator/hotbar_track", 18, 18),
+    HOTBAR_ATTACK_FILL("hud/attack_indicator/hotbar_fill", 18, 18),
     XP_TRACK("hud/experience/track", 182, 5), XP_FILL("hud/experience/fill", 182, 5, 1),
     BOSS_TRACK("hud/boss_bar/track", 182, 5),
     BOSS_PINK("hud/boss_bar/fill_pink", 182, 5), BOSS_BLUE("hud/boss_bar/fill_blue", 182, 5),
@@ -94,8 +120,8 @@ public enum UiArt {
     CHECKBOX_NORMAL("gui/widget/checkbox/normal", 17, 17),
     CHECKBOX_HIGHLIGHTED("gui/widget/checkbox/highlighted", 17, 17),
     CHECKBOX_SELECTED("gui/widget/checkbox/selected", 17, 17),
-    RECIPE_BOOK_BUTTON("gui/widget/recipe_book/normal", 20, 18),
-    RECIPE_BOOK_BUTTON_HIGHLIGHTED("gui/widget/recipe_book/highlighted", 20, 18),
+    RECIPE_BOOK_BUTTON("gui/widget/recipe_book/normal", 20, 19),
+    RECIPE_BOOK_BUTTON_HIGHLIGHTED("gui/widget/recipe_book/highlighted", 20, 19),
     ACCESSIBILITY_NORMAL("gui/widget/accessibility/normal", 20, 20),
     ACCESSIBILITY_HIGHLIGHTED("gui/widget/accessibility/highlighted", 20, 20),
     ADVANCEMENTS_FRAME("gui/screen/advancements/frame", 252, 140),
@@ -226,14 +252,30 @@ public enum UiArt {
         return draw(graphics, x, y, from, to, -1);
     }
 
+    boolean drawTintedSlice(GuiGraphicsExtractor graphics, int x, int y, int from, int to, int tint) {
+        return draw(graphics, x, y, from, to, tint);
+    }
+
     private boolean draw(GuiGraphicsExtractor graphics, int x, int y, int clipWidth, int tint) {
         return draw(graphics, x, y, 0, clipWidth, tint);
     }
 
+    public boolean drawInverted(GuiGraphicsExtractor graphics, int x, int y, int from, int to) {
+        return drawRegion(graphics, x, y, from, to, 0, -1, true);
+    }
+
+    public boolean drawBottomSlice(GuiGraphicsExtractor graphics, int x, int y, int firstRow) {
+        return drawRegion(graphics, x, y, 0, width, firstRow, -1, false);
+    }
+
     private boolean draw(GuiGraphicsExtractor graphics, int x, int y, int from, int to, int tint) {
+        return drawRegion(graphics, x, y, from, to, 0, tint, false);
+    }
+
+    private boolean drawRegion(GuiGraphicsExtractor graphics, int x, int y, int from, int to, int fromY, int tint, boolean invert) {
         update();
         if (prepared != null) {
-            GuiSvg.draw(graphics, prepared, x, y, tint, from, to);
+            GuiSvg.drawRegion(graphics, prepared, x, y, tint, from, to, fromY, invert);
             return true;
         }
         var font = Minecraft.getInstance().font;

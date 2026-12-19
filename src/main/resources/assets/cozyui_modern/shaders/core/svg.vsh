@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: GPL-3.0-only
 #version 330
+// SPDX-License-Identifier: GPL-3.0-only
 #moj_import <minecraft:dynamictransforms.glsl>
 #moj_import <minecraft:projection.glsl>
 
