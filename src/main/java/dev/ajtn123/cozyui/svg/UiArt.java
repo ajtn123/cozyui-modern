@@ -11,7 +11,7 @@ import net.minecraft.resources.Identifier;
 
 /** Fixed-layout slots with an active vanilla draw hook. Reserved paths do not belong here until wired. */
 public enum UiArt {
-    PLAYER_INVENTORY("gui/container/shared/player_inventory", 176, 90),
+    PLAYER_INVENTORY("gui/container/shared/player_inventory", 176, 91),
     CREATIVE_INVENTORY("gui/container/creative_inventory/tab_inventory", 195, 136),
     CREATIVE_ITEMS("gui/container/creative_inventory/tab_items", 195, 136),
     CREATIVE_SEARCH("gui/container/creative_inventory/tab_item_search", 195, 136),
@@ -21,6 +21,7 @@ public enum UiArt {
     CREATIVE_TAB_BOTTOM_SELECTED("gui/container/creative_inventory/tab_bottom_selected", 26, 32),
     CREATIVE_SCROLLER("gui/container/creative_inventory/scroller", 12, 15),
     CREATIVE_SCROLLER_DISABLED("gui/container/creative_inventory/scroller_disabled", 12, 15),
+    DISPENSER_WORKSTATION("gui/container/dispenser/workstation", 176, 78),
     CARTOGRAPHY_WORKSTATION("gui/container/cartography_table/workstation", 176, 76),
     CRAFTING_TABLE_WORKSTATION("gui/container/crafting_table/workstation", 176, 76),
     CRAFTER_WORKSTATION("gui/container/crafter/workstation", 176, 76),

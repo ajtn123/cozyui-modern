@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 <!-- Generated with tools/workstations.cjs using the panel and slot-grid generators. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 90">
-  <g transform="translate(1 0)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 91">
+  <g transform="translate(1 1)">
   <rect x="0" y="0" width="174" height="90" rx="7" fill="#151517"/>
   <rect x="1" y="1" width="172" height="88" rx="6" fill="#797a7c"/>
   <rect x="1" y="1" width="172" height="86" rx="6" fill="#d5d6d8"/>

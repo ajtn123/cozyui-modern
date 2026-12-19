@@ -11,6 +11,7 @@ import net.minecraft.client.gui.screens.inventory.BrewingStandScreen;
 import net.minecraft.client.gui.screens.inventory.CartographyTableScreen;
 import net.minecraft.client.gui.screens.inventory.CrafterScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
+import net.minecraft.client.gui.screens.inventory.DispenserScreen;
 import net.minecraft.client.gui.screens.inventory.FurnaceScreen;
 import net.minecraft.client.gui.screens.inventory.SmokerScreen;
 import net.minecraft.network.chat.Component;
@@ -27,6 +28,7 @@ abstract class ContainerLabelsMixin {
         Object screen = this;
         return !(screen instanceof AnvilScreen || screen instanceof FurnaceScreen
                 || screen instanceof BlastFurnaceScreen || screen instanceof SmokerScreen || screen instanceof BrewingStandScreen
-                || screen instanceof CraftingScreen || screen instanceof CrafterScreen || screen instanceof CartographyTableScreen);
+                || screen instanceof CraftingScreen || screen instanceof CrafterScreen || screen instanceof CartographyTableScreen
+                || screen instanceof DispenserScreen);
     }
 }

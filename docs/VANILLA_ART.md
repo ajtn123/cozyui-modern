@@ -10,10 +10,11 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | --- | --- | --- |
 | `gui/container/chest/three_rows.svg` | `0 0 176 168` | Three-row chest, barrel, or Ender chest panel beneath the labels and items |
 | `gui/container/chest/six_rows.svg` | `0 0 176 222` | Six-row chest panel beneath the labels and items |
-| `gui/container/shared/player_inventory.svg` | `0 0 176 90` | Reusable three-row player storage grid and hotbar for workstation screens |
+| `gui/container/shared/player_inventory.svg` | `0 0 176 91` | Reusable three-row player storage grid and hotbar for workstation screens |
 | `gui/container/{crafter,crafting_table}/workstation.svg` | `0 0 176 76` | Separate 3 × 3 crafting faces and result wells over the shared player inventory |
 | `gui/container/crafter/disabled_slot.svg` | `0 0 18 18` | Dark face for each disabled Crafter input slot |
 | `gui/container/cartography_table/workstation.svg` | `0 0 176 76` | Standard-size upper face with its own outline above the shared inventory |
+| `gui/container/dispenser/workstation.svg` | `0 0 176 78` | Centered 3 × 3 upper panel shared by the Dispenser and Dropper |
 | `gui/container/creative_inventory/tab_inventory.svg` | `0 0 195 136` | Integrated player inventory, equipment and model wells, and trash-slot face on the Creative Inventory’s player tab |
 | `gui/container/creative_inventory/tab_{items,item_search}.svg` | `0 0 195 136` | Creative item grids, hotbar, scroll track, and search-field recess when applicable |
 | `gui/container/creative_inventory/tab_{top,bottom}_{selected,unselected}.svg` | `0 0 26 32` | Creative tab faces docked four units behind the frame |
@@ -53,9 +54,11 @@ Run `node tools/boss-bars.cjs` to regenerate the boss-bar SVGs. The track uses a
 
 ### Shared inventory, anvil, and beacon
 
-`node tools/workstations.cjs` generates the workstation panels and their shared player inventory panel. The shared artboard is 176 × 90: the first storage item is at `(8, 8)` and the first hotbar item is at `(8, 66)`, with normal 18-unit spacing. `ContainerArt.drawPlayerInventory` takes the menu’s first storage slot and aligns the artboard to it. The panel lands at `(0, 76)` in 176 × 166 workstations and `(28, 129)` in the 230 × 219 beacon. It contains no “Inventory” text; the vanilla inventory label is suppressed in these screens, and the beacon already omits it. Chests still use their integrated panels.
+For new grid-backed workstation panels, use the generator’s three-GUI-unit default from the slot rims to the flat face edge. The borders and bottom ledge are added outside that margin; reserve title space separately.
 
-The anvil’s hammer, plus, and arrow and the beacon’s pyramid marks use the Tabler font. The anvil keeps its title, edit box behavior, cost, and invalid-result logic; a standalone red Tabler X replaces the invalid-result sprite. The beacon workstation draws over the first five units of the shared inventory frame. It uses four SVG button faces and Tabler check and X icons for confirm and cancel. It keeps its power/payment controls, effect icons, and accepted-item previews. No hook changes slots, input, or menu rules.
+`node tools/workstations.cjs` generates the workstation panels and their shared player inventory panel. The shared artboard is 176 × 91: the first storage item is at `(8, 8)` and the first hotbar item is at `(8, 66)`, with normal 18-unit spacing. `ContainerArt.drawPlayerInventory` takes the menu’s first storage slot and aligns the artboard to it. The artboard lands at `(0, 76)` in 176 × 166 workstations and `(28, 129)` in the 230 × 219 beacon. It contains no “Inventory” text; the vanilla inventory label is suppressed in these screens, and the beacon already omits it. Chests still use their integrated panels.
+
+The anvil’s hammer, plus, and arrow and the beacon’s pyramid marks use the Tabler font. The anvil keeps its title, edit box behavior, cost, and invalid-result logic; a standalone red Tabler X replaces the invalid-result sprite. The beacon workstation draws in front of the shared inventory frame. It uses four SVG button faces and Tabler check and X icons for confirm and cancel. It keeps its power/payment controls, effect icons, and accepted-item previews. No hook changes slots, input, or menu rules.
 
 ### Custom icon sizes
 
@@ -84,13 +87,17 @@ All three vanilla cooking screens share a layout and use separate neutral gray, 
 
 Both use a single upper face with a 3 × 3 checkerboard input grid and a rimmed result well at their respective vanilla coordinates. The Crafting Table uses a neutral gray panel and a white Tabler `arrow-right`. The Crafter uses a warm metal panel, a dark overlay only on disabled slots, and the same Tabler arrow in charcoal when unpowered and red when powered. The Crafter still uses Minecraft’s slot toggles, cursor, tooltip, and synced redstone state. The Crafting Table retains its recipe-book toggle, sidebar, placement, and crafting behavior.
 
+### Dispenser and Dropper
+
+Both blocks use Minecraft’s same generic 3 × 3 screen and `container/dispenser.png`. `node tools/workstations.cjs` generates a centered olive-gray face with a checkerboard grid at the native nine slots and a label-free player inventory below. The upper face overlaps the inventory frame by one unit. The grid has the standard three-unit clearance on the sides and below it, with extra space for the title above. The two-unit ledge is added below the margin. The default block title or custom name carried over from the placed item stays centered. Slot positions, item transfer, and redstone behavior are unchanged.
+
 ### Cartography Table
 
-One standard-size upper face holds the inputs, map preview, and result. It touches the shared player inventory at `y = 76`, but each panel has its own outline and there is no connecting strip. The vanilla preview sprites and live map pixels are uniformly inset together to fit the upper face, including scale, duplicate, and lock previews. Tabler `plus`, `arrow-right`, and `x` replace the workstation symbols; the arrow switches to the red X only when Minecraft reports an invalid operation. Slot positions and map processing remain vanilla.
+One standard-size upper face holds the inputs, map preview, and result. It ends at `y = 76`, just above the shared inventory frame, with no connecting strip. The vanilla preview sprites and live map pixels are uniformly inset together to fit the upper face, including scale, duplicate, and lock previews. Tabler `plus`, `arrow-right`, and `x` replace the workstation symbols; the arrow switches to the red X only when Minecraft reports an invalid operation. Slot positions and map processing remain vanilla.
 
 ### Brewing stand
 
-The brewing stand reuses the shared player inventory panel at `(0, 76)` without an inventory label. The upper face covers the first five units of the shared frame to leave room for the middle bottle well. `node tools/workstations.cjs` builds the warm upper panel, its five 1×1 slot wells, and the fuel and bubble layers. The SVG fuel bar and bubbles are centered over the left bottle slot; the brew arrow is an unstretched Tabler `arrow-down` centered between the ingredient and middle bottle slots. There are no connecting lines. Each indicator has one fixed shadow offset one unit down and right, behind both the idle art and the active fill. Minecraft still supplies the fuel, brew progress and bubble clips, item and empty-slot sprites, and all menu behavior. The CozyUI+ brewing hint chart is intentionally omitted.
+The brewing stand reuses the shared player inventory panel at `(0, 76)` without an inventory label. The upper face overlaps the shared frame to leave room for the middle bottle well. `node tools/workstations.cjs` builds the warm upper panel, its five 1×1 slot wells, and the fuel and bubble layers. The SVG fuel bar and bubbles are centered over the left bottle slot; the brew arrow is an unstretched Tabler `arrow-down` centered between the ingredient and middle bottle slots. There are no connecting lines. Each indicator has one fixed shadow offset one unit down and right, behind both the idle art and the active fill. Minecraft still supplies the fuel, brew progress and bubble clips, item and empty-slot sprites, and all menu behavior. The CozyUI+ brewing hint chart is intentionally omitted.
 
 ## Reserved space for the rest of vanilla
 

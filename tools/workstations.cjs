@@ -23,12 +23,25 @@ function write(name, width, height, ...layers) {
     ].join('\n'));
 }
 
+const STANDARD_GRID_MARGIN = 3;
+function standardGridFace(layout, {header = 0, ...colors}) {
+    const border = 1, ledge = 2;
+    // A standard 18-unit cell wraps a 16-unit item. Its rim is one more unit outside.
+    const itemToFrame = (18 - slots.ITEM_SIZE) / 2 + 1 + STANDARD_GRID_MARGIN + 2 * border;
+    const xs = layout.slots.map(slot => slot.x), ys = layout.slots.map(slot => slot.y);
+    const x = Math.min(...xs) - itemToFrame;
+    const y = Math.min(...ys) - itemToFrame - header;
+    const right = Math.max(...xs) + slots.ITEM_SIZE + itemToFrame;
+    const bottom = Math.max(...ys) + slots.ITEM_SIZE + itemToFrame + ledge;
+    return {bottom, group: face(x, y, {...colors, width: right - x, height: bottom - y, radius: 7, border, ledge})};
+}
+
 const storageStyle = {rim: '#d7d9db', fill: '#939699', alternate: '#838689', divider: '#a7aaad', checkerboard: true};
 // Workstations position this panel from the first main-inventory item slot at (8, 8).
-const inventory = slots.generate(slots.layout('playerStorage'), storageStyle);
-write('shared/player_inventory', 176, 90,
-    face(1, 0, {width: 174, height: 90, radius: 7, margin: 0, color: '#b2b4b7', outline: '#151517', rimColor: '#d5d6d8'}),
-    inventory.group);
+const inventoryLayout = slots.layout('playerStorage');
+const inventoryFace = standardGridFace(inventoryLayout, {color: '#b2b4b7', outline: '#151517', rimColor: '#d5d6d8'});
+write('shared/player_inventory', inventoryLayout.width, inventoryFace.bottom,
+    inventoryFace.group, slots.generate(inventoryLayout, storageStyle).group);
 
 const anvilWellSize = 22;
 const anvilWellLedge = 1.5;
@@ -114,6 +127,13 @@ for (const [kind, inputX, resultX, faceColor, faceRim, gridRim, well, alternate,
 }
 write('crafter/disabled_slot', 18, 18,
     rect(0, 0, 18, 18, 3, '#5d4847'), rect(1, 1, 16, 16, 2, '#3b2c2c'));
+
+const dispenserLayout = slots.layout('custom', {width: 176, height: 166, x: 62, y: 17, columns: 3, rows: 3, pitch: 18});
+const dispenserFace = standardGridFace(dispenserLayout, {header: 10, color: '#aaa38a', rimColor: '#d3cbb0',
+    outline: '#25221b', ledgeColor: '#716b59'});
+const dispenserGrid = slots.generate(dispenserLayout,
+    {rim: '#d6cfb5', fill: '#686352', alternate: '#79745f', divider: '#8e886f', checkerboard: true});
+write('dispenser/workstation', dispenserLayout.width, dispenserFace.bottom, dispenserFace.group, dispenserGrid.group);
 
 const cartographyStyle = {color: '#a4a9be', rimColor: '#cdd1df', outline: '#202331', ledgeColor: '#6c7287'};
 const cartographyWell = (cx, cy, size, fill) => [
