@@ -14,6 +14,10 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/{crafter,crafting_table}/workstation.svg` | `0 0 176 76` | Separate 3 × 3 crafting faces and result wells over the shared player inventory |
 | `gui/container/crafter/disabled_slot.svg` | `0 0 18 18` | Dark face for each disabled Crafter input slot |
 | `gui/container/cartography_table/workstation.svg` | `0 0 176 76` | Standard-size upper face with its own outline above the shared inventory |
+| `gui/container/creative_inventory/tab_inventory.svg` | `0 0 195 136` | Integrated player inventory, equipment and model wells, and trash-slot face on the Creative Inventory’s player tab |
+| `gui/container/creative_inventory/tab_{items,item_search}.svg` | `0 0 195 136` | Creative item grids, hotbar, scroll track, and search-field recess when applicable |
+| `gui/container/creative_inventory/tab_{top,bottom}_{selected,unselected}.svg` | `0 0 26 32` | Creative tab faces docked four units behind the frame |
+| `gui/container/creative_inventory/scroller{,_disabled}.svg` | `0 0 12 15` | Creative scroll thumb, using the current vanilla scroll position |
 | `gui/container/{furnace,blast_furnace,smoker}/workstation.svg` | `0 0 176 76` | Upper panels for all three vanilla cooking screens, above the shared player inventory |
 | `gui/container/brewing_stand/workstation.svg` | `0 0 176 81` | Brewing panel and five slot wells above the shared inventory; no hint chart |
 | `gui/container/brewing_stand/fuel.svg` | `0 0 18 4` | Fuel gauge fill |
@@ -53,6 +57,25 @@ Run `node tools/boss-bars.cjs` to regenerate the boss-bar SVGs. The track uses a
 
 The anvil’s hammer, plus, and arrow and the beacon’s pyramid marks use the Tabler font. The anvil keeps its title, edit box behavior, cost, and invalid-result logic; a standalone red Tabler X replaces the invalid-result sprite. The beacon workstation draws over the first five units of the shared inventory frame. It uses four SVG button faces and Tabler check and X icons for confirm and cancel. It keeps its power/payment controls, effect icons, and accepted-item previews. No hook changes slots, input, or menu rules.
 
+### Custom icon sizes
+
+Use `TablerGlyph.drawCentered` and select a `TablerGlyph.Size` by role. These sizes describe the longest side of the glyph’s visible outline in GUI units, not the text advance, the shadow, or the underlying button or hitbox. The glyph’s proportions stay intact; groups such as the workstation arrow/X pair share a center and a size. Vanilla icons keep their existing dimensions.
+
+| Size | GUI units | Examples |
+| --- | ---: | --- |
+| `BADGE` | 4 | Modified chat message question mark |
+| `COMPACT` | 8 | Report message selection tick |
+| `STANDARD` | 10 | Trash, checkbox, crafting arrows, and workstation plus/X |
+| `LARGE` | 12 | Accessibility, recipe book, Beacon buttons and tiers, furnace flame |
+| `PROGRESS` | 16 | Brewing and furnace progress arrows |
+| `DISPLAY` | 24 | Anvil hammer |
+
+### Creative Inventory
+
+`node tools/workstations.cjs` generates the three native 195 × 136 panels. The player tab has five wells for armor and offhand and a dark recess behind the vanilla player preview whose half-unit rim aligns with the armor wells. The trash slot at `(173, 112)` uses a Tabler `trash-x` (`U+EF88`) above a muted red face with the same one-unit rim as the hotbar. Item and search tabs share a 9 × 5 checkerboard grid, hotbar, and scroll track. The search recess extends behind the grid’s upper-right corner so their outlines meet without a gap.
+
+`node tools/creative-tabs.cjs` generates four faces with the same contour generator as Advancement tabs. All seven vanilla columns share them; selected tabs reach two units farther out. The selected face is drawn behind the panel, like the unselected faces. Minecraft retains the tab item icons, positions, tooltips, pager, scroll behavior, search input, equipment markers, trash interaction, and mouse-following player preview. Unrecognized background textures keep their vanilla drawing path.
+
 ### Furnace, blast furnace, and smoker
 
 All three vanilla cooking screens share a layout and use separate neutral gray, blue-gray, and warm-toned SVG panels. Each has one outer frame and three individual 1 × 1 slot wells with a one-unit rim, no nested panels, and no connecting bar. The Tabler flame brightens from the bottom as fuel remains and the arrow brightens from the left as cooking progresses. The hook uses Minecraft’s existing sprite clip rectangles; neither glyph slides or scales during progress. The recipe-book toggle keeps its vanilla position and behavior; slot items and the screen title remain vanilla.
@@ -75,7 +98,7 @@ Use one subdirectory per vanilla surface, with separate filenames for layers suc
 
 | Reserved path | Scope and examples |
 | --- | --- |
-| `gui/container/<menu>/<layer>.svg` | Survival and creative inventories, other chest variants, enchanting, merchant, mounts, and other inventory menus |
+| `gui/container/<menu>/<layer>.svg` | Survival inventory, other chest variants, enchanting, merchant, mounts, and other inventory menus |
 | `gui/screen/<screen>/<layer>.svg` | Title, pause, world selection and creation, multiplayer, server edit, settings, resource and data packs, accessibility, chat input, sign and book editors, advancements, stats, credits, death, loading, confirmation, and other screens |
 | `gui/widget/<widget>/<layer>.svg` | Shared buttons, tabs, sliders, scrollbars, text fields, lists, and reusable frames |
 | `gui/overlay/<overlay>/<layer>.svg` | GUI overlays such as item tooltips, recipe book, notifications, and screen-local popups |
@@ -103,7 +126,7 @@ The report picker draws Tabler’s `check` (`U+EA5E`) in green with no backgroun
 
 ### Accessibility-button example
 
-[`gui/widget/accessibility/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/accessibility/) contains two 20 × 20 SVG faces, `normal.svg` and `highlighted.svg`. The enabled icon-only button draws Tabler's `hand-stop` (`U+EC2E`) over the face with the `cozyui_modern:tabler_icons` font. It uses a roughly 12-unit icon area centered above the 2-unit ledge, with a slight offset for optical centering and a text drop shadow like the CozyUI+ reference. The GUI pose sets the size because Modern UI doesn't use the TTF provider's size and shift settings. Disabled and labeled variants keep their vanilla art. Minecraft still owns button placement, state, input, and narration; the font character is used only for drawing.
+[`gui/widget/accessibility/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/accessibility/) contains two 20 × 20 SVG faces, `normal.svg` and `highlighted.svg`. The enabled icon-only button draws Tabler's `hand-stop` (`U+EC2E`) over the face with the `cozyui_modern:tabler_icons` font. It uses the shared 12-unit `LARGE` size, centered above the 2-unit ledge, with a text drop shadow like the CozyUI+ reference. The GUI pose sets the size because Modern UI doesn't use the TTF provider's size and shift settings. Disabled and labeled variants keep their vanilla art. Minecraft still owns button placement, state, input, and narration; the font character is used only for drawing.
 
 To regenerate the faces, run `node tools/accessibility.cjs` from the mod directory. To regenerate the checked-in TTF subset, download the pinned [`tabler-icons.ttf`](https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.33.0/dist/fonts/tabler-icons.ttf), install `fonttools==4.63.0`, and run `python tools/icons/subset-tabler.py path/to/tabler-icons.ttf`. Add glyphs to the subset only when a UI element uses them. While batching font changes, regenerate the local TTF before previewing new glyphs. The normal Gradle build doesn't need Node, Python, or the full font. Keep the [Tabler attribution and MIT license](../NOTICE.md) with the glyph.
 

@@ -20,31 +20,27 @@ public final class ContainerArt {
 
     public static void drawAnvil(GuiGraphicsExtractor graphics, int x, int y, AnvilMenu menu) {
         if (UiArt.ANVIL_WORKSTATION.draw(graphics, x, y)) {
-            TablerGlyph.HAMMER.draw(graphics, x + 12, y + 4, 4, 0xff28333f, false);
-            TablerGlyph.PLUS.draw(graphics, x + 53, y + 48, 1.7f, ICON_COLOR, true);
+            TablerGlyph.HAMMER.drawCentered(graphics, x + 25, y + 19.5f, TablerGlyph.Size.DISPLAY, 0xff28333f, false);
+            TablerGlyph.PLUS.drawCentered(graphics, x + 58, y + 55, TablerGlyph.Size.STANDARD, ICON_COLOR, true);
             if ((!menu.getSlot(0).hasItem() && !menu.getSlot(1).hasItem()) || menu.getSlot(menu.getResultSlot()).hasItem()) {
-                drawAnvilStatus(graphics, x + 113, y + 55, false);
+                drawStatus(graphics, x + 113, y + 55, false);
             }
         }
         drawPlayerInventory(graphics, x, y, menu.getSlot(3));
     }
 
     /** Align both status glyphs by their visible bounds, not by the font's text origin. */
-    public static void drawAnvilStatus(GuiGraphicsExtractor graphics, int centerX, int centerY, boolean invalid) {
+    public static void drawStatus(GuiGraphicsExtractor graphics, float centerX, float centerY, boolean invalid) {
         if (invalid) {
-            TablerGlyph.X.draw(graphics, centerX - 4.75f, centerY - 7.5f, 2, 0xfff07161, true);
+            TablerGlyph.X.drawCentered(graphics, centerX, centerY, TablerGlyph.Size.STANDARD, 0xfff07161, true);
         } else {
-            TablerGlyph.ARROW_RIGHT.draw(graphics, centerX - 5, centerY - 7.25f, 1.9f, ICON_COLOR, true);
+            TablerGlyph.ARROW_RIGHT.drawCentered(graphics, centerX, centerY, TablerGlyph.Size.STANDARD, ICON_COLOR, true);
         }
     }
 
     public static void drawCartographyIcons(GuiGraphicsExtractor graphics, int x, int y, boolean invalid) {
-        TablerGlyph.PLUS.draw(graphics, x + 18.75f, y + 35, 1.7f, ICON_COLOR, true);
-        if (invalid) {
-            TablerGlyph.X.draw(graphics, x + 44.25f, y + 34.5f, 2, 0xfff07161, true);
-        } else {
-            TablerGlyph.ARROW_RIGHT.draw(graphics, x + 43.25f, y + 33.5f, 2.2f, ICON_COLOR, true);
-        }
+        TablerGlyph.PLUS.drawCentered(graphics, x + 23, y + 41.5f, TablerGlyph.Size.STANDARD, ICON_COLOR, true);
+        drawStatus(graphics, x + 49, y + 41.5f, invalid);
     }
 
     public static void drawBeacon(GuiGraphicsExtractor graphics, int x, int y, BeaconMenu menu) {
@@ -54,7 +50,7 @@ public final class ContainerArt {
             for (int tier = 0; tier < BEACON_TIERS.length; tier++) {
                 int left = x + (tier == 3 ? 157 : 17);
                 int top = y + 25 + (tier == 3 ? 0 : tier * 25);
-                TablerGlyph.PYRAMID.draw(graphics, left, top, 1.55f, 0xffbce2dd, false);
+                TablerGlyph.PYRAMID.drawCentered(graphics, left + 6, top + 6, TablerGlyph.Size.LARGE, 0xffbce2dd, false);
                 graphics.text(font, BEACON_TIERS[tier], left + 13, top + 2, ICON_COLOR, false);
             }
         }

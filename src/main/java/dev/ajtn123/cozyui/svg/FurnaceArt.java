@@ -53,10 +53,10 @@ public enum FurnaceArt {
     }
 
     private static void drawFlame(GuiGraphicsExtractor graphics, int x, int y, int color) {
-        TablerGlyph.FLAME.draw(graphics, x + 2.75f, y - 0.5f, 1.85f, color, false);
+        TablerGlyph.FLAME.drawCentered(graphics, x + 7.5f, y + 6.25f, TablerGlyph.Size.LARGE, color, false);
     }
 
     private static void drawArrow(GuiGraphicsExtractor graphics, int x, int y, int color) {
-        TablerGlyph.ARROW_RIGHT.draw(graphics, x + 4, y - 4, 3.1f, color, false);
+        TablerGlyph.ARROW_RIGHT.drawCentered(graphics, x + 12, y + 8, TablerGlyph.Size.PROGRESS, color, false);
     }
 }

@@ -23,10 +23,9 @@ function write(name, width, height, ...layers) {
     ].join('\n'));
 }
 
-// Both windows position this panel from the first main-inventory item slot at (8, 8).
-const inventory = slots.generate(slots.layout('playerStorage'), {
-    rim: '#d7d9db', fill: '#939699', alternate: '#838689', divider: '#a7aaad', checkerboard: true,
-});
+const storageStyle = {rim: '#d7d9db', fill: '#939699', alternate: '#838689', divider: '#a7aaad', checkerboard: true};
+// Workstations position this panel from the first main-inventory item slot at (8, 8).
+const inventory = slots.generate(slots.layout('playerStorage'), storageStyle);
 write('shared/player_inventory', 176, 90,
     face(1, 0, {width: 174, height: 90, radius: 7, margin: 0, color: '#b2b4b7', outline: '#151517', rimColor: '#d5d6d8'}),
     inventory.group);
@@ -126,3 +125,38 @@ write('cartography_table/workstation', 176, 76,
     face(1, 0, {width: 174, height: 76, radius: 7, ...cartographyStyle}),
     ...cartographyWell(23, 23, 20, '#656c83'), ...cartographyWell(23, 60, 20, '#656c83'),
     ...cartographyWell(153, 47, 24, '#535b73'));
+
+const creativeGrid = (x, y, columns, rows, style) => slots.generate(
+    slots.layout('custom', {width: 195, height: 136, x, y, columns, rows, pitch: 18}), style).group;
+const creativeFace = face(1, 0, {width: 193, height: 136, radius: 7, color: '#b2b4b7', outline: '#151517', rimColor: '#d5d6d8'});
+const creativeHotbar = creativeGrid(9, 112, 9, 1, {...storageStyle, fill: storageStyle.alternate, alternate: storageStyle.fill});
+const equipmentStyle = {...storageStyle, fill: '#85898e', checkerboard: false, rimWidth: 0.5};
+const armorTop = 6, armorBottom = 33;
+const {rimWidth: equipmentRim} = equipmentStyle;
+const portraitY = armorTop - 1 - equipmentRim;
+const portraitHeight = armorBottom - armorTop + 18 + 2 * equipmentRim;
+write('creative_inventory/tab_inventory', 195, 136,
+    creativeFace,
+    // Match the armor wells' top, bottom, and half-unit rim without moving the vanilla preview.
+    rect(72, portraitY, 34, portraitHeight, 3 + equipmentRim, equipmentStyle.rim),
+    rect(72 + equipmentRim, portraitY + equipmentRim, 34 - 2 * equipmentRim, portraitHeight - 2 * equipmentRim, 3, '#303338'),
+    ...[[35, 20], [54, armorTop], [54, armorBottom], [108, armorTop], [108, armorBottom]].map(([x, y]) =>
+        creativeGrid(x, y, 1, 1, equipmentStyle)),
+    creativeGrid(9, 54, 9, 3, storageStyle),
+    creativeHotbar,
+    creativeGrid(173, 112, 1, 1, {...storageStyle, rim: '#e0cbcd', fill: '#805f61', checkerboard: false}));
+
+for (const search of [false, true]) {
+    write(`creative_inventory/tab_${search ? 'item_search' : 'items'}`, 195, 136, creativeFace,
+        // Extend the search recess behind the grid far enough to meet its rounded upper-right corner.
+        ...(search ? [rect(79, 3, 92, 19, 4, storageStyle.rim), rect(80, 4, 90, 17, 3, '#575b61')] : []),
+        creativeGrid(9, 18, 9, 5, storageStyle), creativeHotbar,
+        rect(174, 16, 14, 114, 3, storageStyle.rim), rect(175, 17, 12, 112, 2, '#393a40'));
+}
+for (const [name, color, rimColor] of [
+    ['scroller', '#858589', '#c9c8cc'], ['scroller_disabled', '#46454a', '#67666b'],
+]) {
+    write(`creative_inventory/${name}`, 12, 15,
+        face(0, 0, {width: 12, height: 15, radius: 3, border: 0.75, ledge: 1.5,
+            color, rimColor, outline: '#151517'}));
+}

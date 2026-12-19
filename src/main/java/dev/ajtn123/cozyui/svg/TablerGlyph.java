@@ -9,31 +9,57 @@ import net.minecraft.resources.Identifier;
 
 /** Render-only glyphs from the bundled Tabler subset; not used as narration or tooltip text. */
 public final class TablerGlyph {
-    private static final FontDescription FONT = new FontDescription.Resource(
-            Identifier.fromNamespaceAndPath("cozyui_modern", "tabler_icons"));
-    static final TablerGlyph HAND_STOP = new TablerGlyph("\uec2e");
-    public static final TablerGlyph CHECK = new TablerGlyph("\uea5e");
-    public static final TablerGlyph X = new TablerGlyph("\ueb55");
-    public static final TablerGlyph QUESTION_MARK = new TablerGlyph("\uec9d");
-    static final TablerGlyph HAMMER = new TablerGlyph("\uef91");
-    static final TablerGlyph PLUS = new TablerGlyph("\ueb0b");
-    static final TablerGlyph ARROW_RIGHT = new TablerGlyph("\uea1f");
-    static final TablerGlyph ARROW_DOWN = new TablerGlyph("\uea16");
-    static final TablerGlyph PYRAMID = new TablerGlyph("\ueec5");
-    static final TablerGlyph FLAME = new TablerGlyph("\uec2c");
-    static final TablerGlyph BOOK = new TablerGlyph("\uea39");
+    /** Nominal longest visible side in GUI units, excluding the text shadow. */
+    public enum Size {
+        BADGE(4), COMPACT(8), STANDARD(10), LARGE(12), PROGRESS(16), DISPLAY(24);
 
-    private final Component text;
+        private final int units;
 
-    private TablerGlyph(String character) {
-        text = Component.literal(character).withStyle(style -> style.withFont(FONT));
+        Size(int units) {
+            this.units = units;
+        }
     }
 
-    public void draw(GuiGraphicsExtractor graphics, float x, float y, float scale, int tint, boolean shadow) {
-        // Modern UI ignores TTF provider sizing. Size the glyph with the GUI pose.
+    private static final FontDescription FONT = new FontDescription.Resource(
+            Identifier.fromNamespaceAndPath("cozyui_modern", "tabler_icons"));
+    private static final float FONT_UNIT = 8f / 1000;
+    private static final float BASELINE = 7;
+
+    // Ink width and vertical bounds in the pinned Tabler TTF's font units (all have zero left bearing).
+    static final TablerGlyph HAND_STOP = new TablerGlyph("\uec2e", 773, -60, 861);
+    public static final TablerGlyph CHECK = new TablerGlyph("\uea5e", 710, 150, 650);
+    public static final TablerGlyph X = new TablerGlyph("\ueb55", 588, 106, 693);
+    public static final TablerGlyph QUESTION_MARK = new TablerGlyph("\uec9d", 421, 63, 733);
+    static final TablerGlyph HAMMER = new TablerGlyph("\uef91", 824, -21, 805);
+    static final TablerGlyph PLUS = new TablerGlyph("\ueb0b", 664, 68, 733);
+    static final TablerGlyph ARROW_RIGHT = new TablerGlyph("\uea1f", 667, 107, 692);
+    static final TablerGlyph ARROW_DOWN = new TablerGlyph("\uea16", 586, 65, 738);
+    static final TablerGlyph PYRAMID = new TablerGlyph("\ueec5", 890, -64, 861);
+    static final TablerGlyph FLAME = new TablerGlyph("\uec2c", 670, -21, 858);
+    static final TablerGlyph BOOK = new TablerGlyph("\uea39", 833, 62, 745);
+    public static final TablerGlyph TRASH_X = new TablerGlyph("\uef88", 756, -17, 817);
+
+    private final Component text;
+    private final float inkCenterX;
+    private final float inkCenterY;
+    private final float longestSide;
+
+    private TablerGlyph(String character, int inkWidth, int yMin, int yMax) {
+        text = Component.literal(character).withStyle(style -> style.withFont(FONT));
+        inkCenterX = inkWidth * FONT_UNIT / 2;
+        inkCenterY = BASELINE - (yMin + yMax) * FONT_UNIT / 2;
+        longestSide = Math.max(inkWidth, yMax - yMin) * FONT_UNIT;
+    }
+
+    public void drawCentered(GuiGraphicsExtractor graphics, float centerX, float centerY, Size size, int tint, boolean shadow) {
+        // Scale the text uniformly by its ink bounds, not its advance or the ignored TTF provider size.
+        float scale = size.units / longestSide;
         var pose = graphics.pose();
-        pose.pushMatrix().translate(x, y).scale(scale, scale);
-        graphics.text(Minecraft.getInstance().font, text, 0, 0, tint, shadow);
-        pose.popMatrix();
+        pose.pushMatrix().translate(centerX - inkCenterX * scale, centerY - inkCenterY * scale).scale(scale, scale);
+        try {
+            graphics.text(Minecraft.getInstance().font, text, 0, 0, tint, shadow);
+        } finally {
+            pose.popMatrix();
+        }
     }
 }

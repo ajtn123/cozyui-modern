@@ -16,7 +16,7 @@ abstract class GuiMessageTagIconMixin {
     private void cozyui$drawModifiedTag(GuiGraphicsExtractor graphics, int x, int y, CallbackInfo ci) {
         if ((Object) this != GuiMessageTag.Icon.CHAT_MODIFIED) return;
         if (UiArt.CHAT_MODIFIED.draw(graphics, x, y)) {
-            TablerGlyph.QUESTION_MARK.draw(graphics, x + 3.1f, y + 1.5f, 0.75f, 0xffe1e1e6, false);
+            TablerGlyph.QUESTION_MARK.drawCentered(graphics, x + 4.5f, y + 4.5f, TablerGlyph.Size.BADGE, 0xffe1e1e6, false);
         }
         ci.cancel();
     }

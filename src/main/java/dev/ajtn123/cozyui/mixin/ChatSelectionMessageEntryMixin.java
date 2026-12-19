@@ -19,7 +19,7 @@ abstract class ChatSelectionMessageEntryMixin {
     private boolean cozyui$selectionMark(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite,
                                          int x, int y, int width, int height) {
         if (!cozyui$checkmark.equals(sprite) || width != 9 || height != 8) return true;
-        TablerGlyph.CHECK.draw(graphics, x + 0.85f, y - 0.95f, 1.3f, 0xff72df52, false);
+        TablerGlyph.CHECK.drawCentered(graphics, x + width / 2f, y + height / 2f, TablerGlyph.Size.COMPACT, 0xff72df52, false);
         return false;
     }
 }

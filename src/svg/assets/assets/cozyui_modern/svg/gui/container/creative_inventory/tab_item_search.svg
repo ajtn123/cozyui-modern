@@ -1,0 +1,78 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/workstations.cjs using the panel and slot-grid generators. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 136">
+  <g transform="translate(1 0)">
+  <rect x="0" y="0" width="193" height="136" rx="7" fill="#151517"/>
+  <rect x="1" y="1" width="191" height="134" rx="6" fill="#797a7c"/>
+  <rect x="1" y="1" width="191" height="132" rx="6" fill="#d5d6d8"/>
+  <rect x="2" y="2" width="189" height="130" rx="5" fill="#b2b4b7"/>
+  </g>
+  <rect x="79" y="3" width="92" height="19" rx="4" fill="#d7d9db"/>
+  <rect x="80" y="4" width="90" height="17" rx="3" fill="#575b61"/>
+<g>
+  <rect x="7" y="16" width="164" height="92" rx="4" fill="#d7d9db"/>
+  <path d="M 11 17 H 26 V 35 H 8 V 20 Q 8 17 11 17 Z" fill="#939699"/>
+  <rect x="26" y="17" width="18" height="18" fill="#838689"/>
+  <rect x="44" y="17" width="18" height="18" fill="#939699"/>
+  <rect x="62" y="17" width="18" height="18" fill="#838689"/>
+  <rect x="80" y="17" width="18" height="18" fill="#939699"/>
+  <rect x="98" y="17" width="18" height="18" fill="#838689"/>
+  <rect x="116" y="17" width="18" height="18" fill="#939699"/>
+  <rect x="134" y="17" width="18" height="18" fill="#838689"/>
+  <path d="M 152 17 H 167 Q 170 17 170 20 V 35 H 152 V 17 Z" fill="#939699"/>
+  <rect x="8" y="35" width="18" height="18" fill="#838689"/>
+  <rect x="26" y="35" width="18" height="18" fill="#939699"/>
+  <rect x="44" y="35" width="18" height="18" fill="#838689"/>
+  <rect x="62" y="35" width="18" height="18" fill="#939699"/>
+  <rect x="80" y="35" width="18" height="18" fill="#838689"/>
+  <rect x="98" y="35" width="18" height="18" fill="#939699"/>
+  <rect x="116" y="35" width="18" height="18" fill="#838689"/>
+  <rect x="134" y="35" width="18" height="18" fill="#939699"/>
+  <rect x="152" y="35" width="18" height="18" fill="#838689"/>
+  <rect x="8" y="35" width="162" height="0.75" fill="#a7aaad"/>
+  <rect x="8" y="53" width="18" height="18" fill="#939699"/>
+  <rect x="26" y="53" width="18" height="18" fill="#838689"/>
+  <rect x="44" y="53" width="18" height="18" fill="#939699"/>
+  <rect x="62" y="53" width="18" height="18" fill="#838689"/>
+  <rect x="80" y="53" width="18" height="18" fill="#939699"/>
+  <rect x="98" y="53" width="18" height="18" fill="#838689"/>
+  <rect x="116" y="53" width="18" height="18" fill="#939699"/>
+  <rect x="134" y="53" width="18" height="18" fill="#838689"/>
+  <rect x="152" y="53" width="18" height="18" fill="#939699"/>
+  <rect x="8" y="53" width="162" height="0.75" fill="#a7aaad"/>
+  <rect x="8" y="71" width="18" height="18" fill="#838689"/>
+  <rect x="26" y="71" width="18" height="18" fill="#939699"/>
+  <rect x="44" y="71" width="18" height="18" fill="#838689"/>
+  <rect x="62" y="71" width="18" height="18" fill="#939699"/>
+  <rect x="80" y="71" width="18" height="18" fill="#838689"/>
+  <rect x="98" y="71" width="18" height="18" fill="#939699"/>
+  <rect x="116" y="71" width="18" height="18" fill="#838689"/>
+  <rect x="134" y="71" width="18" height="18" fill="#939699"/>
+  <rect x="152" y="71" width="18" height="18" fill="#838689"/>
+  <rect x="8" y="71" width="162" height="0.75" fill="#a7aaad"/>
+  <path d="M 8 89 H 26 V 107 H 11 Q 8 107 8 104 V 89 Z" fill="#939699"/>
+  <rect x="26" y="89" width="18" height="18" fill="#838689"/>
+  <rect x="44" y="89" width="18" height="18" fill="#939699"/>
+  <rect x="62" y="89" width="18" height="18" fill="#838689"/>
+  <rect x="80" y="89" width="18" height="18" fill="#939699"/>
+  <rect x="98" y="89" width="18" height="18" fill="#838689"/>
+  <rect x="116" y="89" width="18" height="18" fill="#939699"/>
+  <rect x="134" y="89" width="18" height="18" fill="#838689"/>
+  <path d="M 152 89 H 170 V 104 Q 170 107 167 107 H 152 V 89 Z" fill="#939699"/>
+  <rect x="8" y="89" width="162" height="0.75" fill="#a7aaad"/>
+</g>
+<g>
+  <rect x="7" y="110" width="164" height="20" rx="4" fill="#d7d9db"/>
+  <path d="M 11 111 H 26 V 129 H 11 Q 8 129 8 126 V 114 Q 8 111 11 111 Z" fill="#838689"/>
+  <rect x="26" y="111" width="18" height="18" fill="#939699"/>
+  <rect x="44" y="111" width="18" height="18" fill="#838689"/>
+  <rect x="62" y="111" width="18" height="18" fill="#939699"/>
+  <rect x="80" y="111" width="18" height="18" fill="#838689"/>
+  <rect x="98" y="111" width="18" height="18" fill="#939699"/>
+  <rect x="116" y="111" width="18" height="18" fill="#838689"/>
+  <rect x="134" y="111" width="18" height="18" fill="#939699"/>
+  <path d="M 152 111 H 167 Q 170 111 170 114 V 126 Q 170 129 167 129 H 152 V 111 Z" fill="#838689"/>
+</g>
+  <rect x="174" y="16" width="14" height="114" rx="3" fill="#d7d9db"/>
+  <rect x="175" y="17" width="12" height="112" rx="2" fill="#393a40"/>
+</svg>

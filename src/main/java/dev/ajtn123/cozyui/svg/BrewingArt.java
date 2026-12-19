@@ -61,6 +61,6 @@ public final class BrewingArt {
     }
 
     private static void drawArrow(GuiGraphicsExtractor graphics, int x, int y, int color) {
-        TablerGlyph.ARROW_DOWN.draw(graphics, x + 3, y - 1.25f, 2.7f, color, false);
+        TablerGlyph.ARROW_DOWN.drawCentered(graphics, x + ARROW_SIZE / 2f, y + ARROW_SIZE / 2f, TablerGlyph.Size.PROGRESS, color, false);
     }
 }

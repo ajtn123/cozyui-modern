@@ -15,6 +15,6 @@ public final class CraftingArt {
     }
 
     public static void drawArrow(GuiGraphicsExtractor graphics, int centerX, int centerY, int color) {
-        TablerGlyph.ARROW_RIGHT.draw(graphics, centerX - 5.75f, centerY - 8.5f, 2.2f, color, true);
+        TablerGlyph.ARROW_RIGHT.drawCentered(graphics, centerX, centerY, TablerGlyph.Size.STANDARD, color, true);
     }
 }

@@ -34,7 +34,7 @@ abstract class AnvilScreenMixin {
                                       int x, int y, int width, int height) {
         if (!sprite.getNamespace().equals("minecraft") || !sprite.getPath().equals("container/anvil/error")
                 || width != 28 || height != 21) return true;
-        ContainerArt.drawAnvilStatus(graphics, x + 14, y + 10, true);
+        ContainerArt.drawStatus(graphics, x + 14, y + 10, true);
         return false;
     }
 }

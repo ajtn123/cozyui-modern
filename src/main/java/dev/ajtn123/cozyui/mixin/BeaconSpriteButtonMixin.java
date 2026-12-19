@@ -17,8 +17,8 @@ abstract class BeaconSpriteButtonMixin {
                                       int x, int y, int width, int height) {
         if (!sprite.getNamespace().equals("minecraft") || width != 18 || height != 18) return true;
         switch (sprite.getPath()) {
-            case "container/beacon/confirm" -> TablerGlyph.CHECK.draw(graphics, x + 2.25f, y - 1.15f, 2.4f, 0xff86e752, true);
-            case "container/beacon/cancel" -> TablerGlyph.X.draw(graphics, x + 2.25f, y - 1.15f, 2.4f, 0xfff07161, true);
+            case "container/beacon/confirm" -> TablerGlyph.CHECK.drawCentered(graphics, x + width / 2f, y + height / 2f - 1, TablerGlyph.Size.LARGE, 0xff86e752, true);
+            case "container/beacon/cancel" -> TablerGlyph.X.drawCentered(graphics, x + width / 2f, y + height / 2f - 1, TablerGlyph.Size.LARGE, 0xfff07161, true);
             default -> { return true; }
         }
         return false;

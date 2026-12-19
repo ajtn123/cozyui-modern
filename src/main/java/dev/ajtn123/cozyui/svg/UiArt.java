@@ -12,6 +12,15 @@ import net.minecraft.resources.Identifier;
 /** Fixed-layout slots with an active vanilla draw hook. Reserved paths do not belong here until wired. */
 public enum UiArt {
     PLAYER_INVENTORY("gui/container/shared/player_inventory", 176, 90),
+    CREATIVE_INVENTORY("gui/container/creative_inventory/tab_inventory", 195, 136),
+    CREATIVE_ITEMS("gui/container/creative_inventory/tab_items", 195, 136),
+    CREATIVE_SEARCH("gui/container/creative_inventory/tab_item_search", 195, 136),
+    CREATIVE_TAB_TOP("gui/container/creative_inventory/tab_top_unselected", 26, 32),
+    CREATIVE_TAB_TOP_SELECTED("gui/container/creative_inventory/tab_top_selected", 26, 32),
+    CREATIVE_TAB_BOTTOM("gui/container/creative_inventory/tab_bottom_unselected", 26, 32),
+    CREATIVE_TAB_BOTTOM_SELECTED("gui/container/creative_inventory/tab_bottom_selected", 26, 32),
+    CREATIVE_SCROLLER("gui/container/creative_inventory/scroller", 12, 15),
+    CREATIVE_SCROLLER_DISABLED("gui/container/creative_inventory/scroller_disabled", 12, 15),
     CARTOGRAPHY_WORKSTATION("gui/container/cartography_table/workstation", 176, 76),
     CRAFTING_TABLE_WORKSTATION("gui/container/crafting_table/workstation", 176, 76),
     CRAFTER_WORKSTATION("gui/container/crafter/workstation", 176, 76),
@@ -125,7 +134,7 @@ public enum UiArt {
     }
 
     private static void drawCheckmark(GuiGraphicsExtractor graphics, int x, int y, int tint) {
-        TablerGlyph.CHECK.draw(graphics, x + 3.85f, y + 2.2f, 1.65f, tint, false);
+        TablerGlyph.CHECK.drawCentered(graphics, x + 8.5f, y + 8.5f, TablerGlyph.Size.STANDARD, tint, false);
     }
 
     static void warm() {
