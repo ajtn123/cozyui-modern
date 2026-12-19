@@ -13,11 +13,16 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/chest/slot_hover.svg` | `0 0 20 20` | Around the hovered slot in either chest layout, behind the item |
 | `hud/hotbar/background.svg` | `0 0 182 22` | Main player hotbar backdrop; selection and offhand sprites are separate |
 | `hud/experience/track.svg` | `0 0 182 5` | Track when vanilla shows the experience bar |
-| `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill; Minecraft's current XP clips it from the right |
+| `hud/experience/fill.svg` | `0 0 182 5` | Full-width fill with a 40-second color cycle; Minecraft's current XP clips it from the right |
 | `gui/widget/accessibility/{normal,highlighted}.svg` | `0 0 20 20` | Enabled icon-only accessibility button face, selected by hover or keyboard focus |
 | `gui/widget/accessibility/hand_stop.svg` | `0 0 12 12` | On top of the accessibility button face, at `(4, 3)` relative to the button |
+| `gui/screen/advancements/frame.svg` | `0 0 252 140` | Window frame and title rail with a transparent 234 × 113 graph opening |
+| `gui/screen/advancements/tab_{above,below}[_selected].svg` | `0 0 28 32` | Top and bottom tab backgrounds |
+| `gui/screen/advancements/tab_{left,right}[_selected].svg` | `0 0 32 28` | Left and right tab backgrounds |
 
 Open [the panel generator](../tools/panel.html) from your checkout to preview a frame with adjacent borders and a bottom-only ledge, copy an SVG `<g>`, or download a complete SVG. The chest presets generate just the outer frame. Keep the slot artwork above it: the 18-unit cell grid starts at `(7, 17)` and the 16-unit item area starts at `(8, 18)`. For three/six rows, the inventory grid starts at `y=84/138` and the hotbar at `y=142/196`, each one unit above its vanilla item origin. Frame margins do not move the grids.
+
+The [slot-grid generator](../tools/slots.html) exports the survival inventory and three- and six-row chest layouts, or a custom grid, using the six-row chest SVG as the style reference. It exports the slot wells alone, with no background frame. Its optional item guides mark Minecraft’s 16 × 16 item areas but are not exported. The survival inventory preset is an art reference only until that screen has a draw hook.
 
 Active slots report missing or bad SVGs in place rather than falling back. Vanilla elements without a CozyUI Modern draw hook are not considered missing.
 
@@ -42,3 +47,9 @@ If an artwork needs an SVG feature that the README doesn't list, flag it for rev
 [`gui/widget/accessibility/`](../src/svg/assets/assets/cozyui_modern/svg/gui/widget/accessibility/) contains two separate 20 × 20 faces, `normal.svg` and `highlighted.svg`, plus a transparent 12 × 12 `hand_stop.svg`. Place the glyph at `(4, 3)` relative to either face: center it in the 20 × 18 area above the 2-unit bottom ledge. Other icon-only buttons with the same dimensions and style can share the faces and use the same centering rule for their glyphs. The enabled 20 × 20 icon-only accessibility button uses this artwork. Disabled and labeled variants keep their vanilla art. Minecraft still owns button placement, state, input, and narration.
 
 To regenerate it, run `npm ci --prefix tools/icons` and `npm --prefix tools/icons run generate:accessibility` from the mod directory. The optional authoring tool expands the vendored Tabler outline into filled contours and uses the panel generator for the faces. The normal Gradle build and the client do not need Node or the conversion libraries. Keep the [Tabler attribution and MIT license](../NOTICE.md) with the glyph.
+
+### Advancements tabs
+
+Run `node tools/advancement-tabs.cjs` from the mod directory to regenerate the eight backgrounds without extra dependencies. Each side shares one SVG per state regardless of slot position. Both states extend four GUI units under the frame; the selected tab reaches two units farther outward without changing its hitbox. The bottom and side tabs have a two-unit ledge along their physical bottom edge. Minecraft keeps its tab placement, item icons, click targets, and tooltips.
+
+Run `node tools/advancements-frame.cjs` to regenerate the 252 × 140 window frame. Keep the opening at `(9, 18)` through `(243, 131)` transparent. Minecraft draws and clips the graph and its background separately. The frame is drawn over the tab backgrounds on all four sides so the corners and window ledge stay continuous; titles and item icons remain at their vanilla positions.

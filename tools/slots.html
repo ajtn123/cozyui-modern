@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CozyUI Modern slot-grid generator</title>
+<style>
+  :root { color-scheme: dark; background: #171b20; color: #eef0f4; font: 1rem/1.5 system-ui, sans-serif; }
+  body { max-width: 74rem; margin: auto; padding: 1rem; }
+  h1 { margin-bottom: .4rem; }
+  p { margin: .5rem 0 1rem; }
+  a { color: #acd9ff; }
+  form { margin: 1rem 0; }
+  fieldset { margin: .75rem 0; border: 1px solid #536071; border-radius: .35rem; }
+  fieldset[hidden] { display: none; }
+  .fields { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+  .fields input[type=number] { width: 6rem; }
+  .fields input[type=color] { height: 2rem; vertical-align: middle; padding: .15rem; }
+  input:not([type=checkbox]), select, button, textarea { font: inherit; color: inherit; background: #262d37;
+    border: 1px solid #536071; border-radius: .25rem; padding: .3rem .55rem; }
+  button:enabled { cursor: pointer; }
+  .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+  #preview { background: repeating-conic-gradient(#747b84 0% 25%, #979ea7 0% 50%) 0 0 / 16px 16px;
+    width: fit-content; max-width: 100%; outline: 1px solid #536071; }
+  #preview svg { display: block; max-width: 100%; height: auto; max-height: 62vh; }
+  textarea { width: 100%; min-height: 14rem; resize: vertical; box-sizing: border-box; font: .85rem/1.5 ui-monospace, monospace; }
+  #status, #summary { color: #c7d1dc; }
+</style>
+</head>
+<body>
+<h1>CozyUI Modern slot-grid generator</h1>
+<p>Generate slot wells in the style of CozyUI Modern’s <a href="../src/svg/assets/assets/cozyui_modern/svg/gui/container/chest/six_rows.svg">six-row chest SVG</a>: one rounded rim per grid, flush checkerboard cells, and subtle horizontal dividers. Each 18 × 18 cell contains a 16 × 16 item area. The rest of the SVG stays transparent; use the separate <a href="panel.html">panel generator</a> for a background frame.</p>
+<form id="controls">
+  <label>Layout
+    <select name="preset">
+      <option value="inventory">Survival inventory · 176 × 166</option>
+      <option value="chest3">Three-row chest + inventory · 176 × 168</option>
+      <option value="chest6">Six-row chest + inventory · 176 × 222</option>
+      <option value="custom">Custom grid</option>
+    </select>
+  </label>
+  <fieldset id="custom" hidden disabled>
+    <legend>Custom layout</legend>
+    <div class="fields">
+      <label>Artboard width <input name="width" type="number" min="1" max="16384" value="176" required></label>
+      <label>Artboard height <input name="height" type="number" min="1" max="16384" value="166" required></label>
+      <label>First item X <input name="x" type="number" min="1" max="16384" value="8" required></label>
+      <label>First item Y <input name="y" type="number" min="1" max="16384" value="18" required></label>
+      <label>Columns <input name="columns" type="number" min="1" max="256" value="9" required></label>
+      <label>Rows <input name="rows" type="number" min="1" max="256" value="3" required></label>
+      <label>Pitch <input name="pitch" type="number" min="18" max="16384" value="18" required></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Style</legend>
+    <div class="fields">
+      <label>Well rim <input name="rim" type="color" value="#e1e2e4"></label>
+      <label>Slot fill <input name="fill" type="color" value="#808185"></label>
+      <label><input name="checkerboard" type="checkbox" checked> Alternate cells</label>
+      <label>Alternate fill <input name="alternate" type="color" value="#919296"></label>
+      <label>Row divider <input name="divider" type="color" value="#a1a2a6"></label>
+    </div>
+  </fieldset>
+  <label><input name="guides" type="checkbox"> Show 16 × 16 item guides (preview only)</label>
+</form>
+<div class="work">
+  <section aria-label="Slot grid preview">
+    <div id="preview"></div>
+    <p id="summary"></p>
+    <p id="hint"></p>
+  </section>
+  <section>
+    <label for="snippet">Generated SVG group</label>
+    <textarea id="snippet" readonly spellcheck="false"></textarea>
+    <button id="copy" type="button">Copy SVG group</button>
+    <button id="save" type="button">Download SVG</button>
+    <output id="status" aria-live="polite"></output>
+  </section>
+</div>
+<script src="slots.js"></script>
+<script>
+  'use strict';
+  const controls = document.querySelector('#controls');
+  const custom = document.querySelector('#custom');
+  const preview = document.querySelector('#preview');
+  const summary = document.querySelector('#summary');
+  const hint = document.querySelector('#hint');
+  const snippet = document.querySelector('#snippet');
+  const copy = document.querySelector('#copy');
+  const save = document.querySelector('#save');
+  const status = document.querySelector('#status');
+  let art;
+
+  function update() {
+    const fields = controls.elements;
+    const preset = fields.namedItem('preset').value;
+    custom.hidden = custom.disabled = preset !== 'custom';
+    fields.namedItem('alternate').disabled = !fields.namedItem('checkerboard').checked;
+    hint.textContent = preset === 'inventory'
+      ? 'Includes storage, hotbar, armor, offhand, and crafting slots. The survival inventory has no SVG draw hook yet.'
+      : preset === 'custom' ? 'The first item coordinates refer to the top-left of the item area, not the cell border.'
+        : 'Includes chest storage, player storage, and the player hotbar. The game still draws items and labels.';
+    try {
+      if (!controls.checkValidity()) throw new Error('Enter valid whole numbers for the layout.');
+      const options = Object.fromEntries(new FormData(controls));
+      const style = {rim: options.rim, fill: options.fill, alternate: fields.namedItem('alternate').value,
+        divider: options.divider, checkerboard: fields.namedItem('checkerboard').checked};
+      if (preset === 'custom') {
+        for (const key of ['width', 'height', 'x', 'y', 'columns', 'rows', 'pitch']) options[key] = Number(options[key]);
+      }
+      const layout = SlotArt.layout(preset, options);
+      art = SlotArt.generate(layout, style);
+      preview.innerHTML = art.svg;
+      const svg = preview.firstElementChild;
+      svg.setAttribute('width', layout.width * 2);
+      svg.setAttribute('height', layout.height * 2);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', 'Slot grid preview');
+      if (fields.namedItem('guides').checked) {
+        for (const {x, y} of layout.slots) {
+          const guide = document.createElementNS(svg.namespaceURI, 'rect');
+          for (const [key, value] of Object.entries({x, y, width: SlotArt.ITEM_SIZE, height: SlotArt.ITEM_SIZE,
+              fill: 'none', stroke: '#68ecff', 'stroke-width': '0.5', 'stroke-dasharray': '1.5 1'})) {
+            guide.setAttribute(key, value);
+          }
+          svg.append(guide);
+        }
+      }
+      summary.textContent = `${layout.slots.length} slots · ${layout.width} × ${layout.height} GUI units`;
+      snippet.value = art.group;
+      status.textContent = '';
+    } catch (error) {
+      art = null;
+      preview.replaceChildren();
+      summary.textContent = snippet.value = '';
+      status.textContent = error.message;
+    }
+    copy.disabled = save.disabled = !art;
+  }
+
+  controls.addEventListener('submit', event => event.preventDefault());
+  controls.addEventListener('input', update);
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(snippet.value);
+      status.textContent = 'Copied SVG group.';
+    } catch {
+      snippet.focus();
+      snippet.select();
+      status.textContent = 'Selected the SVG. Press Ctrl+C to copy it.';
+    }
+  });
+  save.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([art.svg + '\n'], {type: 'image/svg+xml'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${controls.elements.namedItem('preset').value}-slots.svg`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  update();
+</script>
+</body>
+</html>

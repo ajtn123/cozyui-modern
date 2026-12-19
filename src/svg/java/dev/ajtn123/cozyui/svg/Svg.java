@@ -4,7 +4,26 @@ package dev.ajtn123.cozyui.svg;
 import java.util.List;
 
 /** Flat painter-ordered commands in viewBox coordinates, shared by the tool and client. */
-record Svg(double x, double y, double width, double height, List<Shape> shapes, List<String> comments) {
+record Svg(double x, double y, double width, double height, List<Shape> shapes, List<String> comments,
+           FillAnimation animation) {
+    /** Equally spaced sRGB keyframes in a repeating, linear color cycle. */
+    record FillAnimation(long durationNanos, List<Integer> colors) {
+        int colorAt(long elapsedNanos) {
+            int segments = colors.size() - 1;
+            double position = Math.floorMod(elapsedNanos, durationNanos) * (double) segments / durationNanos;
+            int index = Math.min((int) position, segments - 1);
+            int from = colors.get(index), to = colors.get(index + 1);
+            double fraction = position - index;
+            return 0xff000000 | channel(from, to, 16, fraction) << 16
+                    | channel(from, to, 8, fraction) << 8 | channel(from, to, 0, fraction);
+        }
+
+        private static int channel(int from, int to, int shift, double fraction) {
+            int start = (from >>> shift) & 255, end = (to >>> shift) & 255;
+            return (int) Math.round(start + (end - start) * fraction);
+        }
+    }
+
     sealed interface Shape permits Rect, Ellipse, Line, Path {
         int color();
     }

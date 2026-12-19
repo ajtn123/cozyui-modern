@@ -4,6 +4,7 @@ package dev.ajtn123.cozyui.svg;
 import static dev.ajtn123.cozyui.svg.Svg.*;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.util.Comparator;
 import javax.xml.stream.XMLOutputFactory;
@@ -47,11 +48,13 @@ final class PreprocessSvg {
         out.writeStartElement("svg");
         out.writeDefaultNamespace(SvgParser.NS);
         out.writeAttribute("viewBox", svg.x() + " " + svg.y() + " " + svg.width() + " " + svg.height());
+        FillAnimation animation = svg.animation();
         for (Shape shape : svg.shapes()) {
             out.writeCharacters("\n  ");
             switch (shape) {
                 case Rect r -> {
-                    out.writeEmptyElement("rect");
+                    if (animation == null) out.writeEmptyElement("rect");
+                    else out.writeStartElement("rect");
                     attr(out, "x", r.x()); attr(out, "y", r.y());
                     attr(out, "width", r.width()); attr(out, "height", r.height());
                     if (r.radius() > 0) attr(out, "rx", r.radius());
@@ -79,11 +82,26 @@ final class PreprocessSvg {
                     out.writeAttribute("d", data.append(" Z").toString());
                 }
             }
-            out.writeAttribute(shape instanceof Line ? "stroke" : "fill", "#%06x".formatted(shape.color() & 0xffffff));
+            out.writeAttribute(shape instanceof Line ? "stroke" : "fill", hex(shape.color()));
+            int alpha = shape.color() >>> 24;
+            if (!(shape instanceof Line) && alpha != 255) out.writeAttribute("fill-opacity", Double.toString(alpha / 255.0));
+            if (animation != null) {
+                out.writeCharacters("\n    ");
+                out.writeEmptyElement("animate");
+                out.writeAttribute("attributeName", "fill");
+                out.writeAttribute("values", String.join(";", animation.colors().stream().map(PreprocessSvg::hex).toList()));
+                out.writeAttribute("dur", BigDecimal.valueOf(animation.durationNanos(), 9).stripTrailingZeros().toPlainString() + "s");
+                out.writeAttribute("calcMode", "linear");
+                out.writeAttribute("repeatCount", "indefinite");
+                out.writeCharacters("\n  ");
+                out.writeEndElement();
+            }
         }
         out.writeCharacters("\n");
         out.writeEndElement();
     }
+
+    private static String hex(int color) { return "#%06x".formatted(color & 0xffffff); }
 
     private static void attr(XMLStreamWriter out, String name, double value) throws Exception {
         out.writeAttribute(name, Double.toString(value));

@@ -35,7 +35,8 @@ public final class GuiSvg {
         var bounds = viewport.transformMaxBounds(pose);
         var clip = api.peekScissorStack(graphics);
         if (clip != null) bounds = bounds.intersection(clip);
-        if (bounds != null) api.submitGuiElementRenderState(graphics, new State(picture, pose, tint, width == picture.width && picture.insideViewport ? clip : bounds, bounds));
+        if (bounds != null) api.submitGuiElementRenderState(graphics, new State(picture, pose, picture.animatedTint(tint),
+                width == picture.width && picture.insideViewport ? clip : bounds, bounds));
     }
 
     private record State(SvgPicture.Prepared picture, Matrix3x2fc pose, int tint, ScreenRectangle scissorArea,

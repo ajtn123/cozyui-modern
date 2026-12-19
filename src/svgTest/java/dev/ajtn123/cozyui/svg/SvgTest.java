@@ -11,9 +11,11 @@ final class SvgTest {
     public static void main(String[] args) throws Exception {
         testPrimitives();
         testNormalization();
+        testFillOpacity();
+        testFillAnimation();
         testMesh();
         testRejectedInput();
-        System.out.println("SVG parser, preprocessing and tessellation checks passed");
+        System.out.println("SVG parser, preprocessing, animation and tessellation checks passed");
     }
 
     private static void testPrimitives() throws Exception {
@@ -54,6 +56,65 @@ final class SvgTest {
         need(attributed.comments().equals(java.util.List.of(" Original artist ")), "authoring comments retained");
     }
 
+    private static void testFillOpacity() throws Exception {
+        var svg = parse("""
+                <g fill="#273849" fill-opacity="0.5">
+                  <rect width="3" height="3"/>
+                  <g><circle r="2" fill-opacity="0.75"/></g>
+                  <ellipse rx="2" ry="3" fill-opacity="0"/>
+                  <path d="M 0 0 H 8 V 2 H 2 V 8 H 0 Z"/>
+                  <line x2="4" stroke="#273849"/>
+                </g>
+                """, true);
+        var shapes = svg.shapes();
+        need(shapes.size() == 4, "transparent fill dropped");
+        need(shapes.get(0).color() == 0x80273849, "group fill-opacity");
+        need(shapes.get(1).color() == 0xbf273849, "child overrides, rather than multiplies, fill-opacity");
+        need(shapes.get(2).color() == 0x80273849, "path fill-opacity");
+        need(shapes.get(3).color() == 0xff273849, "fill-opacity does not affect line strokes");
+        var buffer = new StringWriter();
+        var writer = XMLOutputFactory.newDefaultFactory().createXMLStreamWriter(buffer);
+        PreprocessSvg.write(writer, svg);
+        writer.close();
+        need(svg.equals(read(buffer.toString(), false)), "normalized SVG preserves fill alpha");
+    }
+
+    private static void testFillAnimation() throws Exception {
+        String attrs = "attributeName='fill' values='#102030;#90a0b0;#102030' dur='1.5s' repeatCount='indefinite'";
+        String animate = "<animate " + attrs + "/>";
+        String rect = "<rect width='10' height='3' fill='#102030' fill-opacity='0.5'>" + animate + "</rect>";
+        var svg = parse(rect, true);
+        var animation = svg.animation();
+        need(animation.durationNanos() == 1_500_000_000L, "clock duration in seconds");
+        need(animation.colorAt(0) == 0xff102030, "animation starts at first keyframe");
+        need(animation.colorAt(375_000_000) == 0xff506070, "interpolate RGB channels");
+        need(animation.colorAt(750_000_000) == 0xff90a0b0, "evenly spaced keyframes");
+        need(animation.colorAt(1_875_000_000L) == 0xff506070, "animation loops");
+        need(svg.shapes().getFirst().color() == 0x80102030, "authored fill and alpha retained");
+        var buffer = new StringWriter();
+        var writer = XMLOutputFactory.newDefaultFactory().createXMLStreamWriter(buffer);
+        PreprocessSvg.write(writer, svg);
+        writer.close();
+        need(svg.equals(read(buffer.toString(), false)), "normalized SVG preserves the color animation");
+
+        for (String bad : new String[]{
+                rect.replace("attributeName='fill'", "attributeName='width'"),
+                rect.replace("dur='1.5s'", "dur='0s'"), rect.replace("dur='1.5s'", "dur='500ms'"),
+                rect.replace("repeatCount='indefinite'", "repeatCount='2'"),
+                rect.replace("#102030;#90a0b0;#102030", "#102030;none"),
+                rect.replace("<animate ", "<animate calcMode='discrete' "),
+                rect.replace("<animate ", "<animate begin='1s' "),
+                rect.replace("<animate ", "<animate keyTimes='0;0.5;1' "),
+                rect.replace(animate, animate + animate),
+                rect + "<rect width='1' height='1'/>",
+                rect.replace("fill-opacity='0.5'", "fill-opacity='0'"),
+                "<circle r='1'>" + animate + "</circle>", animate
+        }) {
+            reject(() -> parse(bad, true), bad);
+            reject(() -> parse(bad, false), bad);
+        }
+    }
+
     private static void testMesh() throws Exception {
         var svg = read("<svg xmlns='" + SvgParser.NS + "' viewBox='-4 -6 40 30'>"
                 + "<path d='M 0 0 H 8 V 2 H 2 V 8 H 0 Z'/></svg>", false);
@@ -85,6 +146,8 @@ final class SvgTest {
     private static void testRejectedInput() throws Exception {
         for (String body : new String[]{
                 "<image href='file:///not-an-svg'/>", "<rect width='2' height='3' opacity='0.5'/>",
+                "<rect width='2' height='3' fill-opacity='-0.1'/>", "<rect width='2' height='3' fill-opacity='1.1'/>",
+                "<rect width='2' height='3' fill-opacity='50%'/>", "<line x2='2' stroke='#000000' stroke-opacity='0.5'/>",
                 "<rect width='2px' height='3'/>", "<rect width='1e100' height='3'/>",
                 "<g transform='rotate(15)'/>", "<polygon points='0 0 2 0 2 2'/>",
                 "<path d='M0 0 L8 8 L0 6 L8 0 Z'/>", "<path d='M0 0 L5 0 L0 5 Z M0 0 Z'/>",

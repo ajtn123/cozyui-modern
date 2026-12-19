@@ -17,11 +17,15 @@ import net.minecraft.util.ARGB;
 /** A reload-scoped picture. Prepare at layout/scale changes, draw the prepared picture repeatedly. */
 public final class SvgPicture {
     private final Svg svg;
+    private final long animationStart;
     private final LinkedHashMap<Size, Prepared> sizes = new LinkedHashMap<>(8, .75f, true);
     private Size lastSize;
     private Prepared last;
 
-    SvgPicture(Svg svg) { this.svg = svg; }
+    SvgPicture(Svg svg) {
+        this.svg = svg;
+        animationStart = svg.animation() == null ? 0 : System.nanoTime();
+    }
 
     public synchronized Prepared prepare(int width, int height, int guiScale) {
         if (width <= 0 || height <= 0 || guiScale <= 0) throw new IllegalArgumentException("nonpositive SVG draw size/scale");
@@ -46,8 +50,10 @@ public final class SvgPicture {
                 case Rect r -> {
                     float x = (float) (r.x() + dx), y = (float) (r.y() + dy);
                     float w = (float) r.width(), h = (float) r.height(), rx = (float) r.radius();
-                    canvas.add(new Box(x, y, w, h, rx, rx, false, r.color()));
-                    quad(gui, x + w / 2, y + h / 2, w / 2, h / 2, rx, rx, 1, 0, size.guiScale, r.color());
+                    // Animated rectangles keep their authored alpha but use white as a tint mask.
+                    int color = svg.animation() == null ? r.color() : r.color() | 0xffffff;
+                    canvas.add(new Box(x, y, w, h, rx, rx, false, color));
+                    quad(gui, x + w / 2, y + h / 2, w / 2, h / 2, rx, rx, 1, 0, size.guiScale, color);
                 }
                 case Ellipse e -> {
                     float x = (float) (e.x() + dx), y = (float) (e.y() + dy);
@@ -94,7 +100,8 @@ public final class SvgPicture {
             }
             if (gui.size() > 65536) throw SvgParser.invalid("SVG exceeds prepared vertex budget");
         }
-        return new Prepared(canvas.toArray(CanvasOp[]::new), gui.toArray(Vertex[]::new), size.width, size.height);
+        return new Prepared(canvas.toArray(CanvasOp[]::new), gui.toArray(Vertex[]::new), size.width, size.height,
+                svg.animation(), animationStart);
     }
 
     private static void quad(ArrayList<Vertex> out, float cx, float cy, float hw, float hh, float rx, float ry,
@@ -120,13 +127,23 @@ public final class SvgPicture {
         final Vertex[] gui;
         final int width, height;
         final boolean insideViewport;
+        private final FillAnimation animation;
+        private final long animationStart;
 
-        private Prepared(CanvasOp[] canvas, Vertex[] gui, int width, int height) {
+        private Prepared(CanvasOp[] canvas, Vertex[] gui, int width, int height, FillAnimation animation, long animationStart) {
             this.canvas = canvas;
             this.gui = gui;
             this.width = width;
             this.height = height;
+            this.animation = animation;
+            this.animationStart = animationStart;
             this.insideViewport = Arrays.stream(gui).allMatch(v -> v.x >= 0 && v.y >= 0 && v.x <= width && v.y <= height);
+        }
+
+        int animatedTint(int tint) {
+            if (animation == null) return tint;
+            int color = animation.colorAt(System.nanoTime() - animationStart);
+            return tint == -1 ? color : ARGB.multiply(tint, color);
         }
 
         /** Call in the same Canvas as other views/sprites. Clip and apply offsets on that Canvas. */
@@ -137,6 +154,7 @@ public final class SvgPicture {
                 target.translate(x, y);
                 if (!target.clipRect(0, 0, width, height)) return;
                 paint.setAntiAlias(true);
+                tint = animatedTint(tint);
                 for (CanvasOp op : canvas) {
                     paint.setColor(tint == -1 ? op.color() : ARGB.multiply(tint, op.color()));
                     op.draw(target, paint);

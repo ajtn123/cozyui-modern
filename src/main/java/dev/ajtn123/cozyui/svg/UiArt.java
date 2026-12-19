@@ -2,6 +2,8 @@
 package dev.ajtn123.cozyui.svg;
 
 import com.mojang.logging.LogUtils;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -14,9 +16,19 @@ public enum UiArt {
     XP_TRACK("hud/experience/track", 182, 5), XP_FILL("hud/experience/fill", 182, 5, 1),
     ACCESSIBILITY_NORMAL("gui/widget/accessibility/normal", 20, 20),
     ACCESSIBILITY_HIGHLIGHTED("gui/widget/accessibility/highlighted", 20, 20),
-    ACCESSIBILITY_ICON("gui/widget/accessibility/hand_stop", 12, 12);
+    ACCESSIBILITY_ICON("gui/widget/accessibility/hand_stop", 12, 12),
+    ADVANCEMENTS_FRAME("gui/screen/advancements/frame", 252, 140),
+    TAB_ABOVE("gui/screen/advancements/tab_above", 28, 32),
+    TAB_ABOVE_SELECTED("gui/screen/advancements/tab_above_selected", 28, 32),
+    TAB_BELOW("gui/screen/advancements/tab_below", 28, 32),
+    TAB_BELOW_SELECTED("gui/screen/advancements/tab_below_selected", 28, 32),
+    TAB_LEFT("gui/screen/advancements/tab_left", 32, 28),
+    TAB_LEFT_SELECTED("gui/screen/advancements/tab_left_selected", 32, 28),
+    TAB_RIGHT("gui/screen/advancements/tab_right", 32, 28),
+    TAB_RIGHT_SELECTED("gui/screen/advancements/tab_right_selected", 32, 28);
 
     private static final UiArt[] ALL = values();
+    private static final Map<Identifier, UiArt> ADVANCEMENT_TABS = indexAdvancementTabs();
     private final Identifier id;
     private final int width, height, errorRow;
     private SvgResources.Entry lastEntry;
@@ -31,6 +43,31 @@ public enum UiArt {
         this.width = width;
         this.height = height;
         this.errorRow = errorRow;
+    }
+
+    private static Map<Identifier, UiArt> indexAdvancementTabs() {
+        var tabs = new HashMap<Identifier, UiArt>();
+        registerTabs(tabs, "above", TAB_ABOVE, TAB_ABOVE_SELECTED, "left", "middle", "right");
+        registerTabs(tabs, "below", TAB_BELOW, TAB_BELOW_SELECTED, "left", "middle", "right");
+        registerTabs(tabs, "left", TAB_LEFT, TAB_LEFT_SELECTED, "top", "middle", "bottom");
+        registerTabs(tabs, "right", TAB_RIGHT, TAB_RIGHT_SELECTED, "top", "middle", "bottom");
+        return Map.copyOf(tabs);
+    }
+
+    private static void registerTabs(Map<Identifier, UiArt> tabs, String side, UiArt normal, UiArt selected, String... positions) {
+        for (String position : positions) {
+            String sprite = "advancements/tab_" + side + "_" + position;
+            tabs.put(Identifier.withDefaultNamespace(sprite), normal);
+            tabs.put(Identifier.withDefaultNamespace(sprite + "_selected"), selected);
+        }
+    }
+
+    /** Returns true when the slot (including any SVG diagnostic) replaces the vanilla sprite. */
+    public static boolean drawAdvancementTab(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height) {
+        var art = ADVANCEMENT_TABS.get(sprite);
+        if (art == null || width != art.width || height != art.height) return false;
+        art.draw(graphics, x, y);
+        return true;
     }
 
     static void warm() {

@@ -21,6 +21,8 @@ final class SvgParser {
     private static final int MAX_BYTES = 128 * 1024;
     private static final Pattern TRANSLATE = Pattern.compile("translate\\s*\\(([^()]*)\\)");
     private static final Pattern NUMBER = Pattern.compile("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?");
+    private static final Pattern SECONDS = Pattern.compile("(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)s");
+    private static final Pattern HEX_COLOR = Pattern.compile("#[0-9A-Fa-f]{6}");
 
     static Svg parse(InputStream input, boolean authoring) throws IOException, XMLStreamException {
         byte[] bytes = input.readNBytes(MAX_BYTES + 1);
@@ -29,10 +31,11 @@ final class SvgParser {
         factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
         factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
         var reader = factory.createXMLStreamReader(new ByteArrayInputStream(bytes));
-        var stack = new ArrayDeque<Style>();
+        var stack = new ArrayDeque<Element>();
         var shapes = new ArrayList<Shape>();
         var comments = new ArrayList<String>();
         double[] box = null;
+        FillAnimation animation = null;
         int elements = 0;
         try {
             while (reader.hasNext()) {
@@ -46,13 +49,21 @@ final class SvgParser {
                             if (reader.getAttributeNamespace(i) != null) throw invalid("namespaced attributes are not supported");
                             a.values.put(reader.getAttributeLocalName(i), reader.getAttributeValue(i));
                         }
-                        Style parent = stack.peek();
-                        if (parent != null && !parent.container) throw invalid("shapes cannot have children");
+                        Element parent = stack.peek();
+                        if (tag.equals("animate")) {
+                            if (parent == null || !parent.visibleRect() || animation != null) {
+                                throw invalid("one <animate> is allowed inside a visible <rect>");
+                            }
+                            animation = animation(a);
+                            stack.push(new Element(parent.style(), false));
+                            continue;
+                        }
+                        if (parent != null && !parent.style().container()) throw invalid("unsupported child of a shape");
                         boolean root = parent == null;
                         if (root != tag.equals("svg")) throw invalid("only the root may be <svg>");
                         boolean container = root || tag.equals("g");
-                        Style style = (root ? new Style(true, 0, 0, 0xff000000, 0, 1) : parent).resolve(a, container);
-                        stack.push(style);
+                        Style style = (root ? new Style(true, 0, 0, 0xff000000, 1, 0, 1) : parent.style()).resolve(a, container);
+                        Shape visible = null;
                         if (root) {
                             box = new double[4];
                             var tokens = new Tokens(a.require("viewBox"));
@@ -61,8 +72,12 @@ final class SvgParser {
                             if (box[2] < 1.0 / 1024 || box[3] < 1.0 / 1024) throw invalid("viewBox dimensions are too small");
                         } else if (!container) {
                             Shape shape = shape(tag, a, style, authoring);
-                            if (shape != null && shape.color() != 0) shapes.add(shape);
+                            if (shape != null && (shape.color() >>> 24) != 0) {
+                                shapes.add(shape);
+                                visible = shape;
+                            }
                         }
+                        stack.push(new Element(style, tag.equals("rect") && visible instanceof Rect));
                         if (!a.values.isEmpty()) throw invalid("unsupported attribute(s) on <" + tag + ">: " + a.values.keySet());
                     }
                     case XMLStreamConstants.END_ELEMENT -> stack.pop();
@@ -83,7 +98,27 @@ final class SvgParser {
             reader.close();
         }
         if (box == null || shapes.isEmpty()) throw invalid("SVG has no visible shapes");
-        return new Svg(box[0], box[1], box[2], box[3], List.copyOf(shapes), List.copyOf(comments));
+        if (animation != null && shapes.size() != 1) throw invalid("animated SVG must have just one visible rectangle");
+        return new Svg(box[0], box[1], box[2], box[3], List.copyOf(shapes), List.copyOf(comments), animation);
+    }
+
+    private record Element(Style style, boolean visibleRect) {}
+
+    private static FillAnimation animation(Attrs a) {
+        if (!a.require("attributeName").equals("fill")) throw invalid("only fill color can be animated");
+        String mode = a.take("calcMode");
+        if (mode != null && !mode.equals("linear")) throw invalid("fill animation requires linear interpolation");
+        if (!a.require("repeatCount").equals("indefinite")) throw invalid("fill animation must repeat indefinitely");
+        String duration = a.require("dur").strip();
+        if (!SECONDS.matcher(duration).matches()) throw invalid("fill animation duration must be in seconds, e.g. 40s");
+        double seconds = scalar(duration.substring(0, duration.length() - 1));
+        if (seconds < 0.001 || seconds > 3600) throw invalid("fill animation duration must be between 0.001s and 3600s");
+        String[] keyframes = a.require("values").split(";", 33);
+        if (keyframes.length < 2 || keyframes.length > 32) throw invalid("fill animation requires 2–32 colors");
+        var colors = new ArrayList<Integer>(keyframes.length);
+        for (String frame : keyframes) colors.add(hexColor(frame.strip()));
+        if (!a.values.isEmpty()) throw invalid("unsupported attribute(s) on <animate>: " + a.values.keySet());
+        return new FillAnimation(Math.round(seconds * 1_000_000_000L), List.copyOf(colors));
     }
 
     private static Shape shape(String tag, Attrs a, Style s, boolean authoring) {
@@ -96,13 +131,13 @@ final class SvgParser {
                 double radius = rx != null ? scalar(rx) : ry != null ? scalar(ry) : 0;
                 if (radius < 0 || (ry != null && scalar(ry) != radius)) throw invalid("rect requires equal nonnegative rx and ry");
                 if (radius > Math.min(w, h) / 2) throw invalid("rect radius exceeds half the shorter side");
-                yield w == 0 || h == 0 ? null : new Rect(x, y, w, h, radius, s.fill);
+                yield w == 0 || h == 0 ? null : new Rect(x, y, w, h, radius, s.fillColor());
             }
             case "circle", "ellipse" -> {
                 double rx = a.size(tag.equals("circle") ? "r" : "rx", null);
                 double ry = tag.equals("circle") ? rx : a.size("ry", null);
                 double x = a.number("cx", 0) + s.x, y = a.number("cy", 0) + s.y;
-                yield rx == 0 || ry == 0 ? null : new Ellipse(x, y, rx, ry, s.fill);
+                yield rx == 0 || ry == 0 ? null : new Ellipse(x, y, rx, ry, s.fillColor());
             }
             case "line" -> {
                 var from = new Point(a.number("x1", 0) + s.x, a.number("y1", 0) + s.y);
@@ -133,7 +168,7 @@ final class SvgParser {
                     last = segment.end();
                 }
                 tokens.end();
-                yield path(start, segments, s.fill, authoring);
+                yield path(start, segments, s.fillColor(), authoring);
             }
             case "polygon", "polyline" -> {
                 if (!authoring) throw invalid("preprocess <" + tag + "> to a path first");
@@ -145,7 +180,7 @@ final class SvgParser {
                     if (segments.size() >= 128) throw invalid("too many points");
                     segments.add(new Segment(null, tokens.point(s.x, s.y)));
                 }
-                yield path(start, segments, s.fill, true);
+                yield path(start, segments, s.fillColor(), true);
             }
             default -> throw invalid("unsupported element <" + tag + ">");
         };
@@ -167,7 +202,7 @@ final class SvgParser {
         char close = t.command();
         if (close != 'Z' && close != 'z') throw invalid("expected closed circle");
         t.end();
-        return new Ellipse((start.x() + opposite.x()) / 2, (start.y() + opposite.y()) / 2, r, r, s.fill);
+        return new Ellipse((start.x() + opposite.x()) / 2, (start.y() + opposite.y()) / 2, r, r, s.fillColor());
     }
 
     private static Shape path(Point start, ArrayList<Segment> segments, int color, boolean recognize) {
@@ -197,7 +232,13 @@ final class SvgParser {
         return path;
     }
 
-    private record Style(boolean container, double x, double y, int fill, int stroke, double strokeWidth) {
+    private record Style(boolean container, double x, double y, int fill, double fillOpacity, int stroke, double strokeWidth) {
+        /** Fill colour with fill-opacity folded into its alpha byte (0 when the fill is none). */
+        int fillColor() {
+            if (fill == 0) return 0;
+            return (int) Math.round(fillOpacity * 255) << 24 | (fill & 0xffffff);
+        }
+
         Style resolve(Attrs a, boolean children) {
             double dx = x, dy = y;
             String transform = a.take("transform");
@@ -209,7 +250,8 @@ final class SvgParser {
                 if (tokens.peek() != 0) dy += tokens.number();
                 tokens.end();
             }
-            return new Style(children, dx, dy, a.color("fill", fill), a.color("stroke", stroke), a.size("stroke-width", strokeWidth));
+            return new Style(children, dx, dy, a.color("fill", fill), a.opacity("fill-opacity", fillOpacity),
+                    a.color("stroke", stroke), a.size("stroke-width", strokeWidth));
         }
     }
 
@@ -229,14 +271,23 @@ final class SvgParser {
             if (value < 0) throw invalid("negative " + name);
             return value;
         }
+        double opacity(String name, double fallback) {
+            double value = number(name, fallback);
+            if (!(value >= 0 && value <= 1)) throw invalid(name + " must be between 0 and 1");
+            return value;
+        }
         int color(String name, int fallback) {
             String value = take(name);
             if (value == null) return fallback;
             value = value.strip();
             if (value.equals("none")) return 0;
-            if (value.matches("#[0-9A-Fa-f]{6}")) return 0xff000000 | Integer.parseInt(value.substring(1), 16);
-            throw invalid("expected none or #RRGGBB for " + name);
+            return hexColor(value);
         }
+    }
+
+    private static int hexColor(String value) {
+        if (!HEX_COLOR.matcher(value).matches()) throw invalid("expected a #RRGGBB color");
+        return 0xff000000 | Integer.parseInt(value.substring(1), 16);
     }
 
     private static double scalar(String text) {

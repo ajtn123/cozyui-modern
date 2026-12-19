@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 22">
-  <rect x="1" y="1" width="180" height="20" rx="4" fill="#999697"/>
-  <rect x="2" y="2" width="178" height="18" rx="3" fill="#272428"/>
+  <rect x="2" y="2" width="178" height="18" rx="3" fill="#272428" fill-opacity="0.5"/>
+  <!-- Draw the rim around the face instead of placing another fill behind it. -->
+  <g fill="#999697" fill-opacity="0.75">
+    <path d="M 1 11 V 5 Q 1 1 5 1 H 177 Q 181 1 181 5 V 11 H 180 V 5 Q 180 2 177 2 H 5 Q 2 2 2 5 V 11 Z"/>
+    <path d="M 181 11 V 17 Q 181 21 177 21 H 5 Q 1 21 1 17 V 11 H 2 V 17 Q 2 20 5 20 H 177 Q 180 20 180 17 V 11 Z"/>
+  </g>
 </svg>
