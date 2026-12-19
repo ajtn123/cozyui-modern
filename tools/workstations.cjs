@@ -1,27 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
+const {svg, svgWriter} = require('./svg-output.cjs');
 const panel = require('./panel.js');
 const slots = require('./slots.js');
 
-const out = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg/gui/container');
+const writeSvg = svgWriter('gui/container', 'Generated with tools/workstations.cjs using the panel and slot-grid generators.');
 const rect = (x, y, width, height, rx, fill) => `  <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="${fill}"/>`;
 function face(x, y, options) {
     const {group} = panel.generate({margin: 0, bottomMargin: 0, ...options});
     return group.replace('<g>', `  <g transform="translate(${x} ${y})">`).replace('\n</g>', '\n  </g>');
 }
-function write(name, width, height, ...layers) {
-    const file = path.join(out, name + '.svg');
-    fs.mkdirSync(path.dirname(file), {recursive: true});
-    fs.writeFileSync(file, [
-        '<!-- SPDX-License-Identifier: GPL-3.0-only -->',
-        '<!-- Generated with tools/workstations.cjs using the panel and slot-grid generators. -->',
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">`,
-        ...layers, '</svg>', '',
-    ].join('\n'));
-}
+const write = (name, width, height, ...layers) => writeSvg(name, svg(width, height, ...layers));
 
 const STANDARD_GRID_MARGIN = 3;
 function standardGridFace(layout, {header = 0, ...colors}) {

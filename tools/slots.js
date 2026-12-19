@@ -86,11 +86,12 @@ const SlotArt = (() => {
         for (const {x, y, columns, rows, pitch, offsets} of wells) {
             const rowHalfGap = (pitch - CELL_SIZE) / 2;
             const columnHalfGaps = offsets.slice(1).map((offset, i) => (offset - offsets[i] - CELL_SIZE) / 2);
-            if (!joinSpacedSlots && (pitch > CELL_SIZE || columnHalfGaps.some(Boolean))) {
-                // Fit individual rims in the available gap; only joined wells bridge the spacing.
+            const spaced = (rows > 1 && rowHalfGap > 0) || columnHalfGaps.some(Boolean);
+            if (!joinSpacedSlots && spaced) {
+                // Only axes with neighbors constrain the rim. A 1×1 well has no pitch to honor.
+                const verticalLimit = rows > 1 ? rowHalfGap : 1;
                 for (let row = 0; row < rows; row++) for (let col = 0; col < columns; col++) {
-                    const gap = Math.min(1, columns === 1 ? rowHalfGap : columnHalfGaps[col - 1] ?? 1,
-                        columns === 1 ? rowHalfGap : columnHalfGaps[col] ?? 1, rows > 1 ? rowHalfGap : 1);
+                    const gap = Math.min(1, verticalLimit, columnHalfGaps[col - 1] ?? 1, columnHalfGaps[col] ?? 1);
                     const left = x - inset + offsets[col], top = y - inset + row * pitch;
                     drawRim(left, top, CELL_SIZE, CELL_SIZE, gap);
                     layers.push(rect(left, top, CELL_SIZE, CELL_SIZE, color(row, col), 3));
@@ -127,7 +128,7 @@ const SlotArt = (() => {
             const edge = Math.min(rimWidth, requested, left, top, width - left - w, height - top - h);
             if (edge > 0) layers.push(rect(left - edge, top - edge, w + 2 * edge, h + 2 * edge, rim, 3 + edge));
         }
-        const body = layers.map(layer => layer.split('\n').map(line => `  ${line}`).join('\n')).join('\n');
+        const body = layers.map(layer => `  ${layer}`).join('\n');
         return {
             group: `<g>\n${body}\n</g>`,
             svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">\n${body}\n</svg>`,

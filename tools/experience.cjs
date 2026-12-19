@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const out = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg');
+const {svg, svgWriter} = require('./svg-output.cjs');
+const write = svgWriter('', 'Generated with tools/experience.cjs.');
 const palette = '#8ce58b;#80dfb3;#7fdbea;#8ab7f0;#b2a4ee;#e3a4ca;#e8bb8c;#d0dd86;#8ce58b';
 
 function writeBar(name, width, fill, animated = false) {
@@ -12,14 +11,7 @@ function writeBar(name, width, fill, animated = false) {
     <animate attributeName="fill" values="${palette}"
              dur="40s" calcMode="linear" repeatCount="indefinite"/>
   </rect>` : `${rect}/>`;
-    const file = path.join(out, name + '.svg');
-    fs.mkdirSync(path.dirname(file), {recursive: true});
-    fs.writeFileSync(file, `<!-- SPDX-License-Identifier: GPL-3.0-only -->
-<!-- Generated with tools/experience.cjs. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 5">
-${body}
-</svg>
-`);
+    write(name, svg(width, 5, body));
 }
 
 for (const [base, width] of [['hud/experience', 182], ['gui/container/merchant/experience', 102]]) {

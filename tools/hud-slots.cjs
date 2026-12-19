@@ -1,20 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const out = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg/hud');
+const {svg, svgWriter} = require('./svg-output.cjs');
+const writeSvg = svgWriter('hud', 'Generated with tools/hud-slots.cjs.');
 
-function write(name, w, h, ...art) {
-    const file = path.join(out, `${name}.svg`);
-    fs.mkdirSync(path.dirname(file), {recursive: true});
-    fs.writeFileSync(file, `<!-- SPDX-License-Identifier: GPL-3.0-only -->
-<!-- Generated with tools/hud-slots.cjs. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">
-${art.join('\n')}
-</svg>
-`);
-}
+const write = (name, w, h, ...art) => writeSvg(name, svg(w, h, ...art));
 
 const n = x => +x.toFixed(3);
 const rect = (x, y, w, h, r, color, opacity = 1) => `  <rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${r}" fill="${color}" fill-opacity="${opacity}"/>`;

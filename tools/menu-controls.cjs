@@ -1,19 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
+const {svg, svgWriter} = require('./svg-output.cjs');
 const panel = require('./panel.js');
-const root = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg/gui');
-const header = '<!-- SPDX-License-Identifier: GPL-3.0-only -->\n<!-- Generated with tools/menu-controls.cjs. -->\n';
+const write = svgWriter('gui', 'Generated with tools/menu-controls.cjs.');
 const dark = {outline: '#171619', rimColor: '#5c585a', ledgeColor: '#222022', color: '#312e30'};
 const gray = {outline: '#1e1c21', rimColor: '#aaa6a6', ledgeColor: '#575458', color: '#7b7778'};
 const purple = {outline: '#24203a', rimColor: '#b8b6ff', ledgeColor: '#51468c', color: '#7d74c4'};
-function write(name, svg) {
-    const p = path.join(root, `${name}.svg`);
-    fs.mkdirSync(path.dirname(p), {recursive: true});
-    fs.writeFileSync(p, header + svg + '\n');
-}
 function plate(name, width, height, colors, geometry) {
     write(name, panel.generate({width, height, margin: 0, radius: 4.5, border: .8, ledge: 1.5, ...colors, ...geometry}).svg);
 }
@@ -77,9 +70,9 @@ for (const direction of ['right','left','up','down']) {
     }[direction];
     for (const [suffix, palette] of [['',gray],['_highlighted',purple]]) {
         const path = (i, y, fill) => `  <path fill="${fill}" d="${roundedTriangle(inset(points, i), radius-i*.65, y)}"/>`;
-        write(`widget/list_action/${direction}${suffix}`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">\n` + [
+        write(`widget/list_action/${direction}${suffix}`, svg(w, h,
             path(0,ledge,palette.outline), path(0,0,palette.outline), path(border,ledge,palette.ledgeColor),
             path(border,0,palette.rimColor), path(border*2,0,palette.color),
-        ].join('\n') + '\n</svg>');
+        ));
     }
 }

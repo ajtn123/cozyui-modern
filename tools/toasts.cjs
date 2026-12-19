@@ -1,23 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
+const {svg, svgWriter} = require('./svg-output.cjs');
 const panel = require('./panel.js');
-const out = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg/gui/overlay/toast');
-fs.mkdirSync(out, {recursive: true});
-const header = '<!-- SPDX-License-Identifier: GPL-3.0-only -->\n<!-- Generated with tools/toasts.cjs. -->\n';
+const write = svgWriter('gui/overlay/toast', 'Generated with tools/toasts.cjs.');
 
 const dark = {outline: '#18171b', rimColor: '#72717a', ledgeColor: '#44434a', color: '#2a292f'};
 const light = {outline: '#2a282f', rimColor: '#eff0f4', ledgeColor: '#90929d', color: '#d3d5dd'};
 const violet = {outline: '#201b30', rimColor: '#a49bd9', ledgeColor: '#544a76', color: '#36304f'};
 for (const [name, palette] of Object.entries({advancement: dark, now_playing: dark, recipe: light, tutorial: light, system: violet})) {
     const svg = panel.generate({width: 160, height: 32, margin: 0, radius: 5, border: .9, ledge: .9, ...palette}).svg;
-    fs.writeFileSync(path.join(out, `${name}.svg`), header + svg + '\n');
+    write(name, svg);
 }
 
 function icon(name, art) {
-    fs.writeFileSync(path.join(out, `${name}.svg`), header + `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">\n${art.join('\n')}\n</svg>\n`);
+    write(name, svg(20, 20, ...art));
 }
 
 const keys = [

@@ -1,19 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const out = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg/gui/icon');
-fs.mkdirSync(out, {recursive: true});
+const {svg, svgWriter} = require('./svg-output.cjs');
+const writeSvg = svgWriter('gui/icon', 'Generated with tools/shared-icons.cjs.');
 
-function write(name, w, h, art) {
-    fs.writeFileSync(path.join(out, `${name}.svg`), `<!-- SPDX-License-Identifier: GPL-3.0-only -->
-<!-- Generated with tools/shared-icons.cjs. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">
-${art}
-</svg>
-`);
-}
+const write = (name, w, h, art) => writeSvg(name, svg(w, h, art));
 
 write('new_realm_accents', 40, 20, `  <g fill="#201a21">
     <path d="M 4 5 L 7 6 L 8 3 L 9 6 L 12 7 L 9 8 L 8 11 L 7 8 L 4 7 Z"/>

@@ -1,13 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
+const {svg, svgWriter} = require('./svg-output.cjs');
 const panel = require('./panel.js');
-const out = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg/gui/widget/shared');
-fs.mkdirSync(out, {recursive: true});
-const header = '<!-- SPDX-License-Identifier: GPL-3.0-only -->\n<!-- Generated with tools/widgets.cjs. -->\n';
-const write = (name, svg) => fs.writeFileSync(path.join(out, `${name}.svg`), header + svg + '\n');
+const write = svgWriter('gui/widget/shared', 'Generated with tools/widgets.cjs.');
 const plate = (name, width, height, colors, geometry) => write(name, panel.generate({width, height, margin: 0,
     radius: 4.5, border: .85, ledge: 1.4, ...colors, ...geometry}).svg);
 const gray = {outline: '#19181c', rimColor: '#aaa6ac', ledgeColor: '#545157', color: '#77747a'};
@@ -35,19 +31,15 @@ for (const [name, rim, face] of [
     ['tab_selected_highlighted', '#e0d8ff', '#4e465e'],
 ]) {
     // Each layer has a rounded top and square sides where the tab meets the content area.
-    write(name, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 24">
-  <rect x="0" y="0" width="130" height="24" rx="3" fill="#1c1a22"/>
+    write(name, svg(130, 24, `  <rect x="0" y="0" width="130" height="24" rx="3" fill="#1c1a22"/>
   <rect x="0" y="5" width="130" height="19" fill="#1c1a22"/>
   <rect x="0.75" y="0.75" width="128.5" height="23.25" rx="2.25" fill="${rim}"/>
   <rect x="0.75" y="5" width="128.5" height="19" fill="${rim}"/>
   <rect x="1.65" y="1.65" width="126.7" height="22.35" rx="1.35" fill="${face}"/>
-  <rect x="1.65" y="5" width="126.7" height="19" fill="${face}"/>
-</svg>`);
+  <rect x="1.65" y="5" width="126.7" height="19" fill="${face}"/>`));
 }
 
 // Only the border strips are drawn, so native world thumbnails remain completely visible in the opening.
-write('slot_frame', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
-  <rect x="0" y="0" width="80" height="80" rx="2.4" fill="#17161a"/>
+write('slot_frame', svg(80, 80, `  <rect x="0" y="0" width="80" height="80" rx="2.4" fill="#17161a"/>
   <rect x="0.65" y="0.65" width="78.7" height="78.7" rx="1.75" fill="#b5afb7"/>
-  <rect x="1.65" y="1.65" width="76.7" height="76.7" rx="0.75" fill="#59545f"/>
-</svg>`);
+  <rect x="1.65" y="1.65" width="76.7" height="76.7" rx="0.75" fill="#59545f"/>`));

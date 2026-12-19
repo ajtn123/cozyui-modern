@@ -1,19 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
+const {svg, svgWriter} = require('./svg-output.cjs');
 const panel = require('./panel.js');
-const root = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg/gui/screen');
-function write(name, svg) {
-    const file = path.join(root, `${name}.svg`);
-    fs.mkdirSync(path.dirname(file), {recursive: true});
-    fs.writeFileSync(file, '<!-- SPDX-License-Identifier: GPL-3.0-only -->\n<!-- Generated with tools/world-stats.cjs. -->\n' + svg + '\n');
-}
+const write = svgWriter('gui/screen', 'Generated with tools/world-stats.cjs.');
 
-const world = (name, body) => write(`world_list/${name}`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-${body}
-</svg>`);
+const world = (name, body) => write(`world_list/${name}`, svg(32, 32, body));
 // A marked arrow is six units to the right of the ordinary one, leaving room for either status mark.
 for (const [name, offset] of [['join', 0], ['marked_join', 6]]) {
     for (const highlighted of [false, true]) {

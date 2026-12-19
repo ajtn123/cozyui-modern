@@ -1,19 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const out = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg');
-function write(name, w, h, ...elements) {
-    const file = path.join(out, name + '.svg');
-    fs.mkdirSync(path.dirname(file), {recursive: true});
-    fs.writeFileSync(file, [
-        '<!-- SPDX-License-Identifier: GPL-3.0-only -->', '<!-- Generated with tools/hud-meters.cjs. -->',
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">`,
-        ...elements.map(el => `  ${el}`), '</svg>', '',
-    ].join('\n'));
-}
-
+const {svg, svgWriter} = require('./svg-output.cjs');
+const writeSvg = svgWriter('', 'Generated with tools/hud-meters.cjs.');
+const write = (name, w, h, ...elements) => writeSvg(name, svg(w, h, ...elements.map(el => `  ${el}`)));
 
 // Meter pips: the white art takes a state tint; darker details retain their contrast.
 function pip(name, d, ...details) {

@@ -1,18 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const root = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg');
-function write(name, width, height, body) {
-    const file = path.join(root, `${name}.svg`);
-    fs.mkdirSync(path.dirname(file), {recursive: true});
-    fs.writeFileSync(file, `<!-- SPDX-License-Identifier: GPL-3.0-only -->
-<!-- Generated with tools/editor-overlays.cjs. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">
-${body}
-</svg>\n`);
-}
+const {svg, svgWriter} = require('./svg-output.cjs');
+const writeSvg = svgWriter('', 'Generated with tools/editor-overlays.cjs.');
+const write = (name, width, height, body) => writeSvg(name, svg(width, height, body));
 const rect = (x,y,w,h,r,c) => `  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
 
 // The 192-unit vanilla draw includes transparent space around the single page.

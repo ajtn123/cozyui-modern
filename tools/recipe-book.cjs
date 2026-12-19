@@ -1,15 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
+const {svg, svgWriter} = require('./svg-output.cjs');
 const panel = require('./panel.js');
 
-const out = path.resolve(__dirname, '../src/svg/assets/assets/cozyui_modern/svg/gui/overlay/recipe_book');
-fs.mkdirSync(out, {recursive: true});
-const header = '<!-- SPDX-License-Identifier: GPL-3.0-only -->\n<!-- Generated with tools/recipe-book.cjs. -->\n';
-const write = (name, svg) => fs.writeFileSync(path.join(out, `${name}.svg`), header + svg + '\n');
-const wrap = (w, h, layers) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">\n${layers.join('\n')}\n</svg>`;
+const write = svgWriter('gui/overlay/recipe_book', 'Generated with tools/recipe-book.cjs.');
 const shell = {outline: '#17181b', rimColor: '#a6a8ac', ledgeColor: '#777980', color: '#2a2b30'};
 const subdued = {outline: '#202123', rimColor: '#97999e', ledgeColor: '#4d4e55', color: '#6b6c72'};
 const available = {outline: '#24223d', rimColor: '#afaff2', ledgeColor: '#4a4683', color: '#7775bd'};
@@ -31,8 +26,8 @@ for (const selected of [false, true]) {
     const {outline, rimColor, color} = selected ? {...available, color: '#6766a3'} : subdued;
     const right = selected ? 34 : 32;
     const layer = (x, top, bottom, r, fill) => `  <path fill="${fill}" d="M ${right} ${top} H ${x+r} Q ${x} ${top} ${x} ${top+r} V ${bottom-r} Q ${x} ${bottom} ${x+r} ${bottom} H ${right} Z"/>`;
-    write(selected ? 'tab_selected' : 'tab', wrap(35, 27, [layer(0, 1, 26, 5, outline),
-        layer(1, 2, 24, 4, rimColor), layer(2, 3, 23, 3, color)]));
+    write(selected ? 'tab_selected' : 'tab', svg(35, 27, layer(0, 1, 26, 5, outline),
+        layer(1, 2, 24, 4, rimColor), layer(2, 3, 23, 3, color)));
 }
 
 for (const [state, palette] of [['ready', available], ['missing', subdued]]) {
@@ -41,9 +36,9 @@ for (const [state, palette] of [['ready', available], ['missing', subdued]]) {
     for (const grouped of [false, true]) {
         const stack = grouped ? [rect(3, 3, 21, 21, 4, outline), rect(4, 4, 19, 19, 3, ledgeColor)] : [];
         const size = grouped ? 21 : 23;
-        write(`slot_${state}${grouped ? '_group' : ''}`, wrap(25, 25, [...stack,
+        write(`slot_${state}${grouped ? '_group' : ''}`, svg(25, 25, ...stack,
             rect(1, 1, size, size, 4, outline), rect(2, 2, size - 2, size - 2, 3, rimColor),
-            rect(2.75, 2.75, size - 3.5, size - 3.5, 2.25, color)]));
+            rect(2.75, 2.75, size - 3.5, size - 3.5, 2.25, color)));
     }
     plate(`choice_${state}`, 24, 24, palette, {radius: 3, ledge: 0});
     plate(`choice_${state}_focus`, 24, 24, {...palette, outline: '#f1efff'}, {radius: 3, ledge: 0});
