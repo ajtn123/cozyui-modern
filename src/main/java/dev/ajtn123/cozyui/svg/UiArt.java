@@ -22,6 +22,9 @@ public enum UiArt {
     CREATIVE_SCROLLER("gui/container/creative_inventory/scroller", 12, 15),
     CREATIVE_SCROLLER_DISABLED("gui/container/creative_inventory/scroller_disabled", 12, 15),
     DISPENSER_WORKSTATION("gui/container/dispenser/workstation", 176, 78),
+    GAMEMODE_SWITCHER_PANEL("gui/container/gamemode_switcher/panel", 125, 75),
+    GAMEMODE_SWITCHER_SLOT("gui/container/gamemode_switcher/slot", 26, 26),
+    GAMEMODE_SWITCHER_SELECTION("gui/container/gamemode_switcher/selection", 26, 26),
     ENCHANTING_WORKSTATION("gui/container/enchanting_table/workstation", 176, 78),
     ENCHANTING_CHOICE("gui/container/enchanting_table/choice_normal", 108, 19),
     ENCHANTING_CHOICE_DISABLED("gui/container/enchanting_table/choice_disabled", 108, 19),
@@ -166,6 +169,8 @@ public enum UiArt {
             case SvgResources.Problem problem -> error = problem.label(id);
         }
     }
+
+    public boolean matchesSize(int width, int height) { return this.width == width && this.height == height; }
 
     int width() { return width; }
     int height() { return height; }

@@ -30,7 +30,9 @@
     "CartographyTableScreenMixin",
     "CreativeInventoryScreenMixin",
     "DispenserScreenMixin",
-    "EnchantmentScreenMixin"
+    "EnchantmentScreenMixin",
+    "GameModeSwitcherScreenMixin",
+    "GameModeSlotMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/gamemode-switcher.cjs using the panel generator. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26">
+  <g transform="translate(0 0)">
+  <rect x="0" y="0" width="26" height="26" rx="5" fill="#1b1724"/>
+  <rect x="1" y="1" width="24" height="24" rx="4" fill="#3a3150"/>
+  <rect x="1" y="1" width="24" height="23" rx="4" fill="#b6a4f3"/>
+  <rect x="2" y="2" width="22" height="21" rx="3" fill="#48405f"/>
+  </g>
+</svg>

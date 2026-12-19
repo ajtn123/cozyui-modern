@@ -17,6 +17,8 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/dispenser/workstation.svg` | `0 0 176 78` | Centered 3 × 3 upper panel shared by the Dispenser and Dropper |
 | `gui/container/enchanting_table/workstation.svg` | `0 0 176 78` | Flat upper face with joined input wells and separate choice buttons |
 | `gui/container/enchanting_table/choice_{normal,disabled,highlighted}.svg` | `0 0 108 19` | Enchantment choice faces; the native hitboxes and tier icons are unchanged |
+| `gui/container/gamemode_switcher/panel.svg` | `0 0 125 75` | Translucent debug game mode switcher frame with an inset divider |
+| `gui/container/gamemode_switcher/{slot,selection}.svg` | `0 0 26 26` | Normal and selected mode faces beneath the vanilla item icons |
 | `gui/container/creative_inventory/tab_inventory.svg` | `0 0 195 136` | Integrated player inventory, equipment and model wells, and trash-slot face on the Creative Inventory’s player tab |
 | `gui/container/creative_inventory/tab_{items,item_search}.svg` | `0 0 195 136` | Creative item grids, hotbar, scroll track, and search-field recess when applicable |
 | `gui/container/creative_inventory/tab_{top,bottom}_{selected,unselected}.svg` | `0 0 26 32` | Creative tab faces docked four units behind the frame |
@@ -74,6 +76,10 @@ Use `TablerGlyph.drawCentered` and select a `TablerGlyph.Size` by role. These si
 | `LARGE` | 12 | Accessibility, recipe book, Beacon buttons and tiers, furnace flame |
 | `PROGRESS` | 16 | Brewing and furnace progress arrows |
 | `DISPLAY` | 24 | Anvil hammer |
+
+### Game Mode Switcher
+
+`node tools/gamemode-switcher.cjs` generates the translucent panel, inset divider below the title, and both slot states. The selected face replaces the normal face beneath the item icon. Minecraft still draws the mode names, key hint, and all four item icons, and handles keyboard cycling, mouse selection, and permission checks.
 
 ### Creative Inventory
 
