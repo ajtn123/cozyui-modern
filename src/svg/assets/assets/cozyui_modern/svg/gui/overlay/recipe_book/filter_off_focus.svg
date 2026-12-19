@@ -1,0 +1,8 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/recipe-book.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 18">
+  <rect x="0" y="0" width="26" height="18" rx="4" fill="#ffe5dd"/>
+  <rect x="0.75" y="0.75" width="24.5" height="16.5" rx="3.25" fill="#683431"/>
+  <rect x="0.75" y="0.75" width="24.5" height="15.5" rx="3.25" fill="#ed9184"/>
+  <rect x="1.5" y="1.5" width="23" height="14" rx="2.5" fill="#583030"/>
+</svg>

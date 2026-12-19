@@ -4,6 +4,7 @@ package dev.ajtn123.cozyui.mixin;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.ajtn123.cozyui.svg.ButtonArt;
+import dev.ajtn123.cozyui.svg.RecipeBookArt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.resources.Identifier;
@@ -18,6 +19,9 @@ abstract class RecipeBookButtonMixin {
     private boolean cozyui$recipeBookToggle(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite,
                                             int x, int y, int width, int height) {
         var button = (ImageButton) (Object) this;
-        return !button.isActive() || !ButtonArt.drawRecipeBookToggle(graphics, sprite, x, y, width, height, ARGB.white(button.getAlpha()));
+        if (!button.isActive()) return true;
+        int tint = ARGB.white(button.getAlpha());
+        return !ButtonArt.drawRecipeBookToggle(graphics, sprite, x, y, width, height, tint)
+                && !RecipeBookArt.drawPage(graphics, sprite, x, y, width, height, tint);
     }
 }

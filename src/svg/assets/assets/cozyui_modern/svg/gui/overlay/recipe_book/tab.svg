@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Generated with tools/recipe-book.cjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 27">
+  <path fill="#202123" d="M 32 1 H 5 Q 0 1 0 6 V 21 Q 0 26 5 26 H 32 Z"/>
+  <path fill="#97999e" d="M 32 2 H 5 Q 1 2 1 6 V 20 Q 1 24 5 24 H 32 Z"/>
+  <path fill="#6b6c72" d="M 32 3 H 5 Q 2 3 2 6 V 20 Q 2 23 5 23 H 32 Z"/>
+</svg>

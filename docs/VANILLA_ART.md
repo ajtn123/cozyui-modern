@@ -71,6 +71,14 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `hud/chat/modified_tag.svg` | `0 0 9 9` | Badge behind the question mark for a modified chat message |
 | `gui/widget/checkbox/{normal,highlighted,selected}.svg` | `0 0 17 17` | Flat checkbox faces; focused states share the highlighted face |
 | `gui/widget/recipe_book/{normal,highlighted}.svg` | `0 0 20 19` | Shared recipe-book toggle face with a ledge below the native hitbox, highlighted on hover or focus |
+| `gui/overlay/recipe_book/sidebar.svg` | `0 0 147 166` | Recipe sidebar at the native panel origin |
+| `gui/overlay/recipe_book/search{,_focused}.svg` | `0 0 98 18` | Search well and space for the magnifier, drawn behind the native edit box text |
+| `gui/overlay/recipe_book/filter_{off,on}{,_focus}.svg` | `0 0 26 18` | Craftable filter, aligned with the search well without changing the native 26 × 16 hitbox |
+| `gui/overlay/recipe_book/page{,_focus}.svg` | `0 0 12 17` | Shared face for the previous and next page controls |
+| `gui/overlay/recipe_book/tab{,_selected}.svg` | `0 0 35 27` | Left-docked category tab faces drawn behind the sidebar, with native item icons |
+| `gui/overlay/recipe_book/slot_{ready,missing}{,_group}.svg` | `0 0 25 25` | Recipe tile faces, including stacked wells for groups |
+| `gui/overlay/recipe_book/choice_{ready,missing}{,_focus}.svg` | `0 0 24 24` | Recipe group popup choice faces |
+| `gui/overlay/recipe_book/choices.svg` | `0 0 33 33` template | Resizable group popup frame |
 | `gui/widget/accessibility/{normal,highlighted}.svg` | `0 0 20 20` | Enabled icon-only accessibility button face, selected by hover or keyboard focus |
 | `gui/screen/advancements/frame.svg` | `0 0 252 140` | Solid window panel and bezel beneath the vanilla graph |
 | `gui/screen/advancements/tab_{above,below}[_selected].svg` | `0 0 28 32` | Top and bottom tab backgrounds |
@@ -206,6 +214,12 @@ The report picker draws Tabler’s `check` (`U+EA5E`) in green with no backgroun
 ### Recipe-book toggle
 
 `node tools/recipe-book-button.cjs` generates the two 20 × 19 faces. The ledge extends the artwork one unit below the vanilla 20 × 18 button. The active toggle draws only the green book pixels from the live vanilla sprite, at their original position over the CozyUI Modern face. The vanilla face pixels are not drawn, and Minecraft supplies the icon texture from its existing sprite atlas. The same art is used by furnaces, crafting tables, and the survival inventory. The hook matches only the recipe-book toggle sprites and size; it does not change the sidebar, screen layout, button hitbox, or recipe-book state.
+
+### Recipe-book sidebar
+
+Minecraft 26.1.2 still uses `textures/gui/recipe_book.png` for the 147 × 166 sidebar panel and its baked-in magnifier, and uses individual `recipe_book/*` sprites for the remaining controls. `node tools/recipe-book.cjs` generates the replacement SVGs under `gui/overlay/recipe_book/`: the dark panel, search well, category tabs, page arrows' faces, filter faces, recipe tiles, and grouped recipe popup. Search, page arrows, and the craftable filter use Tabler icons; categories, recipes, and ingredient previews retain Minecraft's item stacks. Available recipes use purple wells, missing-ingredient recipes use gray wells, and stacked wells distinguish groups. The popup frame changes size without stretching the corner radii.
+
+The hooks preserve the vanilla edit box, focus and text placement, filter state, recipe selection, item previews, page controls, tooltips, and narrow-screen layout. The reference is CozyUI+ by Fogg05 (零雾〇五); no reference PNGs are packaged.
 
 ### Checkbox
 

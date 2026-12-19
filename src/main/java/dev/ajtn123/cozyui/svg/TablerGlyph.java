@@ -40,6 +40,11 @@ public final class TablerGlyph {
     static final TablerGlyph FLAME = new TablerGlyph("\uec2c", 670, -21, 858);
     public static final TablerGlyph TRASH_X = new TablerGlyph("\uef88", 756, -17, 817);
 
+    static final TablerGlyph SEARCH = new TablerGlyph("\ueb1c", 834, -17, 816);
+    static final TablerGlyph BOX = new TablerGlyph("\uea45", 750, -17, 817);
+    static final TablerGlyph CHEVRON_LEFT = new TablerGlyph("\uea60", 333, 108, 692);
+    static final TablerGlyph CHEVRON_RIGHT = new TablerGlyph("\uea61", 333, 109, 692);
+
     private final Component text;
     private final float inkCenterX;
     private final float inkCenterY;
