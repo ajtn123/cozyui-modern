@@ -27,3 +27,6 @@ write('trial', 8, 8, `  <path fill="#000000" d="M 0.7 3.6 L 3.6 0.7 Q 4 0.3 4.4 
   <path fill="#65dcbf" d="M 1.8 4 L 4 1.8 L 6.2 4 L 4 6.2 Z">
     <animate attributeName="fill" dur="1s" calcMode="linear" repeatCount="indefinite" values="#65dcbf;#65dcbf;#65dcbf;#aef8e4;#65dcbf"/>
   </path>`);
+
+write('notification_dot', 8, 8, `  <circle cx="4" cy="4" r="4" fill="#3c2027"/>
+  <circle cx="4" cy="4" r="3.45" fill="#b53e3d"/>`);

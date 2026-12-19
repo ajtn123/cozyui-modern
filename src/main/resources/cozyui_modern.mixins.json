@@ -15,6 +15,7 @@
     "PlayerListMeterMixin",
     "ServerListStatusMixin",
     "RealmsInfoBadgeMixin",
+    "RealmsNotificationBadgeMixin",
     "SpriteIconButtonAccessor",
     "CenteredIconButtonMixin",
     "AdvancementTabTypeMixin",

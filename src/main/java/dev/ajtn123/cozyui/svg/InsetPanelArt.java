@@ -12,6 +12,7 @@ public enum InsetPanelArt {
     BUNDLE_FILL("gui/container/bundle/fill"),
     BUNDLE_FULL("gui/container/bundle/full"),
     RECIPE_CHOICES("gui/overlay/recipe_book/choices"),
+    POPUP_BACKGROUND("gui/overlay/popup/background"),
     SOCIAL_PANEL("gui/screen/social/panel"),
     SLIDER_TRACK("gui/widget/slider/track"),
     SLIDER_TRACK_FOCUSED("gui/widget/slider/track_focused"),

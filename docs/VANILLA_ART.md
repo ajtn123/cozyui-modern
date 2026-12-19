@@ -277,6 +277,25 @@ The shared icon draw hook matches complete vanilla GUI sprites at their native d
 
 `node tools/shared-icons.cjs` generates `gui/icon/{new_realm_accents,trial}.svg`, at 40 × 20 and 8 × 8 respectively. The diamond’s fill animation is authored directly in `trial.svg`. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; its PNGs are not bundled.
 
+### Realms notification counters
+
+All six `sprites/notification/*` paths use the same red dot in the native 8 × 8 badge area, with no number or ellipsis. Minecraft still decides when the indicator is shown, including hiding it for zero counts and disabled buttons. The original position, controls, and Realms services are unchanged.
+
+`node tools/shared-icons.cjs` generates `gui/icon/notification_dot.svg`. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; its PNGs are not bundled.
+
+### Pending invites, Realms players, and popup backgrounds
+
+- `sprites/pending_invite/*` (four paths) use shadowed Tabler check and X marks in the original 18 × 18 icon bounds, with lighter colors for hover and keyboard focus. Button backgrounds and labels are still native.
+- `sprites/player_list/*` (three paths) use a muted crown for members, a gold crown for current operators, and a coral X for removal, all in the original 8 × 7 sprite bounds.
+- `sprites/popup/background` is shared by Minecraft's generic `PopupScreen` and the Realms Add Realm popup. `node tools/menu-controls.cjs` generates the rounded `gui/overlay/popup/background.svg` template. It keeps the same insets and corner radii at each native layout size. Background dimming, text, imagery, and controls are unchanged.
+- CozyUI+ by Fogg05 (零雾〇五) is the visual reference. Its `sprites/pause_menu/bug.png` is reference-only: 26.1.2 uses a text-only Report Bugs button in the Feedback screen. No reference PNG is bundled.
+
+### Realms status lights
+
+The four `sprites/realm_status/*` paths retain the native 10 × 28 placement and tooltip target. The shared three-lamp design uses red at the top for a closed Realm, green at the bottom for an open Realm, and an amber center lamp for an owned Realm nearing expiration. Only that amber fill animates, on a one-second loop. Expired Realms show three unlit lamps. Minecraft still selects the state and supplies the tooltip.
+
+`node tools/realm-status.cjs` generates `gui/screen/realms/status/*.svg`. The reference is CozyUI+ by Fogg05 (零雾〇五); no reference PNG is bundled.
+
 ### Friends List (not in 26.1.2)
 
 The CozyUI+ reference includes 16 `sprites/friends/*` PNGs, but Minecraft 26.1.2 has neither these sprites nor the Friends List UI. Java Edition introduced the [Friends List in 26.2](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-2); its [visibility controls arrived in 26.4](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4). Leave this group reference-only until the pack targets a version that draws it. These are not the 26.1.2 Social Interactions sprites, which are covered separately.

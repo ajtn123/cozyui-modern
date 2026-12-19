@@ -11,7 +11,7 @@ import net.minecraft.resources.Identifier;
 public final class TablerGlyph {
     /** Nominal longest visible side in GUI units, excluding the text shadow. */
     public enum Size {
-        BADGE(4), COMPACT(8), STANDARD(10), LARGE(12), PROGRESS(16), DISPLAY(24);
+        BADGE(4), MINI(6), COMPACT(8), STANDARD(10), LARGE(12), PROGRESS(16), DISPLAY(24);
 
         private final int units;
 
@@ -40,6 +40,7 @@ public final class TablerGlyph {
     static final TablerGlyph FLAME = new TablerGlyph("\uec2c", 670, -21, 858);
     public static final TablerGlyph TRASH_X = new TablerGlyph("\uef88", 756, -17, 817);
 
+    static final TablerGlyph CROWN = new TablerGlyph("\ued12", 927, 0, 693);
     static final TablerGlyph SEARCH = new TablerGlyph("\ueb1c", 834, -17, 816);
     static final TablerGlyph BOX = new TablerGlyph("\uea45", 750, -17, 817);
     static final TablerGlyph CHEVRON_LEFT = new TablerGlyph("\uea60", 333, 108, 692);

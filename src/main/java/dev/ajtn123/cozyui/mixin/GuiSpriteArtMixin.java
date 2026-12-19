@@ -27,7 +27,7 @@ abstract class GuiSpriteArtMixin {
         if (width == 18 && height == 18 && cozyui$slot.equals(sprite)) {
             UiArt.SHARED_SLOT.drawTinted(graphics, x, y, color);
             ci.cancel();
-        } else if (sprite.getPath().startsWith("icon/") && VanillaIconArt.draw(graphics, sprite, x, y, width, height, color)) {
+        } else if (VanillaIconArt.draw(graphics, sprite, x, y, width, height, color)) {
             ci.cancel();
         }
     }

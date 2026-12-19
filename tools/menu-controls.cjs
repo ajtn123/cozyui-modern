@@ -19,6 +19,8 @@ function plate(name, width, height, colors, geometry) {
 }
 plate('screen/social/panel', 236, 34, {outline: '#16171a', rimColor: '#aaadb4', ledgeColor: '#72747c', color: '#2a2b30'},
     {radius: 7, border: 1.4, ledge: 2});
+plate('overlay/popup/background', 236, 34, {outline: '#16171a', rimColor: '#aaadb4', ledgeColor: '#72747c', color: '#2a2b30'},
+    {radius: 7, border: 1.4, ledge: 2});
 plate('screen/social/button', 20, 20, gray);
 plate('screen/social/button_highlighted', 20, 20, purple);
 plate('screen/social/report_disabled', 20, 20, dark);

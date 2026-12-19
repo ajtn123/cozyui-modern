@@ -16,6 +16,8 @@ GLYPHS = {0xEA06, 0xEA16, 0xEA1F, 0xEA45, 0xEA5E, 0xEA60, 0xEA61, 0xEAC5, 0xEAED
 GLYPHS |= {0xEAE2, 0xEDF1, 0xEDF2, 0xEDF3}
 # Shared icons: alert-circle, external-link, mail, music, news, world, language, device-tv-old, mail-down.
 GLYPHS |= {0xEA05, 0xEA99, 0xEAE5, 0xEAFC, 0xEAFD, 0xEB54, 0xEBBE, 0xF1D3, 0xF93D}
+# Realms player role indicator.
+GLYPHS.add(0xED12)
 OUTPUT = Path(__file__).resolve().parents[2] / 'src/main/resources/assets/cozyui_modern/font/tabler-icons.ttf'
 
 
