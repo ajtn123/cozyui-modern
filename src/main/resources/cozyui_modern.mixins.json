@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.ajtn123.cozyui.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["ChestScreenMixin", "HighlightMixin", "HotbarMixin", "ExperienceBarMixin", "SpriteIconButtonAccessor", "CenteredIconButtonMixin", "AdvancementTabTypeMixin", "AdvancementsScreenMixin", "AdvancementWidgetMixin", "BossHealthOverlayMixin", "GuiMessageTagIconMixin", "CheckboxMixin", "ChatSelectionMessageEntryMixin", "ItemCombinerScreenMixin", "AnvilScreenMixin", "BeaconScreenMixin", "BeaconScreenButtonMixin", "BeaconSpriteButtonMixin", "ContainerLabelsMixin", "AbstractFurnaceScreenMixin", "RecipeBookButtonMixin"],
+  "client": ["ChestScreenMixin", "HighlightMixin", "HotbarMixin", "ExperienceBarMixin", "SpriteIconButtonAccessor", "CenteredIconButtonMixin", "AdvancementTabTypeMixin", "AdvancementsScreenMixin", "AdvancementWidgetMixin", "BossHealthOverlayMixin", "GuiMessageTagIconMixin", "CheckboxMixin", "ChatSelectionMessageEntryMixin", "ItemCombinerScreenMixin", "AnvilScreenMixin", "BeaconScreenMixin", "BeaconScreenButtonMixin", "BeaconSpriteButtonMixin", "ContainerLabelsMixin", "AbstractFurnaceScreenMixin", "RecipeBookButtonMixin", "BrewingStandScreenMixin"],
   "injectors": { "defaultRequire": 1 }
 }

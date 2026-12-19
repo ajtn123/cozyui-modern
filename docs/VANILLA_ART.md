@@ -10,8 +10,11 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | --- | --- | --- |
 | `gui/container/chest/three_rows.svg` | `0 0 176 168` | Three-row chest, barrel, or Ender chest panel beneath the labels and items |
 | `gui/container/chest/six_rows.svg` | `0 0 176 222` | Six-row chest panel beneath the labels and items |
-| `gui/container/shared/player_inventory.svg` | `0 0 176 90` | Reusable three-row player storage grid and hotbar, used by the anvil, beacon, and all three furnaces |
+| `gui/container/shared/player_inventory.svg` | `0 0 176 90` | Reusable three-row player storage grid and hotbar, used by the anvil, beacon, all three furnaces, and brewing stand |
 | `gui/container/{furnace,blast_furnace,smoker}/workstation.svg` | `0 0 176 76` | Upper panels for all three vanilla cooking screens, above the shared player inventory |
+| `gui/container/brewing_stand/workstation.svg` | `0 0 176 80` | Brewing panel and five slot wells above the shared inventory; no hint chart |
+| `gui/container/brewing_stand/fuel.svg` | `0 0 18 4` | Fuel gauge fill |
+| `gui/container/brewing_stand/bubbles.svg` | `0 0 12 29` | Lit bubbles clipped by Minecraft’s animation |
 | `gui/container/anvil/workstation.svg` | `0 0 176 76` | Anvil panel above the shared player inventory |
 | `gui/container/anvil/{name,name_disabled}.svg` | `0 0 110 16` | Anvil rename field face; text and editing remain vanilla |
 | `gui/container/beacon/workstation.svg` | `0 0 230 132` | Beacon power panels and payment area above the shared player inventory |
@@ -50,6 +53,10 @@ The anvil’s hammer, plus, and arrow and the beacon’s pyramid marks use the T
 ### Furnace, blast furnace, and smoker
 
 All three vanilla cooking screens share a layout and use separate neutral gray, blue-gray, and warm-toned SVG panels. Each has one outer frame and three individual 1 × 1 slot wells with a one-unit rim, no nested panels, and no connecting bar. The Tabler flame brightens from the bottom as fuel remains and the arrow brightens from the left as cooking progresses. The hook uses Minecraft’s existing sprite clip rectangles; neither glyph slides or scales during progress. The recipe-book toggle keeps its vanilla position and behavior; slot items and the screen title remain vanilla.
+
+### Brewing stand
+
+The brewing stand reuses the shared player inventory panel at `(0, 76)` without an inventory label. The upper face covers the first four units of the shared frame to leave room for the middle bottle well. `node tools/workstations.cjs` builds the warm upper panel, its five 1×1 slot wells, and the fuel and bubble layers. The SVG fuel bar and bubbles are centered over the left bottle slot; the brew arrow is an unstretched Tabler `arrow-down` centered between the ingredient and middle bottle slots. There are no connecting lines. Minecraft still supplies the fuel, brew progress and bubble clips, item and empty-slot sprites, and all menu behavior. The CozyUI+ brewing hint chart is intentionally omitted.
 
 ## Reserved space for the rest of vanilla
 

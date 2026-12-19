@@ -18,6 +18,7 @@ public final class TablerGlyph {
     static final TablerGlyph HAMMER = new TablerGlyph("\uef91");
     static final TablerGlyph PLUS = new TablerGlyph("\ueb0b");
     static final TablerGlyph ARROW_RIGHT = new TablerGlyph("\uea1f");
+    static final TablerGlyph ARROW_DOWN = new TablerGlyph("\uea16");
     static final TablerGlyph PYRAMID = new TablerGlyph("\ueec5");
     static final TablerGlyph FLAME = new TablerGlyph("\uec2c");
     static final TablerGlyph BOOK = new TablerGlyph("\uea39");

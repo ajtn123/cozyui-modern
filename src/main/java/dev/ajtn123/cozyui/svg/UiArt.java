@@ -12,6 +12,8 @@ import net.minecraft.resources.Identifier;
 /** Fixed-layout slots with an active vanilla draw hook. Reserved paths do not belong here until wired. */
 public enum UiArt {
     PLAYER_INVENTORY("gui/container/shared/player_inventory", 176, 90),
+    BREWING_WORKSTATION("gui/container/brewing_stand/workstation", 176, 80),
+    BREWING_FUEL("gui/container/brewing_stand/fuel", 18, 4), BREWING_BUBBLES("gui/container/brewing_stand/bubbles", 12, 29),
     FURNACE_WORKSTATION("gui/container/furnace/workstation", 176, 76),
     BLAST_FURNACE_WORKSTATION("gui/container/blast_furnace/workstation", 176, 76),
     SMOKER_WORKSTATION("gui/container/smoker/workstation", 176, 76),

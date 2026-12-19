@@ -31,8 +31,11 @@ write('shared/player_inventory', 176, 90,
     face(1, 0, {width: 174, height: 90, radius: 7, margin: 0, color: '#b2b4b7', outline: '#151517', rimColor: '#d5d6d8'}),
     inventory.group);
 
+const anvilWellSize = 22;
+const anvilWellLedge = 1.5;
 const anvilWell = (x, result = false) => face(x, 44, {
-    width: 22, height: 22, radius: 5, border: 0.85, ledge: 1.5,
+    // Extend below the square face so the ledge does not consume any of the well.
+    width: anvilWellSize, height: anvilWellSize + anvilWellLedge, radius: 5, border: 0.85, ledge: anvilWellLedge,
     color: result ? '#404956' : '#444c57', outline: '#171b23', rimColor: '#a5adb8', ledgeColor: '#343d4c',
 });
 write('anvil/workstation', 176, 76,
@@ -76,3 +79,17 @@ for (const [kind, color, rim, well, wellRim] of [
     write(`${kind}/workstation`, 176, 76,
         face(1, 0, {width: 174, height: 76, radius: 7, color, rimColor: rim, outline: '#191a1c'}), ...wells);
 }
+
+const brewingStyle = {rim: '#e8d9bf', fill: '#89715f', alternate: '#89715f', divider: '#89715f', checkerboard: false};
+const brewingWells = [[17, 17], [79, 17], [56, 51], [79, 58], [102, 51]].map(([x, y]) =>
+    slots.generate(slots.layout('custom', {width: 176, height: 80, x, y, columns: 1, rows: 1, pitch: 18}), brewingStyle).group);
+const leftBottleCenter = 56 + 8; // Vanilla item X plus half the 16-unit item width.
+const bubbles = [[5.5, 3, 1], [8, 8, 1.1], [3, 12, 1.35], [8.75, 16, 1.45], [4, 20, 1.65], [8, 25, 2.05]];
+const bubbleShapes = color => bubbles.map(([cx, cy, r]) => `  <circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/>`);
+write('brewing_stand/workstation', 176, 80,
+    face(1, 0, {width: 174, height: 80, radius: 7, color: '#c8af98', rimColor: '#e6d1bc',
+        outline: '#251c18', ledgeColor: '#937664'}),
+    rect(leftBottleCenter - 9, 44, 18, 4, 2, '#89715f'),
+    `  <g transform="translate(${leftBottleCenter - 6} 14)">`, ...bubbleShapes('#9b7c68'), '  </g>', ...brewingWells);
+write('brewing_stand/fuel', 18, 4, rect(0, 0, 18, 4, 2, '#f4bc68'));
+write('brewing_stand/bubbles', 12, 29, ...bubbleShapes('#fff2db'));
