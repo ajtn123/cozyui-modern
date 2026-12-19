@@ -45,6 +45,10 @@ public final class TablerGlyph {
     static final TablerGlyph CHEVRON_LEFT = new TablerGlyph("\uea60", 333, 108, 692);
     static final TablerGlyph CHEVRON_RIGHT = new TablerGlyph("\uea61", 333, 109, 692);
 
+    static final TablerGlyph ALERT_TRIANGLE = new TablerGlyph("\uea06", 916, 26, 830);
+    static final TablerGlyph MESSAGE_CIRCLE = new TablerGlyph("\ueaed", 835, 25, 775);
+    static final TablerGlyph MESSAGE_CIRCLE_OFF = new TablerGlyph("\ued40", 835, -17, 817);
+
     private final Component text;
     private final float inkCenterX;
     private final float inkCenterY;

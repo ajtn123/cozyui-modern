@@ -15,6 +15,12 @@ These slots already have a draw hook. Replace or override the listed file to pre
 | `gui/container/merchant/workstation.svg` | `0 0 276 166` | Left trade list and upper-right transaction panel for villagers and wandering traders |
 | `gui/container/merchant/offer{,_highlighted}.svg` | `0 0 88 20` | Native offer button faces, including hover and keyboard focus |
 | `gui/container/merchant/scroller{,_disabled}.svg` | `0 0 6 27` | Scroll thumbs placed by the native trade list |
+| `gui/widget/list_action/{left,right}{,_highlighted}.svg` | `0 0 16 22` | Select, unselect, or join controls on pack and server icons |
+| `gui/widget/list_action/{up,down}{,_highlighted}.svg` | `0 0 12 13` | Reorder controls on pack and server icons |
+| `gui/widget/slider/track{,_focused}.svg` | `0 0 64 20` template | Slider tracks with fixed corner radii |
+| `gui/widget/slider/handle{,_highlighted}.svg` | `0 0 8 20` template | Native moving slider handle |
+| `gui/screen/social/panel.svg` | `0 0 236 34` template | Resizable Social Interactions frame |
+| `gui/screen/social/{button,button_highlighted,report_disabled}.svg` | `0 0 20 20` | Social Interactions report and show/hide chat button faces |
 | `gui/widget/list_separator/{solid,soft}.svg` | `0 0 32 1` template | One-unit, full-width header and footer lines before entering a world |
 | `gui/widget/list_separator/inworld.svg` | `0 0 32 2` template | Rounded in-world list separators with six-unit horizontal margins |
 | `gui/screen/inworld/menu_background.svg` | `0 0 32 32` template | Single full-screen translucent tint for vanilla in-world menu backgrounds |
@@ -238,3 +244,9 @@ Run `node tools/advancement-tabs.cjs` from the mod directory to regenerate the e
 Run `node tools/advancements-frame.cjs` to regenerate the 252 × 140 solid window panel. It covers the tab backgrounds on all four sides, keeping the corners and bottom ledge continuous. Minecraft draws the graph once, on top of the panel, clipped to `(9, 18)` through `(243, 131)`. The panel needs no transparent cutout. Titles and item icons remain at their vanilla positions.
 
 Run `node tools/advancement-widgets.cjs` to regenerate the six item frames, the dark description card and the orange/cyan title bars. The task square, regular flat-top challenge octagon and regular flat-top goal hexagon are all 22 GUI units tall in the 26 × 26 slot, with rounded corners and one-GUI-unit border layers. The three card templates accept only 1–16 static rectangles inside their viewBox. Their left/right/top/bottom insets and corner radii stay in GUI units; only the lengths of the straight sides change to fit the layout Minecraft calculates. The two progress colors draw the same full-width layout clipped at Minecraft's split, so there are no rounded corners in the middle. Minecraft still owns item icons, text, graph connections, hitboxes, progress and tooltip placement.
+
+### List actions, sliders, and Social Interactions
+
+Run `node tools/menu-controls.cjs` to regenerate these faces. `resource_packs.png` and `server_selection.png` are legacy sheets; their current `transferable_list/*` and `server_list/*` arrow sprites share beveled SVG triangles. Horizontal controls use 16 × 22 faces and reorder controls use 12 × 13 faces, placed inside the native 32 × 32 icon overlays. Minecraft still draws the pack/server icon and chooses which commands to show or highlight. The existing connection indicators and their independent placement are unchanged.
+
+The `widget/slider*` sprites use resizable tracks and 8-unit handles with fixed-radius edges. Values, motion, keyboard focus, input, label alignment, and alpha are still vanilla. `social_interactions/background` uses a dark resizable panel with a two-unit ledge, and the screen-local search icon uses the existing Tabler magnifier. The 20 × 20 report and chat-visibility controls use SVG faces with shadowed Tabler glyphs, including the disabled report face. Player rows, skins, search input, moderation logic, status text, and the draft-report badge are unchanged. CozyUI+ by Fogg05 (零雾〇五) was the visual reference; none of its PNGs are bundled.

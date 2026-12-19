@@ -10,6 +10,11 @@ import net.minecraft.resources.Identifier;
 /** Resource-backed rectangular panels with fixed radii and insets at Minecraft's layout size. */
 public enum InsetPanelArt {
     RECIPE_CHOICES("gui/overlay/recipe_book/choices"),
+    SOCIAL_PANEL("gui/screen/social/panel"),
+    SLIDER_TRACK("gui/widget/slider/track"),
+    SLIDER_TRACK_FOCUSED("gui/widget/slider/track_focused"),
+    SLIDER_HANDLE("gui/widget/slider/handle"),
+    SLIDER_HANDLE_HIGHLIGHTED("gui/widget/slider/handle_highlighted"),
     CARD("gui/screen/advancements/widget/card"),
     OBTAINED("gui/screen/advancements/widget/bar_obtained"),
     UNOBTAINED("gui/screen/advancements/widget/bar_unobtained"),
@@ -72,7 +77,15 @@ public enum InsetPanelArt {
         drawSlice(graphics, x, y, width, height, x, width);
     }
 
+    void drawTinted(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int tint) {
+        drawSlice(graphics, x, y, width, height, x, width, tint);
+    }
+
     public void drawSlice(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int clipX, int clipWidth) {
+        drawSlice(graphics, x, y, width, height, clipX, clipWidth, -1);
+    }
+
+    private void drawSlice(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int clipX, int clipWidth, int tint) {
         if (clipWidth <= 0 || width <= 0 || height <= 0) return;
         update(width, height);
         if (prepared == null) {
@@ -82,7 +95,7 @@ public enum InsetPanelArt {
         boolean slice = clipWidth != width || clipX != x;
         if (slice) graphics.enableScissor(clipX, y, clipX + clipWidth, y + height);
         try {
-            GuiSvg.draw(graphics, prepared, x, y, -1, width);
+            GuiSvg.draw(graphics, prepared, x, y, tint, width);
         } finally {
             if (slice) graphics.disableScissor();
         }
