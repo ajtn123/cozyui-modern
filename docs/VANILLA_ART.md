@@ -54,6 +54,10 @@ If an artwork needs an SVG feature that the README doesn't list, flag it for rev
 
 `chat_tags.png` was the old atlas for what is now `minecraft:icon/chat_modified`. CozyUI Modern draws a 9 × 9 SVG badge and Tabler’s `question-mark` (`U+EC9D`) at that sprite’s vanilla position. The chat scale, tag indicator strip, hitbox, tooltip, and hover-only visibility still come from Minecraft. Other tags are unchanged.
 
+### Chat report checkmark
+
+The report picker draws Tabler’s `check` (`U+EA5E`) in green with no background, centered in the native 9 × 8 slot. This replaces the `icon/checkmark` draw in the **Select Chat Messages** screen without changing which messages can be selected, how they are toggled, or how reports are built.
+
 ### Checkbox
 
 `node tools/checkbox.cjs` generates three 17 × 17 rounded panels with equal margins on all sides and no bottom ledge. The checked state adds the Tabler `check` glyph (`U+EA5E`): green on the green selected panel and white on the focused purple panel. The same purple face is used for both focused states. The hook changes only the checkbox sprite draw, not Minecraft’s labels, focus rules, value changes, hitbox, tooltips, or narration.
