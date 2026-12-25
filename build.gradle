@@ -1,35 +1,56 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.150'
+    id 'net.neoforged.moddev' version "${moddev_version}"
 }
 
 group = 'dev.ajtn123'
-version = '0.1.0'
-base.archivesName = 'cozyui-modern-26.1.2'
+version = mod_version
+base.archivesName = "cozyui-modern-${minecraft_version}"
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-neoForge {
-    version = '26.1.2.130'
-    mods {
-        cozyui_modern { sourceSet sourceSets.main }
-    }
-    runs {
-        client { client() }
+repositories {
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
     }
 }
 
 sourceSets {
+    // The mod and the build tools share the SVG parser.
     main.java.srcDir 'src/svg/java'
-    svgTools.java.srcDirs 'src/svg/java', 'src/svgTools/java'
+    svgTools.java.srcDir 'src/svg/java'
     svgTest {
-        compileClasspath += sourceSets.svgTools.output
-        runtimeClasspath += sourceSets.svgTools.output
+        compileClasspath += svgTools.output
+        runtimeClasspath += svgTools.output
     }
+}
+
+dependencies {
+    implementation 'maven.modrinth:modern-ui:pDpDBt4H' // 3.13.0.5
+}
+
+neoForge {
+    version = neo_version
+
+    mods {
+        cozyui_modern { sourceSet sourceSets.main }
+    }
+
+    runs {
+        client {
+            client()
+        }
+    }
+}
+
+tasks.named('downloadAssets') {
+    // ModDevGradle defaults this tool to Java 21. Use the project's JDK.
+    javaExecutable = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.toString() }
 }
 
 def svgSource = layout.projectDirectory.dir('src/svg/assets')
 def svgOutput = layout.buildDirectory.dir('generated/cozyuiSvg')
-def rawSvgResources = fileTree('src/main/resources') { include 'assets/cozyui_modern/svg/**/*.svg' }
+
 def preprocessSvg = tasks.register('preprocessSvg', JavaExec) {
     group = 'build'
     description = 'Validate and normalize SVG assets and bake texture-only replacements.'
@@ -37,41 +58,14 @@ def preprocessSvg = tasks.register('preprocessSvg', JavaExec) {
     classpath = sourceSets.svgTools.runtimeClasspath
     mainClass = 'dev.ajtn123.cozyui.svg.PreprocessSvg'
     systemProperty 'java.awt.headless', 'true'
+    args svgSource.asFile.absolutePath, svgOutput.get().asFile.absolutePath
+    def misplaced = fileTree('src/main/resources') { include 'assets/cozyui_modern/svg/**/*.svg' }
     inputs.dir(svgSource).withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.files(rawSvgResources).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(misplaced).withPathSensitivity(PathSensitivity.RELATIVE)
     outputs.dir(svgOutput)
     doFirst {
-        if (!rawSvgResources.empty) throw new GradleException('Put CozyUI Modern SVGs in src/svg/assets so they are validated.')
+        if (!misplaced.empty) throw new GradleException('Put CozyUI Modern SVGs in src/svg/assets so they are validated.')
     }
-    args svgSource.asFile.absolutePath, svgOutput.get().asFile.absolutePath
-}
-
-tasks.named('processResources') {
-    dependsOn preprocessSvg
-    from(svgOutput)
-    inputs.property('version', project.version)
-    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
-}
-
-tasks.named('jar') {
-    from(['LICENSE', 'NOTICE.md']) { into 'META-INF' }
-}
-
-repositories {
-    exclusiveContent {
-        forRepository {
-            ivy {
-                url = 'https://cdn.modrinth.com/data/'
-                patternLayout { artifact '[organisation]/versions/[revision]/[artifact].[ext]' }
-                metadataSources { artifact() }
-            }
-        }
-        filter { includeGroup '3sjzyvGR' }
-    }
-}
-
-dependencies {
-    implementation '3sjzyvGR:ModernUI-NeoForge-26.1.2-3.13.0.5-universal:pDpDBt4H'
 }
 
 def testSvg = tasks.register('testSvg', JavaExec) {
@@ -85,3 +79,14 @@ def testSvg = tasks.register('testSvg', JavaExec) {
     args svgOutput.get().asFile.absolutePath
 }
 tasks.named('check') { dependsOn testSvg }
+
+tasks.named('processResources', ProcessResources) {
+    def metadata = [version: project.version]
+    inputs.properties metadata
+    filesMatching('META-INF/neoforge.mods.toml') { expand metadata }
+    from(preprocessSvg)
+}
+
+tasks.named('jar', Jar) {
+    from(['LICENSE', 'NOTICE.md']) { into 'META-INF' }
+}
