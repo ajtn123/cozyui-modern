@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "dev.ajtn123.cozyui.mixin",
+  "package": "cc.aoii.cozyui.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
     "ChestScreenMixin",

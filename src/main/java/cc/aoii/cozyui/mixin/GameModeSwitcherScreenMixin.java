@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package cc.aoii.cozyui.mixin;
+
+import cc.aoii.cozyui.svg.UiArt;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.debug.GameModeSwitcherScreen;
+import net.minecraft.resources.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(GameModeSwitcherScreen.class)
+abstract class GameModeSwitcherScreenMixin {
+    @Unique private static final Identifier cozyui$texture = Identifier.withDefaultNamespace("textures/gui/container/gamemode_switcher.png");
+
+    @WrapWithCondition(method = "extractBackground", at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
+    private boolean cozyui$panel(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier texture,
+                                 int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
+        var art = UiArt.GAMEMODE_SWITCHER_PANEL;
+        if (!cozyui$texture.equals(texture) || u != 0 || v != 0 || !art.matchesSize(width, height)) return true;
+        art.draw(graphics, x, y);
+        return false;
+    }
+}

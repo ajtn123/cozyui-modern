@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package cc.aoii.cozyui.mixin;
+
+import cc.aoii.cozyui.svg.UiArt;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.BookEditScreen;
+import net.minecraft.client.gui.screens.inventory.BookSignScreen;
+import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.resources.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin({BookViewScreen.class, BookEditScreen.class, BookSignScreen.class})
+abstract class BookPageMixin {
+    @WrapWithCondition(method = "extractBackground", at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
+    private boolean cozyui$page(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier texture,
+                                int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
+        if (!BookViewScreen.BOOK_LOCATION.equals(texture) || u != 0 || v != 0 || textureWidth != 256 || textureHeight != 256
+                || !UiArt.BOOK_PAGE.matchesSize(width, height)) return true;
+        UiArt.BOOK_PAGE.draw(graphics, x, y);
+        return false;
+    }
+}

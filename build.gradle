@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version "${moddev_version}"
 }
 
-group = 'dev.ajtn123'
+group = 'cc.aoii'
 version = mod_version
 base.archivesName = "cozyui-modern-${minecraft_version}"
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -56,7 +56,7 @@ def preprocessSvg = tasks.register('preprocessSvg', JavaExec) {
     description = 'Validate and normalize SVG assets and bake texture-only replacements.'
     javaLauncher = javaToolchains.launcherFor(java.toolchain)
     classpath = sourceSets.svgTools.runtimeClasspath
-    mainClass = 'dev.ajtn123.cozyui.svg.PreprocessSvg'
+    mainClass = 'cc.aoii.cozyui.svg.PreprocessSvg'
     systemProperty 'java.awt.headless', 'true'
     args svgSource.asFile.absolutePath, svgOutput.get().asFile.absolutePath
     def misplaced = fileTree('src/main/resources') { include 'assets/cozyui_modern/svg/**/*.svg' }
@@ -74,7 +74,7 @@ def testSvg = tasks.register('testSvg', JavaExec) {
     dependsOn preprocessSvg
     javaLauncher = javaToolchains.launcherFor(java.toolchain)
     classpath = sourceSets.svgTest.runtimeClasspath
-    mainClass = 'dev.ajtn123.cozyui.svg.SvgTest'
+    mainClass = 'cc.aoii.cozyui.svg.SvgTest'
     systemProperty 'java.awt.headless', 'true'
     args svgOutput.get().asFile.absolutePath
 }
