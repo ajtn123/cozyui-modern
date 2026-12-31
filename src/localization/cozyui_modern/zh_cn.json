@@ -1,0 +1,5 @@
+{
+  "cozyui_modern.svg.error.invalid": "无效的 SVG：%s",
+  "cozyui_modern.svg.error.missing": "缺少 SVG：%s",
+  "cozyui_modern.svg.error.unpreparable": "无法绘制 SVG：%s"
+}
