@@ -4,13 +4,12 @@ This first pass targets the Minecraft 26.1.2 NeoForge builds pinned in GTOCEuM. 
 
 | Mod in the pack | Version | Styled in this pass | Still native |
 | --- | --- | --- | --- |
-| Overflowing Bars | 26.1.0 | Armor and overflow hearts, including mixed armor, half hearts, blinking, and Hardcore | Toughness and tiny row counts |
 | Jade | 26.1.12 | Dark, Waila, and Create tooltip backdrops, with the native eight-unit transparent gutter | Selected theme, opacity, foreground, progress, frames, and custom theme sprites |
 | Just Enough Items | 29.54.0.123 | Recipe, ingredient, and bookmark panels; category tabs; supported slot, button, search, scrollbar, and page-arrow sprites. Catalyst slots and recipe-option buttons float without side backplates. Navigation title and page labels have no backdrop. | Recipe content, input, item stacks, and unlisted sprite draws |
 | Xaero’s Minimap | 26.6.2 | Rounded corners on the square minimap border; styled round border; translucent and thin options | Terrain, compass, waypoints, other markers, and visibility, sizing and positioning rules |
 | Xaero’s World Map | 1.47.2 | None | All World Map artwork and controls |
 
-`node tools/pack-mods.cjs` regenerates the original SVGs under `compat/` in the mod’s SVG tree. Several hooks reuse existing CozyUI Modern meters, panels, or Tabler glyphs. Those hooks [reload and validate their SVGs](VANILLA_ART.md#authoring-and-regenerating-svg-art) like the vanilla replacements.
+`node tools/pack-mods.cjs` regenerates the original SVGs under `compat/` in the mod’s SVG tree. Several hooks reuse existing CozyUI Modern panels or Tabler glyphs. Those hooks [reload and validate their SVGs](VANILLA_ART.md#authoring-and-regenerating-svg-art) like the vanilla replacements.
 
 ### Minimap border texture
 
@@ -18,4 +17,4 @@ Gradle’s `preprocessSvg` task bakes the 256×256 [source SVG](../src/svg/asset
 
 An optional `AFTER` dependency puts CozyUI Modern after the minimap inside NeoForge’s **Mod Resources** group. Xaero is not required. To replace the CozyUI border, put a resource pack with that PNG path **above Mod Resources**. To restore Xaero’s original border without removing CozyUI Modern, use a resource pack with the original PNG at the same path.
 
-Run `node --test tools/pack-mods.test.cjs` to check that regeneration reproduces the checked-in SVG sources. When updating a pack mod, verify the real draws rather than relying on the reference filenames. In particular, Overflowing Bars uses split HUD sprites, and JEI uses current `_v2` sprites through both nine-sliced atlas and whole-region draws. Unknown paths and partial sprites retain the original rendering.
+Run `node --test tools/pack-mods.test.cjs` to check that regeneration reproduces the checked-in SVG sources. When updating a pack mod, verify the real draws rather than relying on the reference filenames. In particular, JEI uses current `_v2` sprites through both nine-sliced atlas and whole-region draws. Unknown paths and partial sprites retain the original rendering.

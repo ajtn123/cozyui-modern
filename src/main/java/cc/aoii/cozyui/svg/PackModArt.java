@@ -7,44 +7,14 @@ import net.minecraft.util.ARGB;
 
 /** Selected draw slots from the GTOCEuM pack's pinned mod builds. Unknown sprites and atlas regions stay native. */
 public final class PackModArt {
-    private static final int ARMOR = 0xffdce7f3, EMPTY = 0xff565b65, EXTRA_ARMOR = 0xffc6a6ff;
-
     private PackModArt() {}
 
     public static boolean drawSprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int tint) {
         return switch (sprite.getNamespace()) {
-            case "overflowingbars" -> width == 9 && height == 9 && drawOverflow(graphics, sprite.getPath(), x, y, tint);
             case "jade" -> drawJade(graphics, sprite.getPath(), x, y, width, height, tint);
             case "jei" -> drawJei(graphics, sprite, x, y, width, height, tint);
             default -> false;
         };
-    }
-
-    private static boolean drawOverflow(GuiGraphicsExtractor graphics, String path, int x, int y, int tint) {
-        switch (path) {
-            case "hud/armor/empty" -> UiArt.PIP_ARMOR.drawTinted(graphics, x, y, ARGB.multiply(tint, EMPTY));
-            case "hud/armor/full" -> UiArt.PIP_ARMOR.drawTinted(graphics, x, y, ARGB.multiply(tint, ARMOR));
-            case "hud/armor/layer_full" -> UiArt.PIP_ARMOR.drawTinted(graphics, x, y, ARGB.multiply(tint, EXTRA_ARMOR));
-            case "hud/armor/half" -> drawArmorHalf(graphics, x, y, tint, ARMOR, EMPTY);
-            case "hud/armor/layer_half" -> drawArmorHalf(graphics, x, y, tint, EXTRA_ARMOR, EMPTY);
-            case "hud/armor/mixed" -> drawArmorHalf(graphics, x, y, tint, EXTRA_ARMOR, ARMOR);
-            case "hud/armor/mixed_mirrored" -> drawArmorHalf(graphics, x, y, tint, ARMOR, EXTRA_ARMOR);
-            case "hud/heart/layer_full", "hud/heart/layer_full_blinking", "hud/heart/layer_half", "hud/heart/layer_half_blinking",
-                 "hud/heart/layer_hardcore_full", "hud/heart/layer_hardcore_full_blinking", "hud/heart/layer_hardcore_half",
-                 "hud/heart/layer_hardcore_half_blinking" -> {
-                var art = path.startsWith("hud/heart/layer_hardcore_") ? UiArt.PIP_HEART_HARDCORE : UiArt.PIP_HEART;
-                var color = path.endsWith("_blinking") ? 0xffefe0ff : 0xffc78df5;
-                art.drawTintedSlice(graphics, x, y, 0, path.contains("_half") ? 5 : 9, ARGB.multiply(tint, color));
-            }
-            default -> { return false; }
-        }
-        return true;
-    }
-
-    private static void drawArmorHalf(GuiGraphicsExtractor graphics, int x, int y, int tint, int left, int right) {
-        if (UiArt.PIP_ARMOR.drawTintedSlice(graphics, x, y, 0, 5, ARGB.multiply(tint, left))) {
-            UiArt.PIP_ARMOR.drawTintedSlice(graphics, x, y, 5, 9, ARGB.multiply(tint, right));
-        }
     }
 
     private static boolean drawJade(GuiGraphicsExtractor graphics, String path, int x, int y, int width, int height, int tint) {
